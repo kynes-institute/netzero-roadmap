@@ -9,21 +9,23 @@ function save(blob: Blob, name: string) {
 }
 const slug = (s: any) => (s.company.name || 'company').replace(/[^\p{L}\p{N}]+/gu, '_');
 
+const r1 = (v: number) => Math.round(v * 10) / 10;
+
 /** Flat key-value CSV that maps onto typical customer questionnaire items. */
 export function downloadCsv(S: any, r: Calc) {
   const rows: (string | number)[][] = [['항목', '값', '단위', '근거']];
   rows.push(['회사명', S.company.name, '', '']);
   rows.push(['기준연도', S.company.baseYear, '', '']);
-  rows.push(['Scope 1 배출량', r.em.scope1, 'tCO2e', '연료·냉매 × 국가 계수']);
-  rows.push(['Scope 2 배출량(위치 기반)', r.em.scope2, 'tCO2e', '전력 × 국가 전력 배출계수']);
-  rows.push(['Scope 1·2 합계', r.em.total, 'tCO2e', '']);
-  for (const l of r.em.lines) rows.push([`배출원: ${l.label}`, l.tco2e, 'tCO2e', `${l.amount} ${l.unit}; ${l.source.title}`]);
+  rows.push(['Scope 1 배출량', r1(r.em.scope1), 'tCO2e', '연료·냉매 × 국가 계수']);
+  rows.push(['Scope 2 배출량(위치 기반)', r1(r.em.scope2), 'tCO2e', '전력 × 국가 전력 배출계수']);
+  rows.push(['Scope 1·2 합계', r1(r.em.total), 'tCO2e', '']);
+  for (const l of r.em.lines) rows.push([`배출원: ${l.label}`, r1(l.tco2e), 'tCO2e', `${l.amount} ${l.unit}; ${l.source.title}`]);
   if (r.target) {
     rows.push(['감축목표 기준', 'SBTi 중소기업 트랙 단기 목표', '', r.target.confirmed ? '' : '감축률 확인 필요']);
     rows.push(['감축목표', `${r.target.baseYear}년 대비 ${r.target.targetYear}년 ${r.target.reductionPct}% 감축`, '', '']);
-    rows.push(['목표연도 배출량', r.target.targetEmissions, 'tCO2e', '']);
+    rows.push(['목표연도 배출량', r1(r.target.targetEmissions), 'tCO2e', '']);
   }
-  if (r.path) rows.push(['목표연도 격차', r.path.gapT, 'tCO2e', '로드맵 이행 시']);
+  if (r.path) rows.push(['목표연도 격차', r1(r.path.gapT), 'tCO2e', '로드맵 이행 시']);
   rows.push(['산정 도구', 'KYNES 감축 로드맵 v0.1', '', 'https://github.com/kynes-institute/netzero-roadmap-kr']);
   const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   save(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `${slug(S)}_탄소자료.csv`);

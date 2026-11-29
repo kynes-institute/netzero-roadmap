@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>html,body{margin:0;background:#F6F8FB;color:#16202E;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}a{color:#1F4E8C}a:hover{color:#163A69}</style>
+</helmet>
+<div data-screen-label="Design tokens" style="width:1280px;background:#fff;padding:56px 64px;display:flex;flex-direction:column;gap:40px">
+  <header style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #1F4E8C;padding-bottom:20px">
+    <img src="assets/kynes-mark.png" alt="KYNES" style="height:34px">
+    <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:26px;font-weight:700;letter-spacing:-0.02em">KYNES 감축 로드맵 디자인 토큰</span><span style="font-size:14px;color:#5A6676">색 · 글꼴 · 컴포넌트 · 차트 규칙 v0.1</span></div>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-size:17px;font-weight:700">색</h2>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px">
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#1F4E8C"></div><b style="font-size:14px">primary</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#1F4E8C</span><span style="font-size:12.5px;color:#5A6676">주 버튼, 이행 경로, Scope 1</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#3B78C2"></div><b style="font-size:14px">secondary</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#3B78C2</span><span style="font-size:12.5px;color:#5A6676">단계 라벨, 포커스, Scope 2 빗금</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#EEF4FB;border:1px solid #D3E2F3"></div><b style="font-size:14px">tint</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#EEF4FB</span><span style="font-size:12.5px;color:#5A6676">선택 상태, 신뢰 안내 바탕</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#DDBE8C"></div><b style="font-size:14px">sand (포인트)</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#DDBE8C · 글자 #6E4F1F</span><span style="font-size:12.5px;color:#5A6676">예시 데이터 배지, 격차, 적자 막대</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#16202E"></div><b style="font-size:14px">ink</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#16202E · #4A5668 · #6B7686</span><span style="font-size:12.5px;color:#5A6676">본문 / 보조 / 캡션(대비 4.5:1 이상)</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:80px;border-radius:8px;background:#F6F8FB;border:1px solid #DCE3EC"></div><b style="font-size:14px">surface · line</b><span style="font-size:12.5px;color:#5A6676;font-family:ui-monospace,Menlo,monospace">#FFFFFF · #F6F8FB · #DCE3EC</span><span style="font-size:12.5px;color:#5A6676">카드, 앱 바탕, 구분선</span></div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:1.2fr 1fr;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:17px;font-weight:700">글꼴 · Pretendard (대체: 시스템 sans) · tabular-nums</h2>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #DCE3EC">
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid #EEF1F5"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">26 / 700</span><span style="font-size:26px;font-weight:700;letter-spacing:-0.015em">화면 제목</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid #EEF1F5"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">30 / 700</span><span style="font-size:30px;font-weight:700">2,039 <span style="font-size:13px;font-weight:500;color:#6B7686">tCO2e</span></span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid #EEF1F5"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">15 / 700</span><span style="font-size:15px;font-weight:700">카드·섹션 제목</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid #EEF1F5"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">15 / 400</span><span style="font-size:15px;color:#4A5668">본문은 합니다체로 씁니다.</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid #EEF1F5"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">12.5 / 700</span><span style="font-size:12.5px;font-weight:700;color:#3B78C2">3단계 / 8</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;padding:12px 0"><span style="width:110px;font-size:12.5px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">12 / 400</span><span style="font-size:12px;color:#6B7686">출처·가정 캡션</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:17px;font-weight:700">문체 규칙</h2>
+      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.6;color:#3A4657">
+        <li>제목은 명사형, 마침표 없음 (예: 배출 현황)</li>
+        <li>본문은 합니다체</li>
+        <li>버튼은 명사형: 예시 기업 보기, 다음 단계, PDF 저장</li>
+        <li>명령형(~하세요, ~해 주세요)·감성 슬로건 사용 안 함</li>
+        <li>단위는 수치 뒤 작은 글씨: tCO2e, 만원, MWh</li>
+      </ul>
+      <h2 style="margin:8px 0 0;font-size:17px;font-weight:700">간격 · 모서리</h2>
+      <div style="display:flex;gap:10px;align-items:flex-end;font-size:12px;color:#6B7686;font-family:ui-monospace,Menlo,monospace">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:4px;height:4px;background:#3B78C2"></div>4</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:8px;height:8px;background:#3B78C2"></div>8</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:12px;height:12px;background:#3B78C2"></div>12</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:20px;height:20px;background:#3B78C2"></div>20</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:24px;height:24px;background:#3B78C2"></div>24</div>
+        <span style="margin-left:20px">radius 6 입력 · 8 버튼 · 10 카드 · 999 배지</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-size:17px;font-weight:700">컴포넌트</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686">버튼</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button style="height:42px;padding:0 18px;border-radius:8px;border:none;background:#1F4E8C;color:#fff;font-size:14px;font-weight:600;font-family:inherit">다음 단계</button>
+          <button style="height:42px;padding:0 18px;border-radius:8px;border:1px solid #C7D3E3;background:#fff;color:#1F4E8C;font-size:14px;font-weight:600;font-family:inherit">엑셀 저장</button>
+          <button style="height:42px;padding:0 18px;border-radius:8px;border:1px solid #C7D3E3;background:#EEF4FB;color:#1F4E8C;font-size:14px;font-weight:600;font-family:inherit">hover</button>
+        </div>
+        <span style="font-size:12px;color:#6B7686">높이 42 · 포커스 2px #3B78C2 외곽선</span>
+      </div>
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686">배지</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px"><span style="width:7px;height:7px;background:#DDBE8C;transform:rotate(45deg)"></span>예시 데이터</span>
+          <span style="background:#EEF4FB;border:1px solid #C7D9EE;color:#1F4E8C;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px">출처값</span>
+          <span style="background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px">예시값</span>
+          <span style="border:1px dashed #9AA8BA;color:#4A5668;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px">사용자 입력</span>
+          <span style="font-size:11px;font-weight:700;color:#1F4E8C;border:1px solid #C7D3E3;border-radius:4px;padding:0 5px;line-height:17px">Scope 1</span>
+        </div>
+        <span style="font-size:12px;color:#6B7686">값 구분은 색과 함께 테두리 모양(실선·점선)으로 구분</span>
+      </div>
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686">입력</span>
+        <div style="display:flex;align-items:center;gap:8px"><input value="3,200" readonly="" style="flex:1;height:40px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;font-family:inherit"><span style="font-size:13.5px;color:#4A5668">MWh</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><input value="3,200" readonly="" style="flex:1;height:40px;border:1px solid #3B78C2;box-shadow:0 0 0 3px #DCE8F6;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;font-family:inherit"><span style="font-size:13.5px;color:#4A5668">focus</span></div>
+        <span style="font-size:12px;color:#6B7686">숫자는 오른쪽 정렬, 단위는 입력칸 밖</span>
+      </div>
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686;margin-bottom:8px">요약 카드</span>
+        <span style="font-size:13px;color:#4A5668;font-weight:600">총 배출량 (2025)</span>
+        <span style="font-size:30px;font-weight:700;letter-spacing:-0.02em">2,039</span>
+        <span style="font-size:12.5px;color:#6B7686">tCO2e</span>
+      </div>
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686">안내</span>
+        <div style="display:flex;gap:10px;background:#EEF4FB;border:1px solid #D3E2F3;border-radius:8px;padding:10px 12px;font-size:13px;color:#1E3557"><span style="flex:none;width:9px;height:9px;margin-top:5px;border-radius:2px;background:#1F4E8C"></span>신뢰 안내: 브라우저 저장</div>
+        <div style="display:flex;gap:10px;background:#FBF7F0;border:1px solid #EAD9BC;border-radius:8px;padding:10px 12px;font-size:13px;color:#4E3B1C"><span style="flex:none;font-weight:800">!</span>주의: 기준 버전·공고 변경</div>
+      </div>
+      <div style="border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:12.5px;font-weight:700;color:#6B7686">단계 표시</span>
+        <div style="display:flex;gap:4px;font-size:13px">
+          <span style="display:flex;align-items:center;gap:6px;padding:8px;color:#16202E"><span style="width:20px;height:20px;border-radius:5px;background:#EEF4FB;border:1px solid #C7D9EE;color:#1F4E8C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">✓</span>완료</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:8px;color:#1F4E8C;font-weight:700;box-shadow:inset 0 -2px 0 #1F4E8C"><span style="width:20px;height:20px;border-radius:5px;background:#1F4E8C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px">3</span>현재</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:8px;color:#5A6676"><span style="width:20px;height:20px;border-radius:5px;border:1px solid #DCE3EC;color:#1F4E8C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">4</span>예정</span>
+        </div>
+        <span style="font-size:12px;color:#6B7686">상태는 기호(✓·숫자)와 밑줄로 병행 표시</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-size:17px;font-weight:700">차트 규칙 · 인라인 SVG</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font-size:13px;color:#3A4657">
+      <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #DCE3EC;border-radius:10px;padding:16px"><svg width="100%" height="20"><line x1="0" y1="10" x2="200" y2="10" style="stroke:#1F4E8C;stroke-width:3"></line><circle cx="100" cy="10" r="5" style="fill:#fff;stroke:#1F4E8C;stroke-width:2.5"></circle></svg>이행 경로 · 실선 + 원형 점</div>
+      <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #DCE3EC;border-radius:10px;padding:16px"><svg width="100%" height="20"><line x1="0" y1="10" x2="200" y2="10" style="stroke:#8A94A3;stroke-width:2;stroke-dasharray:7 6"></line></svg>목표 경로 · 회색 점선</div>
+      <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #DCE3EC;border-radius:10px;padding:16px"><div style="display:flex;gap:6px"><div style="flex:2;height:20px;background:#1F4E8C;border-radius:3px"></div><div style="flex:3;height:20px;border-radius:3px;background:repeating-linear-gradient(45deg,#3B78C2 0 3px,#D6E4F4 3px 6px)"></div></div>Scope 1 단색 · Scope 2 빗금 + S1/S2 라벨</div>
+      <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #DCE3EC;border-radius:10px;padding:16px"><div style="display:flex;gap:6px;align-items:flex-end;height:20px"><div style="width:24px;height:20px;background:#1F4E8C;border-radius:2px"></div><div style="width:24px;height:10px;border:1px solid #B8945A;border-radius:2px;background:repeating-linear-gradient(45deg,#DDBE8C 0 3px,#F3E6CF 3px 6px)"></div></div>현금흐름 · 흑자 단색 / 적자 모래색 빗금 + ± 기호</div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1400}}"></script>
+</body>
+</html>

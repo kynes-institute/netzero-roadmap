@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>html,body{margin:0;background:#fff;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}a{color:#1F4E8C}a:hover{color:#163A69}</style>
+</helmet>
+<div data-screen-label="Social preview" style="width:1280px;height:640px;background:#FFFFFF;position:relative;overflow:hidden;display:flex;color:#16202E">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:10px;background:#1F4E8C"></div>
+  <div style="flex:0 0 620px;padding:72px 0 64px 88px;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="assets/kynes-mark.png" alt="KYNES" style="height:40px">
+      <span style="font-size:20px;font-weight:600;color:#4A5668;letter-spacing:0.08em">KYNES</span>
+    </div>
+    <div style="margin-top:72px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:68px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">KYNES 감축 로드맵</span>
+      <span style="font-size:28px;font-weight:600;color:#3B78C2;letter-spacing:-0.01em">KYNES Net-Zero Roadmap</span>
+    </div>
+    <p style="margin:28px 0 0;font-size:26px;line-height:1.5;color:#3A4657;max-width:500px">협력사의 온실가스 배출량 산정, 감축목표, 연도별 이행 로드맵 작성 도구</p>
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:10px;font-size:18px;font-weight:600">
+      <span style="padding:7px 14px;border-radius:999px;background:#EEF4FB;color:#1F4E8C">브라우저 저장 · 서버 전송 없음</span>
+      <span style="padding:7px 14px;border-radius:999px;border:1px solid #DCE3EC;color:#4A5668">Apache-2.0</span>
+      <span style="padding:7px 14px;border-radius:999px;border:1px solid #DCE3EC;color:#4A5668">로그인 없음</span>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:0 56px 0 0">
+    <div style="width:100%;height:460px;background:#F6F8FB;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:22px;font-size:16px;color:#4A5668;font-weight:600">
+        <span style="display:flex;align-items:center;gap:8px"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" style="stroke:#8A94A3;stroke-width:3;stroke-dasharray:6 5"></line></svg>목표 경로</span>
+        <span style="display:flex;align-items:center;gap:8px"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" style="stroke:#1F4E8C;stroke-width:4"></line></svg>이행 경로</span>
+      </div>
+      <svg viewBox="0 0 580 330" width="100%" style="display:block;flex:1">
+        <line x1="20" x2="560" y1="60" y2="60" style="stroke:#E1E7EF"></line>
+        <line x1="20" x2="560" y1="140" y2="140" style="stroke:#E1E7EF"></line>
+        <line x1="20" x2="560" y1="220" y2="220" style="stroke:#E1E7EF"></line>
+        <line x1="20" x2="560" y1="300" y2="300" style="stroke:#C9D3E0"></line>
+        <path d="M40 50 L540 274" style="fill:none;stroke:#8A94A3;stroke-width:3;stroke-dasharray:10 8"></path>
+        <path d="M40 50 L140 110 L240 132 L340 234 L440 241 L540 274" style="fill:none;stroke:#1F4E8C;stroke-width:6;stroke-linejoin:round;stroke-linecap:round"></path>
+        <circle cx="40" cy="50" r="8" style="fill:#fff;stroke:#1F4E8C;stroke-width:5"></circle>
+        <circle cx="140" cy="110" r="7" style="fill:#fff;stroke:#1F4E8C;stroke-width:4"></circle>
+        <circle cx="240" cy="132" r="7" style="fill:#fff;stroke:#1F4E8C;stroke-width:4"></circle>
+        <circle cx="340" cy="234" r="7" style="fill:#fff;stroke:#1F4E8C;stroke-width:4"></circle>
+        <circle cx="440" cy="241" r="7" style="fill:#fff;stroke:#1F4E8C;stroke-width:4"></circle>
+        <rect x="531" y="265" width="18" height="18" transform="rotate(45 540 274)" style="fill:#DDBE8C;stroke:#fff;stroke-width:3"></rect>
+        <text x="40" y="326" style="font-size:16px;fill:#6B7686;text-anchor:middle">기준연도</text>
+        <text x="540" y="326" style="font-size:16px;fill:#6B7686;text-anchor:middle">목표연도</text>
+      </svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:640}}"></script>
+</body>
+</html>

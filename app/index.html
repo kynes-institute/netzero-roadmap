@@ -13,7 +13,8 @@
 <body>
   <header class="topbar no-print">
     <button id="home" class="brand" aria-label="처음 화면"><img src="./logo.png" alt="" height="28"><span><strong>KYNES 감축 로드맵</strong><small>KYNES Net-Zero Roadmap</small></span></button>
-    <div class="topbar__right"><span class="pill">브라우저 저장 · 서버 전송 없음</span><a href="https://github.com/kynes-institute/netzero-roadmap-kr" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="topbar__right"><span class="pill pill--sand" id="sample-pill" hidden>예시 데이터</span><span class="pill">브라우저 저장 · 서버 전송 없음</span><a href="https://github.com/kynes-institute/netzero-roadmap-kr" target="_blank" rel="noopener">GitHub</a></div>
+    <nav id="stepper" class="tabs" aria-label="작성 단계" hidden></nav>
   </header>
   <main id="app" class="container"></main>
   <script type="module" src="./main.ts"></script>

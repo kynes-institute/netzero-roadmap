@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>KYNES 감축 로드맵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F6F8FB;color:#16202E;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:#1F4E8C;text-underline-offset:2px}
+a:hover{color:#163A69}
+:focus-visible{outline:2px solid #3B78C2;outline-offset:2px}
+input,select,button{font-family:inherit;font-variant-numeric:tabular-nums}
+@media print{
+@page{size:A4;margin:0}
+html,body{background:#fff}
+[data-noprint]{display:none !important}
+[data-report-scroll]{overflow:visible !important;padding:0 !important;background:none !important;border:none !important}
+[data-page]{box-shadow:none !important;margin:0 !important;border:none !important;break-after:page}
+[data-main]{padding:0 !important;max-width:none !important}
+}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+{{ defs }}
+<header data-noprint="" style="position:sticky;top:0;z-index:20;background:#FFFFFF;border-bottom:1px solid #DCE3EC">
+  <div style="max-width:1240px;margin:0 auto;padding:10px clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <button onClick="{{ toStart }}" aria-label="처음 화면" style="display:flex;align-items:center;gap:10px;background:none;border:none;padding:4px 0;cursor:pointer;text-align:left">
+      <img src="assets/kynes-mark.png" alt="KYNES" style="height:26px;width:auto;display:block">
+      <span style="display:flex;flex-direction:column;line-height:1.2">
+        <span style="font-size:15px;font-weight:700;color:#16202E;letter-spacing:-0.01em">KYNES 감축 로드맵</span>
+        <span style="font-size:11.5px;color:#6B7686">KYNES Net-Zero Roadmap</span>
+      </span>
+    </button>
+    <div style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <sc-if value="{{ isSample }}" hint-placeholder-val="{{ false }}">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px"><span aria-hidden="true" style="width:7px;height:7px;background:#DDBE8C;transform:rotate(45deg)"></span>예시 데이터</span>
+      </sc-if>
+      <span title="입력값은 이 브라우저의 로컬 저장소에만 보관됩니다" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#1F4E8C;background:#EEF4FB;border:1px solid #D3E2F3;padding:3px 9px;border-radius:999px;font-weight:600"><span aria-hidden="true" style="width:7px;height:7px;border-radius:2px;background:#1F4E8C"></span>브라우저 저장 · 서버 전송 없음</span>
+      <div role="group" aria-label="언어" style="display:flex;border:1px solid #DCE3EC;border-radius:7px;overflow:hidden;font-size:12px;font-weight:600">
+        <span aria-current="true" style="padding:4px 9px;background:#16202E;color:#fff">KO</span>
+        <button disabled="" title="영문 화면 준비 중" style="padding:4px 9px;background:#fff;color:#8A94A3;border:none;font-size:12px;font-weight:600;cursor:not-allowed">EN</button>
+      </div>
+      <a href="#github" style="font-size:13px;font-weight:600;color:#4A5668;text-decoration:none;padding:4px 2px" style-hover="color:#1F4E8C">GitHub</a>
+    </div>
+  </div>
+  <sc-if value="{{ inApp }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="진행 단계" style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px);overflow-x:auto">
+      <ol style="list-style:none;margin:0;padding:0;display:flex;gap:2px;min-width:max-content">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+          <li>
+            <button onClick="{{ st.go }}" aria-current="{{ st.current }}" style="{{ st.style }}">
+              <span style="{{ st.dot }}">{{ st.mark }}</span>
+              <span>{{ st.label }}</span>
+            </button>
+          </li>
+        </sc-for>
+      </ol>
+    </nav>
+  </sc-if>
+</header>
+
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+<main style="flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:40px">
+  <section style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <img src="assets/kynes-mark.png" alt="" style="height:44px;width:auto;align-self:flex-start">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;font-weight:700;color:#3B78C2;letter-spacing:0.02em">협력사 온실가스 감축목표·이행 로드맵 작성 도구</span>
+        <h1 style="margin:0;font-size:clamp(28px,4vw,40px);line-height:1.25;letter-spacing:-0.02em;font-weight:700;color:#16202E;text-wrap:balance">KYNES 감축 로드맵</h1>
+      </div>
+      <p style="margin:0;font-size:16.5px;line-height:1.7;color:#3A4657;max-width:560px;text-wrap:pretty">원청에서 감축목표와 배출량 자료를 요청받은 협력사가 전력·연료 사용량으로 배출량을 산정하고, 감축목표와 연도별 이행 로드맵을 작성하는 도구입니다. 결과는 A4 보고서, 엑셀, 원청 제출용 CSV로 저장합니다. 탄소 전문 지식 없이 고지서 수치만으로 작성할 수 있습니다.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onClick="{{ startSample }}" style="height:46px;padding:0 22px;border-radius:8px;border:none;background:#1F4E8C;color:#fff;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:#173E70">예시 기업으로 보기</button>
+        <button onClick="{{ startNew }}" style="height:46px;padding:0 22px;border-radius:8px;border:1px solid #C7D3E3;background:#fff;color:#1F4E8C;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:#EEF4FB">새로 시작</button>
+        <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ resume }}" style="height:46px;padding:0 16px;border-radius:8px;border:none;background:none;color:#4A5668;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px">저장된 작업 이어서 보기</button>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#EEF4FB;border:1px solid #D3E2F3;border-radius:10px;padding:14px 16px;max-width:560px">
+        <span aria-hidden="true" style="flex:none;width:10px;height:10px;margin-top:6px;border-radius:2px;background:#1F4E8C"></span>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#1E3557"><strong style="font-weight:700">입력한 데이터는 이 브라우저 안에만 저장되며 서버로 전송되지 않습니다.</strong> 로그인이 없고, 외부 분석·추적 코드를 사용하지 않습니다. 다른 PC나 브라우저에서는 저장값이 보이지 않습니다.</p>
+      </div>
+    </div>
+    <div style="flex:1 1 440px;min-width:0;background:#fff;border:1px solid #DCE3EC;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:700;color:#16202E">예시정밀(주) 배출 경로 미리보기</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px"><span aria-hidden="true" style="width:6px;height:6px;background:#DDBE8C;transform:rotate(45deg)"></span>예시 데이터</span>
+      </div>
+      <div style="display:flex;gap:16px;font-size:12px;color:#4A5668;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:6px"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:#8A94A3;stroke-width:2;stroke-dasharray:5 4"></line></svg>목표 경로(점선)</span>
+        <span style="display:flex;align-items:center;gap:6px"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:#1F4E8C;stroke-width:2.5"></line><circle cx="13" cy="4" r="3" style="fill:#1F4E8C"></circle></svg>이행 경로(실선)</span>
+      </div>
+      <svg viewBox="0 0 760 320" width="100%" role="img" aria-label="예시정밀 2025년 2,039 tCO2e에서 2030년 1,183 tCO2e로 감축하는 경로" style="display:block">
+        <sc-for list="{{ lc.yTicks }}" as="t" hint-placeholder-count="6">
+          <line x1="56" x2="736" y1="{{ t.y }}" y2="{{ t.y }}" style="stroke:#E6EBF2;stroke-width:1"></line>
+          
+        </sc-for>
+        <sc-for list="{{ lc.xs }}" as="x" hint-placeholder-count="6">
+          
+        </sc-for>
+        <path d="{{ lc.targetD }}" style="fill:none;stroke:#8A94A3;stroke-width:2;stroke-dasharray:7 6"></path>
+        <path d="{{ lc.pathD }}" style="fill:none;stroke:#1F4E8C;stroke-width:3;stroke-linejoin:round"></path>
+        <sc-for list="{{ lc.pts }}" as="p" hint-placeholder-count="6">
+          <circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.5" style="fill:#fff;stroke:#1F4E8C;stroke-width:2.5"></circle>
+        </sc-for>
+      {{ lc.labels }}</svg>
+    </div>
+  </section>
+
+  <section aria-label="작성 순서" style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-size:15px;font-weight:700;color:#16202E">작성 순서</h2>
+    <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#DCE3EC;border:1px solid #DCE3EC;border-radius:10px;overflow:hidden">
+      <sc-for list="{{ overview }}" as="o" hint-placeholder-count="8">
+        <li style="background:#fff;padding:16px;display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:none;width:24px;height:24px;border-radius:6px;background:#EEF4FB;color:#1F4E8C;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ o.n }}</span>
+          <span style="display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:14px;font-weight:700;color:#16202E">{{ o.label }}</span>
+            <span style="font-size:13px;color:#5A6676;line-height:1.5">{{ o.desc }}</span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <section id="github" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;border-top:1px solid #DCE3EC;padding-top:20px;font-size:13px;color:#4A5668">
+    <span><strong style="color:#16202E">오픈소스</strong> · Apache-2.0 라이선스</span>
+    <span>소스 코드: <a href="#github">github.com/KYNES/net-zero-roadmap</a> <span style="color:#8A94A3">(링크 자리)</span></span>
+    <span>운영: KYNES(카인즈연구소)</span>
+    <span style="flex:1"></span>
+    <span style="color:#6B7686">v0.1 · 산정 결과는 참고용이며 공식 검증을 대체하지 않습니다</span>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ inApp }}" hint-placeholder-val="{{ false }}">
+<div data-main="" style="flex:1;width:100%;max-width:1240px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 56px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<main style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+  <div data-noprint="" style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:12.5px;font-weight:700;color:#3B78C2;letter-spacing:0.02em">{{ head.kicker }}</span>
+      <sc-if value="{{ isSample }}" hint-placeholder-val="{{ false }}">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px"><span aria-hidden="true" style="width:6px;height:6px;background:#DDBE8C;transform:rotate(45deg)"></span>예시 데이터 · 예시정밀(주)</span>
+      </sc-if>
+    </div>
+    <h1 style="margin:0;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.015em;color:#16202E">{{ head.title }}</h1>
+    <p style="margin:0;font-size:15px;line-height:1.65;color:#4A5668;max-width:760px;text-wrap:pretty">{{ head.desc }}</p>
+  </div>
+
+  <sc-if value="{{ is1 }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 24px">
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">회사명</span>
+        <input value="{{ c.name }}" onChange="{{ hc.name }}" placeholder="회사명" style="height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;color:#16202E;background:#fff" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">업종</span>
+        <select data-val="{{ c.sector }}" onChange="{{ hc.sector }}" style="height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 10px;font-size:15px;color:#16202E;background:#fff"><sc-for list="{{ sectors }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">사업장 수</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <input value="{{ c.sites }}" onChange="{{ hc.sites }}" inputmode="numeric" style="width:100%;height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;color:#16202E" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+          <span style="font-size:14px;color:#5A6676;flex:none">곳</span>
+        </span>
+        <span style="font-size:12.5px;color:#6B7686">{{ c.siteNote }}</span>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">기준연도</span>
+        <select data-val="{{ c.baseYear }}" onChange="{{ hc.baseYear }}" style="height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 10px;font-size:15px;color:#16202E;background:#fff">
+          <sc-for list="{{ baseYears }}" as="y" hint-placeholder-count="5"><option value="{{ y.v }}" selected="{{ y.sel }}">{{ y.v }}년</option></sc-for>
+        </select>
+        <span style="font-size:12.5px;color:#6B7686">에너지 사용량 1년치(1~12월)를 확보할 수 있는 가장 최근 연도</span>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">종업원 수 <span style="font-weight:500;color:#6B7686">(선택)</span></span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <input value="{{ c.employees }}" onChange="{{ hc.employees }}" inputmode="numeric" style="width:100%;height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;color:#16202E" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+          <span style="font-size:14px;color:#5A6676;flex:none">명</span>
+        </span>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">매출액 <span style="font-weight:500;color:#6B7686">(선택)</span></span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <input value="{{ c.revenue }}" onChange="{{ hc.revenue }}" inputmode="decimal" style="width:100%;height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;color:#16202E" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+          <span style="font-size:14px;color:#5A6676;flex:none">억원</span>
+        </span>
+      </label>
+    </section>
+    <p style="margin:0;font-size:13px;color:#5A6676;line-height:1.6">종업원 수와 매출액은 감축목표 기준별 적용 대상 여부를 확인할 때 참고하며, 보고서 표지에만 표시됩니다.</p>
+  </sc-if>
+
+  <sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #E6EBF2;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:15px;font-weight:700">{{ c.baseYear }}년 연간 사용량</h2>
+        <span style="font-size:12.5px;color:#6B7686">1~12월 합계 · 사업장 전체</span>
+      </div>
+      <sc-for list="{{ actRows }}" as="r" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid #EEF1F5;padding:14px 20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px">
+            <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:3px">
+              <span style="display:flex;align-items:center;gap:8px">
+                <label for="{{ r.id }}" style="font-size:14.5px;font-weight:700;color:#16202E">{{ r.label }}</label>
+                <span style="font-size:11px;font-weight:700;color:#1F4E8C;border:1px solid #C7D3E3;border-radius:4px;padding:0 5px;line-height:17px">{{ r.scope }}</span>
+              </span>
+              <span style="font-size:12.5px;color:#6B7686">{{ r.sub }}</span>
+            </div>
+            <div style="flex:1 1 260px;display:flex;align-items:center;gap:8px">
+              <input id="{{ r.id }}" value="{{ r.value }}" onChange="{{ r.onChange }}" inputmode="decimal" placeholder="0" style="flex:1;min-width:0;height:40px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;color:#16202E" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+              <sc-if value="{{ r.hasUnit }}" hint-placeholder-val="{{ false }}">
+                <div role="group" aria-label="전력 단위" style="display:flex;border:1px solid #C9D3E0;border-radius:7px;overflow:hidden;flex:none">
+                  <button onClick="{{ r.unitMWh }}" aria-pressed="{{ r.isMWh }}" style="{{ r.mwhStyle }}">MWh</button>
+                  <button onClick="{{ r.unitKWh }}" aria-pressed="{{ r.isKWh }}" style="{{ r.kwhStyle }}">kWh</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ r.noUnit }}" hint-placeholder-val="{{ true }}">
+                <span style="width:72px;flex:none;font-size:13.5px;color:#4A5668">{{ r.unit }}</span>
+              </sc-if>
+            </div>
+            <div style="flex:0 1 150px;display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+              <span style="font-size:15px;font-weight:700;color:#16202E">{{ r.tco2 }}</span>
+              <span style="font-size:11.5px;color:#6B7686">tCO2e</span>
+            </div>
+            <button onClick="{{ r.onHelp }}" aria-expanded="{{ r.helpOpen }}" style="flex:none;height:32px;padding:0 10px;border-radius:6px;border:1px solid #DCE3EC;background:#fff;color:#1F4E8C;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="background:#EEF4FB">고지서 위치 {{ r.helpMark }}</button>
+          </div>
+          <sc-if value="{{ r.helpOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;background:#F6F8FB;border-radius:8px;padding:14px">
+              <p style="flex:1 1 280px;margin:0;font-size:13.5px;line-height:1.65;color:#3A4657">{{ r.help }}</p>
+              <div style="flex:0 1 220px;min-height:90px;border-radius:6px;border:1px dashed #C7D3E3;background:repeating-linear-gradient(135deg,#F1F4F8 0 8px,#E8EDF4 8px 16px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#6B7686;padding:8px;text-align:center">{{ r.helpImg }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ r.hasFactor }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#4A5668">
+              <label for="{{ r.fid }}">배출계수(사용자 입력)</label>
+              <input id="{{ r.fid }}" value="{{ r.fValue }}" onChange="{{ r.onFactor }}" inputmode="decimal" placeholder="계수" style="width:110px;height:32px;border:1px dashed #9AA8BA;border-radius:6px;padding:0 8px;font-size:13px;text-align:right" style-focus="border-color:#3B78C2;outline:none">
+              <span>{{ r.fUnit }}</span>
+              <span style="color:#6B7686">· 계수 미입력 시 합계에서 제외</span>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#F6F8FB;gap:12px;flex-wrap:wrap">
+        <span style="font-size:14px;font-weight:700">합계</span>
+        <span style="font-size:18px;font-weight:700">{{ em.totalStr }} <span style="font-size:13px;font-weight:500;color:#5A6676">tCO2e</span></span>
+      </div>
+    </section>
+    <section aria-label="적용 배출계수와 출처" style="display:flex;flex-direction:column;gap:8px">
+      <h2 style="margin:0;font-size:13px;font-weight:700;color:#3A4657">적용 배출계수와 출처</h2>
+      <div style="overflow-x:auto;border:1px solid #DCE3EC;border-radius:8px;background:#fff">
+        <table style="width:100%;min-width:640px;border-collapse:collapse;font-size:12.5px;color:#4A5668">
+          <thead><tr style="background:#F6F8FB;text-align:left">
+            <th style="padding:8px 12px;font-weight:600">배출원</th><th style="padding:8px 12px;font-weight:600;text-align:right">계수</th><th style="padding:8px 12px;font-weight:600">단위</th><th style="padding:8px 12px;font-weight:600">구분</th><th style="padding:8px 12px;font-weight:600">출처·비고</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ factorRows }}" as="f" hint-placeholder-count="6">
+              <tr style="border-top:1px solid #EEF1F5">
+                <td style="padding:8px 12px;color:#16202E;font-weight:600">{{ f.label }}</td>
+                <td style="padding:8px 12px;text-align:right">{{ f.value }}</td>
+                <td style="padding:8px 12px">{{ f.unit }}</td>
+                <td style="padding:8px 12px"><span style="{{ f.badgeStyle }}">{{ f.badge }}</span></td>
+                <td style="padding:8px 12px;line-height:1.5">{{ f.src }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:0;font-size:12px;color:#6B7686;line-height:1.6">예시 데이터의 계수는 예시정밀(주) 사용량과 배출량에서 역산한 값입니다. 실제 제출 시에는 국가 온실가스종합정보센터 고시 계수와 적용 연도를 확인합니다.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is3 }}" hint-placeholder-val="{{ false }}">
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+      <div style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:13px;color:#4A5668;font-weight:600">총 배출량 ({{ c.baseYear }})</span>
+        <span style="font-size:30px;font-weight:700;letter-spacing:-0.02em">{{ em.totalStr }}</span>
+        <span style="font-size:12.5px;color:#6B7686">tCO2e</span>
+      </div>
+      <div style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:13px;color:#4A5668;font-weight:600;display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:10px;height:10px;background:#1F4E8C;border-radius:2px"></span>Scope 1 직접배출</span>
+        <span style="font-size:26px;font-weight:700">{{ em.s1Str }}</span>
+        <span style="font-size:12.5px;color:#6B7686">tCO2e · {{ em.s1Pct }} · 연료 연소, 냉매</span>
+      </div>
+      <div style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:13px;color:#4A5668;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="2" style="fill:url(#kyHatch)"></rect></svg>Scope 2 간접배출</span>
+        <span style="font-size:26px;font-weight:700">{{ em.s2Str }}</span>
+        <span style="font-size:12.5px;color:#6B7686">tCO2e · {{ em.s2Pct }} · 구입 전력</span>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:15px;font-weight:700">배출원별 배출량</h2>
+        <div style="display:flex;gap:14px;font-size:12px;color:#4A5668">
+          <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:14px;height:10px;background:#1F4E8C;border-radius:2px"></span>S1 · Scope 1</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="14" height="10" aria-hidden="true"><rect width="14" height="10" rx="2" style="fill:url(#kyHatch)"></rect></svg>S2 · Scope 2</span>
+        </div>
+      </div>
+      <sc-if value="{{ em.empty }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;padding:28px;text-align:center;font-size:14px;color:#6B7686;background:#F6F8FB;border-radius:8px">입력된 사용량이 없습니다. 2단계에서 에너지 사용량을 입력하면 배출원별 차트가 표시됩니다.</p>
+      </sc-if>
+      <div role="list" style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ em.rows }}" as="r" hint-placeholder-count="4">
+          <div role="listitem" style="display:grid;grid-template-columns:minmax(84px,130px) minmax(0,1fr) minmax(112px,auto);align-items:center;gap:12px">
+            <span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#16202E"><span style="font-size:10.5px;font-weight:700;color:#1F4E8C;border:1px solid #C7D3E3;border-radius:4px;padding:0 4px;line-height:16px">{{ r.scopeTag }}</span>{{ r.label }}</span>
+            <svg width="100%" height="18" aria-hidden="true" style="display:block"><rect x="0" y="0" width="100%" height="18" rx="3" style="fill:#F1F4F8"></rect><rect x="0" y="0" width="{{ r.w }}" height="18" rx="3" style="{{ r.fillStyle }}"></rect></svg>
+            <span style="display:flex;gap:10px;justify-content:flex-end;font-size:14px"><strong style="font-weight:700">{{ r.tStr }}</strong><span style="color:#5A6676;width:48px;text-align:right">{{ r.pct }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;overflow-x:auto">
+      <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14px">
+        <caption style="text-align:left;padding:14px 20px 8px;font-size:15px;font-weight:700;color:#16202E">배출원별 비중</caption>
+        <thead><tr style="text-align:left;color:#4A5668;font-size:12.5px;border-bottom:1px solid #DCE3EC">
+          <th style="padding:8px 20px;font-weight:600">배출원</th><th style="padding:8px 12px;font-weight:600">구분</th><th style="padding:8px 12px;font-weight:600;text-align:right">사용량</th><th style="padding:8px 12px;font-weight:600;text-align:right">배출량(tCO2e)</th><th style="padding:8px 20px;font-weight:600;text-align:right">비중</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ em.rows }}" as="r" hint-placeholder-count="4">
+            <tr style="border-bottom:1px solid #EEF1F5">
+              <td style="padding:10px 20px;font-weight:600">{{ r.label }}</td>
+              <td style="padding:10px 12px;color:#4A5668">{{ r.scopeName }}</td>
+              <td style="padding:10px 12px;text-align:right;color:#4A5668">{{ r.act }}</td>
+              <td style="padding:10px 12px;text-align:right;font-weight:600">{{ r.tStr }}</td>
+              <td style="padding:10px 20px;text-align:right">{{ r.pct }}</td>
+            </tr>
+          </sc-for>
+          <tr style="background:#F6F8FB;font-weight:700"><td style="padding:10px 20px">합계</td><td></td><td></td><td style="padding:10px 12px;text-align:right">{{ em.totalStr }}</td><td style="padding:10px 20px;text-align:right">100%</td></tr>
+        </tbody>
+      </table>
+      <sc-if value="{{ isPristine }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;padding:10px 20px 14px;font-size:12px;color:#6B7686">예시 데이터의 배출원별 값은 반올림 값으로, 항목 합계와 총 배출량(2,039 tCO2e)이 1 t 차이 납니다.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is4 }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="목표 기준" role="radiogroup" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      <button role="radio" aria-checked="{{ tg.isSbti }}" onClick="{{ tg.pickSbti }}" style="{{ tg.sbtiStyle }}">
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%"><span style="font-size:15px;font-weight:700;color:#16202E">SBTi 중소기업 트랙</span><span style="font-size:13px;font-weight:700;color:#1F4E8C">{{ tg.sbtiMark }}</span></span>
+        <span style="font-size:13.5px;color:#4A5668;line-height:1.55">현행 감축률 예시 42%를 기준연도 배출량에 적용합니다.</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px">예시값 · 42%</span>
+      </button>
+      <button role="radio" aria-checked="{{ tg.isCustom }}" onClick="{{ tg.pickCustom }}" style="{{ tg.customStyle }}">
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%"><span style="font-size:15px;font-weight:700;color:#16202E">원청 요구·자체 목표</span><span style="font-size:13px;font-weight:700;color:#1F4E8C">{{ tg.customMark }}</span></span>
+        <span style="font-size:13.5px;color:#4A5668;line-height:1.55">원청 공급망 지침이나 회사 자체 목표의 감축률을 직접 입력합니다.</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;border:1px dashed #9AA8BA;color:#4A5668;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px">사용자 입력</span>
+      </button>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 24px;align-items:end">
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">감축률</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <input value="{{ tg.pctVal }}" onChange="{{ tg.onPct }}" disabled="{{ tg.isSbti }}" inputmode="decimal" style="width:100%;height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right;color:#16202E;background:#fff" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+          <span style="font-size:14px;color:#5A6676">%</span>
+        </span>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-size:13px;font-weight:600;color:#3A4657">목표연도</span>
+        <select data-val="{{ tg.targetYear }}" onChange="{{ tg.onYear }}" style="height:42px;border:1px solid #C9D3E0;border-radius:7px;padding:0 10px;font-size:15px;background:#fff;color:#16202E">
+          <sc-for list="{{ targetYears }}" as="y" hint-placeholder-count="6"><option value="{{ y.v }}" selected="{{ y.sel }}">{{ y.v }}년</option></sc-for>
+        </select>
+      </label>
+      <div style="display:flex;flex-direction:column;gap:4px;background:#EEF4FB;border-radius:8px;padding:12px 14px">
+        <span style="font-size:12.5px;color:#1E3557;font-weight:600">목표 배출량 ({{ tg.targetYear }})</span>
+        <span style="font-size:24px;font-weight:700;color:#1F4E8C">{{ tg.targetStr }} <span style="font-size:13px;font-weight:500">tCO2e</span></span>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:15px;font-weight:700">산정식</h2>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px">
+        <span style="padding:8px 12px;border:1px solid #DCE3EC;border-radius:7px">기준연도 배출 <strong>{{ em.totalStr }}</strong></span>
+        <span aria-hidden="true">×</span>
+        <span style="padding:8px 12px;border:1px solid #DCE3EC;border-radius:7px">(1 − <strong>{{ tg.pctStr }}</strong>)</span>
+        <span aria-hidden="true">=</span>
+        <span style="padding:8px 12px;border:1px solid #1F4E8C;border-radius:7px;color:#1F4E8C">목표 배출 <strong>{{ tg.targetStr }}</strong> tCO2e</span>
+      </div>
+      <p style="margin:0;font-size:13px;color:#5A6676">연간 필요 감축량은 {{ tg.perYear }} tCO2e이며, 기준연도에서 목표연도까지 직선 경로를 목표 경로로 사용합니다.</p>
+    </section>
+    <div role="note" style="display:flex;gap:12px;align-items:flex-start;background:#FBF7F0;border:1px solid #EAD9BC;border-radius:10px;padding:14px 16px">
+      <span aria-hidden="true" style="flex:none;font-size:13px;font-weight:800;color:#6E4F1F;border:1.5px solid #B8945A;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center">!</span>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#4E3B1C"><strong>기준 버전 안내</strong> · SBTi 등 외부 기준의 감축률, 적용 범위, 중소기업 자격 요건은 개정될 수 있습니다. 이 화면의 42%는 예시 데이터의 값이며, 제출 전에는 기준 원문과 적용 버전·발효일을 확인하고 보고서의 가정·출처 항목에 기재합니다.</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is5 }}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #E6EBF2">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#4A5668;align-items:center">
+          <span style="font-weight:600;color:#3A4657">값 구분</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;background:#EEF4FB;border:1px solid #C7D9EE;color:#1F4E8C;font-weight:600;padding:1px 7px;border-radius:999px">출처값</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-weight:600;padding:1px 7px;border-radius:999px">예시값</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;border:1px dashed #9AA8BA;color:#4A5668;font-weight:600;padding:1px 7px;border-radius:999px">사용자 입력</span>
+        </div>
+        <button onClick="{{ ms.add }}" style="height:36px;padding:0 14px;border-radius:7px;border:1px solid #C7D3E3;background:#fff;color:#1F4E8C;font-size:13.5px;font-weight:600;cursor:pointer" style-hover="background:#EEF4FB">+ 감축수단 추가</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;min-width:960px;border-collapse:collapse;font-size:14px">
+          <thead><tr style="text-align:left;color:#4A5668;font-size:12.5px;background:#F6F8FB">
+            <th style="padding:9px 12px 9px 20px;font-weight:600">감축수단</th>
+            <th style="padding:9px 8px;font-weight:600">시작연도</th>
+            <th style="padding:9px 8px;font-weight:600;text-align:right">감축량<br><span style="font-weight:500">tCO2e/년</span></th>
+            <th style="padding:9px 8px;font-weight:600;text-align:right">투자비<br><span style="font-weight:500">만원</span></th>
+            <th style="padding:9px 8px;font-weight:600;text-align:right">연간 절감액<br><span style="font-weight:500">만원/년</span></th>
+            <th style="padding:9px 8px;font-weight:600;text-align:right">회수기간<br><span style="font-weight:500">자동 계산</span></th>
+            <th style="padding:9px 8px;font-weight:600">구분</th>
+            <th style="padding:9px 20px 9px 8px;font-weight:600"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">삭제</span></th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ ms.rows }}" as="m" hint-placeholder-count="7">
+              <tr style="border-top:1px solid #EEF1F5">
+                <td style="padding:8px 8px 8px 20px"><input aria-label="감축수단 이름" value="{{ m.name }}" onChange="{{ m.onName }}" placeholder="감축수단 이름" style="width:100%;min-width:200px;height:36px;border:1px solid transparent;border-radius:6px;padding:0 8px;font-size:14px;font-weight:600;color:#16202E;background:transparent" style-hover="border-color:#DCE3EC" style-focus="border-color:#3B78C2;outline:none;background:#fff"></td>
+                <td style="padding:8px"><input aria-label="시작연도" value="{{ m.startYear }}" onChange="{{ m.onStart }}" inputmode="numeric" style="width:72px;height:36px;border:1px solid #DCE3EC;border-radius:6px;padding:0 8px;font-size:14px;text-align:right" style-focus="border-color:#3B78C2;outline:none"></td>
+                <td style="padding:8px;text-align:right"><input aria-label="감축량" value="{{ m.reduction }}" onChange="{{ m.onRed }}" inputmode="decimal" style="width:84px;height:36px;border:1px solid #DCE3EC;border-radius:6px;padding:0 8px;font-size:14px;text-align:right" style-focus="border-color:#3B78C2;outline:none"></td>
+                <td style="padding:8px;text-align:right"><input aria-label="투자비" value="{{ m.capex }}" onChange="{{ m.onCapex }}" inputmode="decimal" style="width:96px;height:36px;border:1px solid #DCE3EC;border-radius:6px;padding:0 8px;font-size:14px;text-align:right" style-focus="border-color:#3B78C2;outline:none"></td>
+                <td style="padding:8px;text-align:right"><input aria-label="연간 절감액" value="{{ m.saving }}" onChange="{{ m.onSave }}" inputmode="decimal" style="width:96px;height:36px;border:1px solid #DCE3EC;border-radius:6px;padding:0 8px;font-size:14px;text-align:right" style-focus="border-color:#3B78C2;outline:none"></td>
+                <td style="padding:8px;text-align:right;font-weight:600;color:#16202E;white-space:nowrap">{{ m.payback }}</td>
+                <td style="padding:8px"><span style="{{ m.badgeStyle }}">{{ m.badge }}</span></td>
+                <td style="padding:8px 20px 8px 8px"><button onClick="{{ m.onDel }}" aria-label="{{ m.delLabel }}" style="height:30px;padding:0 8px;border-radius:6px;border:1px solid transparent;background:none;color:#6B7686;font-size:12.5px;cursor:pointer" style-hover="border-color:#E5C9C9;color:#9B2C2C">삭제</button></td>
+              </tr>
+            </sc-for>
+            <tr style="border-top:1px solid #DCE3EC;background:#F6F8FB;font-weight:700">
+              <td style="padding:12px 20px">합계 ({{ ms.count }}개)</td><td></td>
+              <td style="padding:12px 18px;text-align:right">{{ ms.redStr }}</td>
+              <td style="padding:12px 18px;text-align:right">{{ ms.capexStr }}</td>
+              <td style="padding:12px 18px;text-align:right">{{ ms.saveStr }}</td>
+              <td style="padding:12px 8px;text-align:right">{{ ms.paybackStr }}</td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <sc-if value="{{ ms.empty }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;padding:24px;text-align:center;font-size:14px;color:#6B7686">등록된 감축수단이 없습니다. 감축수단 추가 버튼으로 행을 만듭니다.</p>
+      </sc-if>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:14px;font-weight:700">부족분 보완 · 재생에너지 구매</span>
+        <span style="font-size:13px;color:#5A6676;line-height:1.55">목표연도에 녹색프리미엄·REC 등으로 구매하는 전력량입니다. 전력 배출계수를 곱해 목표연도 배출에서 차감합니다.</span>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px">
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">재생에너지 구매량</span>
+        <input value="{{ renew }}" onChange="{{ onRenew }}" inputmode="decimal" style="width:120px;height:40px;border:1px solid #C9D3E0;border-radius:7px;padding:0 12px;font-size:15px;text-align:right" style-focus="border-color:#3B78C2;outline:none;box-shadow:0 0 0 3px #DCE8F6">
+        <span style="font-size:14px;color:#4A5668">MWh</span>
+      </label>
+      <span style="font-size:14px;color:#16202E">차감 <strong>{{ renewT }}</strong> tCO2e</span>
+    </section>
+    <p style="margin:0;font-size:12.5px;color:#6B7686;line-height:1.6">회수기간 = 투자비 ÷ 연간 절감액(단순 회수기간, 보조금·할인율 미반영). 감축량은 시작연도부터 전액 반영합니다. 연간 절감액이 0이면 회수기간을 표시하지 않습니다.</p>
+  </sc-if>
+
+  <sc-if value="{{ is6 }}" hint-placeholder-val="{{ false }}">
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+      <sc-for list="{{ sumCards }}" as="k" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:5px">
+          <span style="font-size:12.5px;color:#4A5668;font-weight:600">{{ k.label }}</span>
+          <span style="font-size:22px;font-weight:700;letter-spacing:-0.01em">{{ k.value }} <span style="font-size:12.5px;font-weight:500;color:#5A6676">{{ k.unit }}</span></span>
+          <span style="font-size:12px;color:#6B7686">{{ k.note }}</span>
+        </div>
+      </sc-for>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h2 style="margin:0;font-size:15px;font-weight:700">배출 경로 ({{ c.baseYear }}~{{ tg.targetYear }})</h2>
+        <div style="display:flex;gap:16px;font-size:12.5px;color:#4A5668;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:6px"><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" style="stroke:#8A94A3;stroke-width:2;stroke-dasharray:5 4"></line></svg>목표 경로(점선)</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" style="stroke:#1F4E8C;stroke-width:2.5"></line><circle cx="14" cy="4" r="3" style="fill:#1F4E8C"></circle></svg>이행 경로(실선)</span>
+          <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:10px;height:10px;background:#DDBE8C;transform:rotate(45deg)"></span>남는 격차</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <svg viewBox="0 0 760 320" width="100%" role="img" aria-label="{{ lc.aria }}" style="display:block;min-width:560px">
+          <sc-for list="{{ lc.yTicks }}" as="t" hint-placeholder-count="6">
+            <line x1="56" x2="736" y1="{{ t.y }}" y2="{{ t.y }}" style="stroke:#E6EBF2;stroke-width:1"></line>
+            
+          </sc-for>
+          <sc-for list="{{ lc.xs }}" as="x" hint-placeholder-count="6">
+            
+          </sc-for>
+          <path d="{{ lc.targetD }}" style="fill:none;stroke:#8A94A3;stroke-width:2;stroke-dasharray:7 6"></path>
+          <path d="{{ lc.pathD }}" style="fill:none;stroke:#1F4E8C;stroke-width:3;stroke-linejoin:round"></path>
+          <sc-for list="{{ lc.pts }}" as="p" hint-placeholder-count="6">
+            <circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.5" style="fill:#fff;stroke:#1F4E8C;stroke-width:2.5"></circle>
+            
+          </sc-for>
+          <sc-for list="{{ lc.gap }}" as="g" hint-placeholder-count="1">
+            <line x1="{{ g.x }}" x2="{{ g.x }}" y1="{{ g.y1 }}" y2="{{ g.y2 }}" style="stroke:#B8945A;stroke-width:6;stroke-linecap:round;opacity:0.7"></line>
+            <rect x="{{ g.rx }}" y="{{ g.ry }}" width="{{ g.sz }}" height="{{ g.sz }}" style="fill:#DDBE8C;stroke:#B8945A"></rect>
+            
+          </sc-for>
+        {{ lc.labels }}</svg>
+      </div>
+      <div style="overflow-x:auto;border-top:1px solid #EEF1F5;padding-top:8px">
+        <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:13px">
+          <thead><tr style="color:#4A5668"><th style="text-align:left;padding:6px 8px;font-weight:600">tCO2e</th><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><th style="text-align:right;padding:6px 8px;font-weight:600">{{ r.year }}</th></sc-for></tr></thead>
+          <tbody>
+            <tr style="border-top:1px solid #EEF1F5"><td style="padding:6px 8px;color:#4A5668">목표 경로</td><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><td style="text-align:right;padding:6px 8px;color:#4A5668">{{ r.target }}</td></sc-for></tr>
+            <tr style="border-top:1px solid #EEF1F5"><td style="padding:6px 8px;font-weight:600">이행 경로</td><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><td style="text-align:right;padding:6px 8px;font-weight:700">{{ r.path }}</td></sc-for></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <h2 style="margin:0;font-size:15px;font-weight:700">누적 현금흐름 <span style="font-size:12.5px;font-weight:500;color:#6B7686">(만원)</span></h2>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#3A4657;flex-wrap:wrap">
+          <span style="font-weight:600">보조율</span>
+          <input type="range" min="0" max="90" step="5" value="{{ subsidy }}" onChange="{{ onSubsidy }}" aria-label="보조율" style="width:160px;accent-color:#1F4E8C">
+          <input value="{{ subsidy }}" onChange="{{ onSubsidy }}" inputmode="numeric" aria-label="보조율 직접 입력" style="width:56px;height:34px;border:1px solid #C9D3E0;border-radius:6px;padding:0 8px;font-size:14px;text-align:right">
+          <span>%</span>
+          <sc-if value="{{ isSample }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#6E4F1F;background:#FBF4E8;border:1px solid #E8D3AE;border-radius:999px;padding:1px 7px;font-weight:600">가정값 50%</span></sc-if>
+        </label>
+      </div>
+      <div style="display:flex;gap:16px;font-size:12.5px;color:#4A5668;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:12px;height:12px;background:#1F4E8C;border-radius:2px"></span>+ 누적 흑자</span>
+        <span style="display:flex;align-items:center;gap:6px"><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="2" style="fill:url(#kySand)"></rect></svg>− 누적 적자</span>
+      </div>
+      <div style="overflow-x:auto">
+        <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="{{ cc.aria }}" style="display:block;min-width:560px">
+          <sc-for list="{{ cc.ticks }}" as="t" hint-placeholder-count="5">
+            <line x1="64" x2="744" y1="{{ t.y }}" y2="{{ t.y }}" style="stroke:#E6EBF2;stroke-width:1"></line>
+            
+          </sc-for>
+          <line x1="64" x2="744" y1="{{ cc.zero }}" y2="{{ cc.zero }}" style="stroke:#16202E;stroke-width:1.2"></line>
+          <sc-for list="{{ cc.bars }}" as="b" hint-placeholder-count="10">
+            <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="2" style="{{ b.fillStyle }}"></rect>
+            
+            
+          </sc-for>
+        {{ cc.labels }}</svg>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:#6B7686;line-height:1.6">가정: 투자비는 시작연도에 자부담분(투자비 × (1 − 보조율))만 지출하고, 연간 절감액은 시작연도부터 발생합니다. 물가·할인율·유지보수비는 반영하지 않습니다.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ is7 }}" hint-placeholder-val="{{ false }}">
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+      <sc-for list="{{ programs }}" as="p" hint-placeholder-count="3">
+        <article style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:12.5px;color:#4A5668">{{ p.org }}</span>
+            <h2 style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#16202E">{{ p.name }}</h2>
+          </div>
+          <div style="background:#EEF4FB;border-radius:7px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:11.5px;color:#1E3557;font-weight:600">지원 내용</span>
+            <span style="font-size:14px;font-weight:600;color:#1F4E8C">{{ p.support }}</span>
+          </div>
+          <div style="flex:1"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #EEF1F5;padding-top:12px">
+            <span style="font-size:12px;color:#6B7686">마지막 확인 {{ p.checked }}</span>
+            <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:600">사업 안내 페이지 ↗</a>
+          </div>
+        </article>
+      </sc-for>
+    </section>
+    <div role="note" style="display:flex;gap:12px;align-items:flex-start;background:#FBF7F0;border:1px solid #EAD9BC;border-radius:10px;padding:14px 16px">
+      <span aria-hidden="true" style="flex:none;font-size:13px;font-weight:800;color:#6E4F1F;border:1.5px solid #B8945A;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center">!</span>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#4E3B1C">지원 비율·한도·신청 기간은 연도별 공고에 따라 달라집니다. 카드의 내용은 마지막 확인일 기준이며, 신청 전 주관기관 공고문을 확인합니다. 지원사업 목록은 GitHub 저장소에서 갱신합니다.</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ is8 }}" hint-placeholder-val="{{ false }}">
+    <div data-noprint="" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:14px 16px">
+      <button onClick="{{ exportPdf }}" style="height:40px;padding:0 18px;border-radius:8px;border:none;background:#1F4E8C;color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#173E70">PDF 저장</button>
+      <button onClick="{{ exportXls }}" style="height:40px;padding:0 18px;border-radius:8px;border:1px solid #C7D3E3;background:#fff;color:#1F4E8C;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#EEF4FB">엑셀 저장</button>
+      <button onClick="{{ exportCsv }}" style="height:40px;padding:0 18px;border-radius:8px;border:1px solid #C7D3E3;background:#fff;color:#1F4E8C;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#EEF4FB">원청 제출용 CSV</button>
+      <span style="flex:1"></span>
+      <span style="font-size:12.5px;color:#6B7686">파일은 이 PC에서 생성되며 외부로 전송되지 않습니다</span>
+    </div>
+
+    <div data-report-scroll="" style="overflow-x:auto;background:#E9EEF4;border-radius:10px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:24px">
+      <article data-page="" data-screen-label="보고서 1 표지" style="width:794px;min-height:1123px;flex:none;background:#fff;box-shadow:0 1px 3px rgba(22,32,46,0.12);padding:72px 72px 56px;display:flex;flex-direction:column;color:#16202E">
+        <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/kynes-mark.png" alt="KYNES" style="height:30px"><span style="font-size:12px;color:#6B7686">작성일 {{ rp.date }}</span></div>
+        <div style="height:4px;width:56px;background:#DDBE8C;margin-top:200px"></div>
+        <span style="margin-top:20px;font-size:15px;font-weight:600;color:#3B78C2">온실가스 감축목표·이행 로드맵</span>
+        <h1 style="margin:10px 0 0;font-size:40px;line-height:1.25;letter-spacing:-0.02em;font-weight:700">{{ rp.company }}</h1>
+        <p style="margin:12px 0 0;font-size:16px;color:#4A5668">{{ rp.sub }}</p>
+        <div style="margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #1F4E8C">
+          <div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#4A5668">기준연도 배출 ({{ c.baseYear }})</span><span style="font-size:24px;font-weight:700">{{ em.totalStr }}</span><span style="font-size:12px;color:#6B7686">tCO2e</span></div>
+          <div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#4A5668">목표 배출 ({{ tg.targetYear }})</span><span style="font-size:24px;font-weight:700">{{ tg.targetStr }}</span><span style="font-size:12px;color:#6B7686">tCO2e · −{{ tg.pctStr }}</span></div>
+          <div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#4A5668">이행 경로 ({{ tg.targetYear }})</span><span style="font-size:24px;font-weight:700">{{ rp.pathEnd }}</span><span style="font-size:12px;color:#6B7686">tCO2e · 격차 {{ rp.gap }}</span></div>
+        </div>
+        <div style="flex:1"></div>
+        <sc-if value="{{ isSample }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 12px;font-size:13px;color:#6E4F1F">예시 데이터 · 이 보고서의 모든 수치는 설명용 가상 데이터이며 단가는 가정입니다.</p></sc-if>
+        <div style="border-top:1px solid #DCE3EC;padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#6B7686"><span>KYNES 감축 로드맵 v0.1 · KYNES(카인즈연구소)</span><span>1 / 4</span></div>
+      </article>
+
+      <article data-page="" data-screen-label="보고서 2 배출·목표" style="width:794px;min-height:1123px;flex:none;background:#fff;box-shadow:0 1px 3px rgba(22,32,46,0.12);padding:64px 72px 56px;display:flex;flex-direction:column;gap:20px;color:#16202E">
+        <h2 style="margin:0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">1. 배출 현황 ({{ c.baseYear }})</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div style="background:#F6F8FB;padding:14px;border-radius:6px"><div style="font-size:13px;color:#4A5668">총 배출량</div><div style="font-size:22px;font-weight:700">{{ em.totalStr }} <span style="font-size:12px;font-weight:500">tCO2e</span></div></div>
+          <div style="background:#F6F8FB;padding:14px;border-radius:6px"><div style="font-size:13px;color:#4A5668">Scope 1</div><div style="font-size:22px;font-weight:700">{{ em.s1Str }} <span style="font-size:12px;font-weight:500">{{ em.s1Pct }}</span></div></div>
+          <div style="background:#F6F8FB;padding:14px;border-radius:6px"><div style="font-size:13px;color:#4A5668">Scope 2</div><div style="font-size:22px;font-weight:700">{{ em.s2Str }} <span style="font-size:12px;font-weight:500">{{ em.s2Pct }}</span></div></div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="border-bottom:1px solid #16202E;text-align:left"><th style="padding:7px 4px">배출원</th><th style="padding:7px 4px">구분</th><th style="padding:7px 4px;text-align:right">사용량</th><th style="padding:7px 4px;text-align:right">배출계수</th><th style="padding:7px 4px;text-align:right">tCO2e</th><th style="padding:7px 4px;text-align:right">비중</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ em.rows }}" as="r" hint-placeholder-count="4">
+              <tr style="border-bottom:1px solid #DCE3EC"><td style="padding:7px 4px">{{ r.label }}</td><td style="padding:7px 4px">{{ r.scopeName }}</td><td style="padding:7px 4px;text-align:right">{{ r.act }}</td><td style="padding:7px 4px;text-align:right">{{ r.factor }}</td><td style="padding:7px 4px;text-align:right;font-weight:600">{{ r.tStr }}</td><td style="padding:7px 4px;text-align:right">{{ r.pct }}</td></tr>
+            </sc-for>
+            <tr style="font-weight:700"><td style="padding:7px 4px">합계</td><td></td><td></td><td></td><td style="padding:7px 4px;text-align:right">{{ em.totalStr }}</td><td style="padding:7px 4px;text-align:right">100%</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ em.rows }}" as="r" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:13px">
+              <span>{{ r.scopeTag }} {{ r.label }}</span>
+              <svg width="100%" height="14" aria-hidden="true"><rect width="100%" height="14" style="fill:#F1F4F8"></rect><rect width="{{ r.w }}" height="14" style="{{ r.fillStyle }}"></rect></svg>
+              <span style="text-align:right">{{ r.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <h2 style="margin:20px 0 0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">2. 감축목표</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <tbody>
+            <tr style="border-bottom:1px solid #DCE3EC"><th style="text-align:left;padding:8px 4px;width:180px;color:#4A5668;font-weight:600">적용 기준</th><td style="padding:8px 4px">{{ tg.ruleName }}</td></tr>
+            <tr style="border-bottom:1px solid #DCE3EC"><th style="text-align:left;padding:8px 4px;color:#4A5668;font-weight:600">기준연도 · 목표연도</th><td style="padding:8px 4px">{{ c.baseYear }}년 → {{ tg.targetYear }}년</td></tr>
+            <tr style="border-bottom:1px solid #DCE3EC"><th style="text-align:left;padding:8px 4px;color:#4A5668;font-weight:600">감축률</th><td style="padding:8px 4px">{{ tg.pctStr }} (기준연도 대비)</td></tr>
+            <tr style="border-bottom:1px solid #DCE3EC"><th style="text-align:left;padding:8px 4px;color:#4A5668;font-weight:600">목표 배출량</th><td style="padding:8px 4px;font-weight:700">{{ tg.targetStr }} tCO2e</td></tr>
+          </tbody>
+        </table>
+        <div style="flex:1"></div>
+        <div style="border-top:1px solid #DCE3EC;padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#6B7686"><span>{{ rp.company }} · 감축목표·이행 로드맵</span><span>2 / 4</span></div>
+      </article>
+
+      <article data-page="" data-screen-label="보고서 3 감축수단·로드맵" style="width:794px;min-height:1123px;flex:none;background:#fff;box-shadow:0 1px 3px rgba(22,32,46,0.12);padding:64px 72px 56px;display:flex;flex-direction:column;gap:20px;color:#16202E">
+        <h2 style="margin:0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">3. 감축수단</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="border-bottom:1px solid #16202E;text-align:left"><th style="padding:7px 4px">감축수단</th><th style="padding:7px 4px;text-align:right">시작</th><th style="padding:7px 4px;text-align:right">감축 t/년</th><th style="padding:7px 4px;text-align:right">투자비 만원</th><th style="padding:7px 4px;text-align:right">절감 만원/년</th><th style="padding:7px 4px;text-align:right">회수</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ ms.rows }}" as="m" hint-placeholder-count="7">
+              <tr style="border-bottom:1px solid #DCE3EC"><td style="padding:7px 4px">{{ m.name }}</td><td style="padding:7px 4px;text-align:right">{{ m.startYear }}</td><td style="padding:7px 4px;text-align:right">{{ m.redStr }}</td><td style="padding:7px 4px;text-align:right">{{ m.capexStr }}</td><td style="padding:7px 4px;text-align:right">{{ m.saveStr }}</td><td style="padding:7px 4px;text-align:right">{{ m.payback }}</td></tr>
+            </sc-for>
+            <tr style="font-weight:700"><td style="padding:7px 4px">합계</td><td></td><td style="padding:7px 4px;text-align:right">{{ ms.redStr }}</td><td style="padding:7px 4px;text-align:right">{{ ms.capexStr }}</td><td style="padding:7px 4px;text-align:right">{{ ms.saveStr }}</td><td style="padding:7px 4px;text-align:right">{{ ms.paybackStr }}</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:0;font-size:13px;color:#4A5668">목표연도 재생에너지 구매 {{ renew }} MWh(차감 {{ renewT }} tCO2e)를 함께 반영합니다.</p>
+        <h2 style="margin:12px 0 0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">4. 이행 로드맵</h2>
+        <div style="display:flex;gap:16px;font-size:12px;color:#4A5668">
+          <span style="display:flex;align-items:center;gap:6px"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:#8A94A3;stroke-width:2;stroke-dasharray:5 4"></line></svg>목표 경로(점선)</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:#1F4E8C;stroke-width:2.5"></line></svg>이행 경로(실선)</span>
+        </div>
+        <svg viewBox="0 0 760 320" width="100%" aria-hidden="true" style="display:block">
+          <sc-for list="{{ lc.yTicks }}" as="t" hint-placeholder-count="6">
+            <line x1="56" x2="736" y1="{{ t.y }}" y2="{{ t.y }}" style="stroke:#E6EBF2"></line>
+            
+          </sc-for>
+          <sc-for list="{{ lc.xs }}" as="x" hint-placeholder-count="6"></sc-for>
+          <path d="{{ lc.targetD }}" style="fill:none;stroke:#8A94A3;stroke-width:2;stroke-dasharray:7 6"></path>
+          <path d="{{ lc.pathD }}" style="fill:none;stroke:#1F4E8C;stroke-width:3"></path>
+          <sc-for list="{{ lc.pts }}" as="p" hint-placeholder-count="6">
+            <circle cx="{{ p.x }}" cy="{{ p.y }}" r="4" style="fill:#fff;stroke:#1F4E8C;stroke-width:2.5"></circle>
+            
+          </sc-for>
+        {{ lc.labels }}</svg>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="border-bottom:1px solid #16202E"><th style="text-align:left;padding:6px 4px">tCO2e</th><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><th style="text-align:right;padding:6px 4px">{{ r.year }}</th></sc-for></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #DCE3EC"><td style="padding:6px 4px">목표 경로</td><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><td style="text-align:right;padding:6px 4px">{{ r.target }}</td></sc-for></tr>
+            <tr style="border-bottom:1px solid #DCE3EC;font-weight:700"><td style="padding:6px 4px">이행 경로</td><sc-for list="{{ lc.rows }}" as="r" hint-placeholder-count="6"><td style="text-align:right;padding:6px 4px">{{ r.path }}</td></sc-for></tr>
+          </tbody>
+        </table>
+        <div style="flex:1"></div>
+        <div style="border-top:1px solid #DCE3EC;padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#6B7686"><span>{{ rp.company }} · 감축목표·이행 로드맵</span><span>3 / 4</span></div>
+      </article>
+
+      <article data-page="" data-screen-label="보고서 4 투자·가정" style="width:794px;min-height:1123px;flex:none;background:#fff;box-shadow:0 1px 3px rgba(22,32,46,0.12);padding:64px 72px 56px;display:flex;flex-direction:column;gap:20px;color:#16202E">
+        <h2 style="margin:0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">5. 투자 요약 (보조율 {{ subsidy }}% 가정)</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+          <sc-for list="{{ sumCards }}" as="k" hint-placeholder-count="4">
+            <div style="background:#F6F8FB;padding:12px;border-radius:6px;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#4A5668">{{ k.label }}</span><span style="font-size:18px;font-weight:700">{{ k.value }} <span style="font-size:11px;font-weight:500">{{ k.unit }}</span></span></div>
+          </sc-for>
+        </div>
+        <svg viewBox="0 0 760 280" width="100%" aria-hidden="true" style="display:block">
+          <sc-for list="{{ cc.ticks }}" as="t" hint-placeholder-count="5">
+            <line x1="64" x2="744" y1="{{ t.y }}" y2="{{ t.y }}" style="stroke:#E6EBF2"></line>
+            
+          </sc-for>
+          <line x1="64" x2="744" y1="{{ cc.zero }}" y2="{{ cc.zero }}" style="stroke:#16202E;stroke-width:1.2"></line>
+          <sc-for list="{{ cc.bars }}" as="b" hint-placeholder-count="10">
+            <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" style="{{ b.fillStyle }}"></rect>
+            
+            
+          </sc-for>
+        {{ cc.labels }}</svg>
+        <p style="margin:0;font-size:12.5px;color:#4A5668">누적 현금흐름(만원). 막대 라벨은 억원·만원 단위입니다.</p>
+        <h2 style="margin:12px 0 0;font-size:20px;font-weight:700;border-bottom:2px solid #1F4E8C;padding-bottom:8px">6. 가정·출처</h2>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.6;color:#2A3544">
+          <sc-for list="{{ assumptions }}" as="a" hint-placeholder-count="6"><li>{{ a }}</li></sc-for>
+        </ol>
+        <div style="flex:1"></div>
+        <div style="border-top:1px solid #DCE3EC;padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#6B7686"><span>{{ rp.company }} · 감축목표·이행 로드맵</span><span>4 / 4</span></div>
+      </article>
+    </div>
+
+    <section data-noprint="" style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center">
+      <img src="assets/kynes-mark.png" alt="" style="height:30px">
+      <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:15px;font-weight:700">KYNES 상담 문의</span>
+        <span style="font-size:13.5px;color:#4A5668;line-height:1.6">배출계수 적용, 원청 제출 양식, 감축수단 검토, 지원사업 신청에 관한 상담을 제공합니다. 문의 메일에는 보고서 파일을 직접 첨부합니다. 이 도구는 데이터를 자동 전송하지 않습니다.</span>
+      </div>
+      <a href="mailto:j.park@kynes.institute" style="height:40px;padding:0 16px;border-radius:8px;border:1px solid #C7D3E3;display:flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none" style-hover="background:#EEF4FB">j.park@kynes.institute</a>
+    </section>
+  </sc-if>
+
+  <nav data-noprint="" aria-label="단계 이동" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #DCE3EC;padding-top:20px">
+    <button onClick="{{ prev }}" style="height:42px;padding:0 18px;border-radius:8px;border:1px solid #C7D3E3;background:#fff;color:#3A4657;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#F1F4F8">{{ prevLabel }}</button>
+    <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ next }}" style="height:42px;padding:0 20px;border-radius:8px;border:none;background:#1F4E8C;color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#173E70">{{ nextLabel }}</button>
+    </sc-if>
+  </nav>
+</main>
+
+<aside data-noprint="" aria-label="요약" style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px;position:sticky;top:112px">
+  <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;overflow:hidden">
+    <h2 style="margin:0;padding:14px 16px;font-size:13px;font-weight:700;border-bottom:1px solid #EEF1F5;display:flex;justify-content:space-between"><span>요약</span><span style="font-weight:500;color:#6B7686">{{ rail.company }}</span></h2>
+    <dl style="margin:0;display:flex;flex-direction:column">
+      <sc-for list="{{ rail.items }}" as="i" hint-placeholder-count="4">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:11px 16px;border-bottom:1px solid #F1F4F8;gap:10px">
+          <dt style="font-size:13px;color:#4A5668">{{ i.label }}</dt>
+          <dd style="margin:0;font-size:15px;font-weight:700;color:#16202E;text-align:right">{{ i.value }} <span style="font-size:11.5px;font-weight:500;color:#6B7686">tCO2e</span></dd>
+        </div>
+      </sc-for>
+    </dl>
+    <p style="margin:0;padding:11px 16px;font-size:12.5px;color:#4A5668;background:#F6F8FB">{{ rail.status }}</p>
+  </section>
+  <section style="background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px">
+    <h2 style="margin:0;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:2px;background:#1F4E8C"></span>데이터 저장 위치</h2>
+    <p style="margin:0;font-size:12.5px;line-height:1.6;color:#4A5668">입력값은 이 브라우저의 로컬 저장소에만 보관되며 서버로 전송되지 않습니다. 브라우저 데이터를 삭제하면 함께 지워집니다.</p>
+    <span style="font-size:12px;color:#6B7686">{{ savedAt }}</span>
+    <button onClick="{{ resetAll }}" style="align-self:flex-start;height:32px;padding:0 12px;border-radius:6px;border:1px solid #DCE3EC;background:#fff;color:#4A5668;font-size:12.5px;font-weight:600;cursor:pointer" style-hover="border-color:#E5C9C9;color:#9B2C2C">저장값 삭제</button>
+  </section>
+</aside>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SAMPLE = {
+  emissions: { elec: 1453, gas: 456, diesel: 106, refrig: 25, total: 2039 },
+  target: 1183,
+  pathway: { 2025: 2039, 2026: 1802, 2027: 1711, 2028: 1303, 2029: 1277, 2030: 1183 },
+  measures: [
+    ["냉매 누출 점검·관리", 2026, 10, 500, 0],
+    ["공기압축기 인버터·누설 관리", 2026, 173, 12000, 6460],
+    ["LED 조명·조명 제어", 2026, 54, 3000, 2040],
+    ["보일러 폐열 회수", 2027, 91, 8000, 4200],
+    ["사출기 전동화·히터 단열", 2028, 114, 20000, 4250],
+    ["지붕 태양광 500kW 자가소비", 2028, 295, 55000, 11050],
+    ["지게차 전동화", 2029, 26, 15000, 1980]
+  ],
+  programs: [
+    { name: "중소기업 혁신바우처 (탄소중립 경영혁신)", org: "중소벤처기업부·중소벤처기업진흥공단", support: "정부지원 85~40%, 최대 5천만원", url: "https://www.mssmiv.com/portal/intro/Carbon", checked: "2026-11-29" },
+    { name: "산업 공급망 탄소파트너십", org: "산업통상부", support: "감축설비 중소 최대 60%", url: "https://www.motir.go.kr", checked: "2026-11-29" },
+    { name: "친환경경영(ESG) 컨설팅 지원", org: "한국환경산업기술원", support: "2천만원 규모 컨설팅", url: "https://www.keiti.re.kr", checked: "2026-11-29" }
+  ]
+};
+const F = { elec: 0.4540, gas: 2.170, diesel: 2.645 };
+const KEY = 'kynes-roadmap-v1';
+const STEPS = [
+  ['회사·기준연도', '회사 정보와 기준연도', '회사 기본 정보와 배출량 산정의 기준이 되는 연도를 입력합니다. 기준연도는 이후 감축목표의 출발점이 됩니다.', '회사명, 업종, 사업장 수, 기준연도를 입력합니다.'],
+  ['에너지 사용량', '에너지 사용량', '기준연도 1년간의 전력·연료·냉매 사용량을 고지서 수치 그대로 입력합니다. 항목별 배출량은 적용 배출계수로 자동 계산합니다.', '전력·연료·냉매 사용량을 고지서 기준으로 입력합니다.'],
+  ['배출 현황', '배출 현황', '입력한 사용량으로 산정한 기준연도 배출량입니다. Scope 1은 사업장 안의 연료 연소와 냉매, Scope 2는 구입 전력에 따른 배출입니다.', '총 배출량과 Scope 1·2, 배출원별 비중을 확인합니다.'],
+  ['목표', '감축목표 설정', '적용할 감축 기준과 목표연도를 정합니다. 목표 배출량은 기준연도 배출량에 감축률을 적용해 계산합니다.', '감축 기준과 목표연도를 정해 목표 배출량을 계산합니다.'],
+  ['감축수단', '감축수단 계획', '도입할 감축수단의 시작연도, 연간 감축량, 투자비, 연간 절감액을 입력합니다. 회수기간은 자동으로 계산합니다.', '감축수단별 감축량·투자비·절감액을 표로 정리합니다.'],
+  ['로드맵', '이행 로드맵', '감축수단을 시작연도 순으로 반영한 이행 경로와 목표 경로를 비교합니다. 보조율을 바꾸면 누적 현금흐름이 다시 계산됩니다.', '목표 경로와 이행 경로, 남는 격차, 현금흐름을 봅니다.'],
+  ['지원사업', '활용 가능한 지원사업', '감축설비 투자와 컨설팅에 활용할 수 있는 정부 지원사업입니다.', '감축 투자에 활용할 정부 지원사업을 확인합니다.'],
+  ['보고서', '보고서 미리보기', '원청 제출과 내부 보고에 쓰는 A4 보고서입니다. PDF, 엑셀, 원청 제출용 CSV로 저장합니다.', 'A4 보고서와 PDF·엑셀·CSV 파일을 만듭니다.']
+];
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+const fmt = (n, d = 0) => (isFinite(n) ? n : 0).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const BADGE = {
+  sample: 'display:inline-flex;background:#FBF4E8;border:1px solid #E8D3AE;color:#6E4F1F;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap',
+  user: 'display:inline-flex;border:1px dashed #9AA8BA;color:#4A5668;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap',
+  source: 'display:inline-flex;background:#EEF4FB;border:1px solid #C7D9EE;color:#1F4E8C;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap'
+};
+const css = s => { const o = {}; s.split(';').forEach(p => { const i = p.indexOf(':'); if (i > 0) { const k = p.slice(0, i).trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase()); o[k] = p.slice(i + 1).trim(); } }); return o; };
+
+function sampleState() {
+  return {
+    v: 1, step: 1, mode: 'sample', dirty: false, help: null, savedAt: null,
+    company: { name: '예시정밀(주)', sector: '자동차 부품 2차 협력사', sites: '1', siteNote: '경기 반월산단 공장 1곳', employees: '85', revenue: '120', baseYear: '2025' },
+    activity: { elec: '3200', elecUnit: 'MWh', gas: '210', diesel: '40', gasoline: '', fGasoline: '', lpg: '', fLpg: '', refrig: '25' },
+    target: { rule: 'sbti', pct: '42', targetYear: '2030' },
+    measures: SAMPLE.measures.map((m, i) => ({ id: i + 1, name: m[0], startYear: String(m[1]), reduction: String(m[2]), capex: String(m[3]), saving: String(m[4]), src: 'sample' })),
+    renew: '207', subsidy: '50'
+  };
+}
+function emptyState() {
+  return {
+    v: 1, step: 1, mode: 'new', dirty: true, help: null, savedAt: null,
+    company: { name: '', sector: '', sites: '', siteNote: '', employees: '', revenue: '', baseYear: '2025' },
+    activity: { elec: '', elecUnit: 'MWh', gas: '', diesel: '', gasoline: '', fGasoline: '', lpg: '', fLpg: '', refrig: '' },
+    target: { rule: 'custom', pct: '', targetYear: '2030' },
+    measures: [], renew: '', subsidy: '50'
+  };
+}
+
+const TX = items => React.createElement('g', null, items.map((it, i) => React.createElement('text', { key: i, x: it.x, y: it.y, style: css(it.s) }, it.t)));
+class Component extends DCLogic {
+  state = this.load();
+  load() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (s && s.v === 1 && s.mode) return { ...s, lastStep: s.step, step: 0, saved: true };
+    return { ...sampleState(), step: 0, mode: null, saved: false };
+  }
+  componentDidMount() { this.syncSelects(); }
+  syncSelects() { setTimeout(() => { document.querySelectorAll('select[data-val]').forEach(el => { const v = el.getAttribute('data-val'); if (el.value !== v) el.value = v; }); }, 0); }
+  componentDidUpdate() {
+    this.syncSelects();
+    if (!this.state.mode) return;
+    try { const { saved, ...rest } = this.state; localStorage.setItem(KEY, JSON.stringify({ ...rest, savedAt: new Date().toISOString() })); } catch (e) {}
+  }
+  go(n) { this.setState({ step: n }); try { window.scrollTo({ top: 0 }); } catch (e) {} }
+  setF(group, field, dirty) {
+    return e => { const v = e && e.target ? e.target.value : e; this.setState(s => ({ [group]: { ...s[group], [field]: v }, dirty: dirty ? true : s.dirty })); };
+  }
+  updM(id, field) {
+    return e => { const v = e.target.value; this.setState(s => ({ dirty: true, measures: s.measures.map(m => m.id === id ? { ...m, [field]: v, src: m.src === 'sample' ? 'edited' : m.src === 'edited' ? 'edited' : 'user' } : m) })); };
+  }
+  download(name, text, type) {
+    const blob = new Blob(['\ufeff' + text], { type });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  calc() {
+    const s = this.state, a = s.activity;
+    const pristine = s.mode === 'sample' && !s.dirty;
+    const by = num(s.company.baseYear) || 2025;
+    let ty = num(s.target.targetYear) || 2030; if (ty <= by) ty = by + 1;
+    const elecMWh = a.elecUnit === 'kWh' ? num(a.elec) / 1000 : num(a.elec);
+    const src = [
+      { key: 'elec', label: '전력', scope: 2, t: elecMWh * F.elec, act: fmt(elecMWh, 0) + ' MWh', factor: '0.4540' },
+      { key: 'gas', label: '도시가스', scope: 1, t: num(a.gas) * F.gas, act: fmt(num(a.gas)) + ' 천Nm³', factor: '2.170' },
+      { key: 'diesel', label: '경유', scope: 1, t: num(a.diesel) * F.diesel, act: fmt(num(a.diesel)) + ' kL', factor: '2.645' },
+      { key: 'gasoline', label: '휘발유', scope: 1, t: num(a.gasoline) * num(a.fGasoline), act: fmt(num(a.gasoline)) + ' kL', factor: a.fGasoline || '—' },
+      { key: 'lpg', label: 'LPG', scope: 1, t: num(a.lpg) * num(a.fLpg), act: fmt(num(a.lpg)) + ' t', factor: a.fLpg || '—' },
+      { key: 'refrig', label: '냉매', scope: 1, t: num(a.refrig), act: fmt(num(a.refrig)) + ' tCO2e', factor: '직접 입력' }
+    ];
+    if (pristine) { const e = SAMPLE.emissions; src[0].t = e.elec; src[1].t = e.gas; src[2].t = e.diesel; src[5].t = e.refrig; }
+    const sum = src.reduce((x, y) => x + y.t, 0);
+    const total = pristine ? SAMPLE.emissions.total : sum;
+    const s1 = src.filter(x => x.scope === 1).reduce((x, y) => x + y.t, 0);
+    const s2 = src.filter(x => x.scope === 2).reduce((x, y) => x + y.t, 0);
+    const pct = s.target.rule === 'sbti' ? 42 : num(s.target.pct);
+    const targetT = pristine ? SAMPLE.target : total * (1 - pct / 100);
+    const ms = s.measures.map(m => ({ ...m, r: num(m.reduction), cx: num(m.capex), sv: num(m.saving), sy: num(m.startYear) }));
+    const renewT = num(s.renew) * F.elec;
+    const years = []; for (let y = by; y <= ty; y++) years.push(y);
+    const path = years.map(y => {
+      if (pristine && SAMPLE.pathway[y] != null) return SAMPLE.pathway[y];
+      const red = ms.filter(m => m.sy && m.sy <= y && y > by).reduce((x, m) => x + m.r, 0);
+      return Math.max(0, total - red - (y === ty ? renewT : 0));
+    });
+    const tpath = years.map((y, i) => total - (total - targetT) * i / (years.length - 1));
+    const sub = Math.min(100, Math.max(0, num(s.subsidy))) / 100;
+    const cfYears = []; for (let y = by + 1; y <= ty + 5; y++) cfYears.push(y);
+    let cum = 0;
+    const cf = cfYears.map(y => {
+      const save = ms.filter(m => m.sy && m.sy <= y).reduce((x, m) => x + m.sv, 0);
+      const cap = ms.filter(m => m.sy === y).reduce((x, m) => x + m.cx, 0) * (1 - sub);
+      cum += save - cap; return { y, cum };
+    });
+    return { pristine, by, ty, src, sum, total, s1, s2, pct, targetT, ms, renewT, years, path, tpath, sub, cf };
+  }
+
+  lineChart(k) {
+    const W = 760, H = 320, L = 56, R = 24, T = 28, B = 40;
+    const vals = k.path.concat(k.tpath, [k.total]);
+    const vmax = Math.max(...vals, 1) * 1.1;
+    const p10 = Math.pow(10, Math.floor(Math.log10(vmax)));
+    const ymax = [1, 2, 2.5, 5, 10].map(m => m * p10).find(v => v >= vmax);
+    const n = k.years.length;
+    const X = i => L + (n === 1 ? 0 : i / (n - 1)) * (W - L - R);
+    const Y = v => T + (1 - v / ymax) * (H - T - B);
+    const yTicks = [0, 1, 2, 3, 4, 5].map(i => { const v = ymax * i / 5; return { y: Y(v), ty: Y(v) + 4, label: fmt(v) }; });
+    const pts = k.path.map((v, i) => ({ x: X(i), y: Y(v), ly: Y(v) - 12, label: fmt(v) }));
+    const gapV = k.path[n - 1] - k.targetT;
+    const gap = Math.abs(gapV) >= 0.5
+      ? [{ x: X(n - 1), y1: Y(k.path[n - 1]), y2: Y(k.targetT), rx: X(n - 1) - 4, ry: (Y(k.path[n - 1]) + Y(k.targetT)) / 2 - 4, sz: 8, tx: X(n - 1) - 14, ty: (Y(k.path[n - 1]) + Y(k.targetT)) / 2 + 4, label: (gapV > 0 ? '격차 +' : '초과 달성 ') + fmt(Math.abs(gapV)) + ' t' }]
+      : [{ x: X(n - 1), y1: Y(k.targetT), y2: Y(k.targetT), rx: X(n - 1) - 4, ry: Y(k.targetT) + 14, sz: 0, tx: X(n - 1), ty: Y(k.targetT) + 28, label: '격차 0 t · 목표 도달' }];
+    const labels = TX([].concat(
+      yTicks.map(t => ({ x: 48, y: t.ty, t: t.label, s: 'font-size:12px;fill:#6B7686;text-anchor:end' })),
+      k.years.map((y, i) => ({ x: X(i), y: 310, t: String(y), s: 'font-size:12.5px;fill:#4A5668;text-anchor:middle' })),
+      pts.map(p => ({ x: p.x, y: p.ly, t: p.label, s: 'font-size:12.5px;font-weight:700;fill:#16202E;text-anchor:middle' })),
+      gap.map(g => ({ x: g.tx, y: g.ty, t: g.label, s: 'font-size:13px;font-weight:700;fill:#6E4F1F;text-anchor:end' }))));
+    return {
+      yTicks, pts, gap, labels,
+      xs: k.years.map((y, i) => ({ x: X(i), label: String(y) })),
+      pathD: pts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' '),
+      targetD: k.tpath.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' '),
+      rows: k.years.map((y, i) => ({ year: y, target: fmt(k.tpath[i]), path: fmt(k.path[i]) })),
+      aria: `배출 경로: ${k.by}년 ${fmt(k.total)} tCO2e에서 ${k.ty}년 이행 경로 ${fmt(k.path[n - 1])} tCO2e, 목표 ${fmt(k.targetT)} tCO2e`
+    };
+  }
+
+  cashChart(k) {
+    const W = 760, H = 280, L = 64, R = 16, T = 24, B = 32;
+    const vs = k.cf.map(c => c.cum);
+    let mx = Math.max(0, ...vs), mn = Math.min(0, ...vs);
+    if (mx === mn) mx = 1;
+    const span = (mx - mn) * 1.12;
+    const p10 = Math.pow(10, Math.floor(Math.log10(span)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * p10 / 5).find(v => span / v <= 6) || p10;
+    const top = Math.ceil(mx * 1.08 / step) * step, bot = Math.floor(mn * 1.08 / step) * step;
+    const Y = v => T + (top - v) / ((top - bot) || 1) * (H - T - B);
+    const ticks = []; for (let v = bot; v <= top + 1e-6; v += step) ticks.push({ y: Y(v), ty: Y(v) + 4, label: fmt(v) });
+    const slot = (W - L - R) / k.cf.length, bw = slot * 0.56;
+    const bars = k.cf.map((c, i) => {
+      const y0 = Y(0), y1 = Y(c.cum), neg = c.cum < 0;
+      return { x: L + slot * i + (slot - bw) / 2, xc: L + slot * i + slot / 2, y: Math.min(y0, y1), w: bw, h: Math.max(1, Math.abs(y1 - y0)), ly: neg ? Math.max(y0, y1) + 15 : Math.min(y0, y1) - 6, label: (c.cum >= 0 ? '+' : '−') + (Math.abs(c.cum) >= 10000 ? fmt(Math.abs(c.cum) / 10000, 1) + '억' : fmt(Math.abs(c.cum)) + '만'), year: c.y, fillStyle: css(neg ? 'fill:url(#kySand);stroke:#B8945A;stroke-width:1' : 'fill:#1F4E8C') };
+    });
+    const last = k.cf[k.cf.length - 1];
+    const labels = TX([].concat(
+      ticks.map(t => ({ x: 56, y: t.ty, t: t.label, s: 'font-size:11.5px;fill:#6B7686;text-anchor:end' })),
+      bars.map(b => ({ x: b.xc, y: b.ly, t: b.label, s: 'font-size:11.5px;font-weight:700;fill:#16202E;text-anchor:middle' })),
+      bars.map(b => ({ x: b.xc, y: 272, t: String(b.year), s: 'font-size:12px;fill:#4A5668;text-anchor:middle' }))));
+    return { ticks, bars, labels, zero: Y(0), aria: `누적 현금흐름 막대 그래프, ${last ? last.y + '년 누적 ' + fmt(last.cum) + '만원' : ''}` };
+  }
+
+  renderVals() {
+    const s = this.state, k = this.calc();
+    const isSample = s.mode === 'sample';
+    const step = s.step;
+    const fmtT = v => fmt(v);
+    const lc = this.lineChart(k), cc = this.cashChart(k);
+    const emRows = k.src.filter(r => r.t > 0).sort((a, b) => b.t - a.t);
+    const maxT = Math.max(1, ...emRows.map(r => r.t));
+    const pctOf = v => (k.sum > 0 ? fmt(v / k.sum * 100, 1) : '0.0') + '%';
+    const pathEnd = k.path[k.path.length - 1];
+    const gapV = pathEnd - k.targetT;
+    const gapStr = Math.abs(gapV) < 0.5 ? '0 t' : (gapV > 0 ? '+' : '−') + fmt(Math.abs(gapV)) + ' t';
+    const totCapex = k.ms.reduce((x, m) => x + m.cx, 0), totSave = k.ms.reduce((x, m) => x + m.sv, 0), totRed = k.ms.reduce((x, m) => x + m.r, 0);
+    const selfPay = totCapex * (1 - k.sub);
+    let lastNeg = null; k.cf.forEach(c => { if (c.cum < 0) lastNeg = c.y; });
+    const breakEven = k.cf.length ? (lastNeg == null ? k.cf[0].y : (lastNeg < k.cf[k.cf.length - 1].y ? lastNeg + 1 : null)) : null;
+    const seg = on => css(`height:40px;padding:0 10px;border:none;font-size:12.5px;font-weight:600;cursor:pointer;background:${on ? '#1F4E8C' : '#fff'};color:${on ? '#fff' : '#4A5668'}`);
+    const a = s.activity;
+    const HELP = {
+      elec: ['한국전력 전기요금 청구서의 "당월 사용량(kWh)" 항목입니다. 기준연도 1~12월 청구서의 사용량을 합산합니다. 1,000 kWh는 1 MWh입니다. 한전ON 사이트의 사용량 조회 화면에서도 월별 값을 확인할 수 있습니다.', '전기요금 청구서 · 사용량 위치 이미지'],
+      gas: ['도시가스 요금 고지서의 "사용량" 항목입니다. 부피(Nm³)로 표시되면 12개월 합계를 1,000으로 나누어 천Nm³로 입력합니다. 열량(MJ)으로 표시되면 고지서의 단위열량으로 환산합니다.', '도시가스 고지서 · 사용량 위치 이미지'],
+      diesel: ['주유 영수증 또는 법인카드 주유 내역의 경유 주유량(L) 합계입니다. 1,000 L는 1 kL입니다. 지게차, 비상발전기, 업무용 차량을 포함합니다.', '주유 영수증 · 주유량 위치 이미지'],
+      gasoline: ['업무용 차량 주유 내역의 휘발유 주유량(L) 합계입니다. 1,000 L는 1 kL입니다.', '주유 영수증 · 주유량 위치 이미지'],
+      lpg: ['LPG 충전 영수증 또는 공급사 거래명세서의 충전량입니다. kg 단위 합계를 1,000으로 나누어 t로 입력합니다.', 'LPG 거래명세서 · 충전량 위치 이미지'],
+      refrig: ['냉동·공조설비 점검 기록부 또는 정비업체 작업확인서의 냉매 보충량(kg)입니다. 보충량(kg) × 냉매 지구온난화지수(GWP) ÷ 1,000으로 tCO2e를 계산해 입력합니다.', '냉매 충전 작업확인서 · 보충량 위치 이미지']
+    };
+    const actDef = [
+      ['elec', '전력', 'Scope 2', '한전 구입 전력', 'MWh', 0],
+      ['gas', '도시가스', 'Scope 1', 'LNG 보일러·건조로', '천Nm³', 1],
+      ['diesel', '경유', 'Scope 1', '지게차·차량·발전기', 'kL', 2],
+      ['gasoline', '휘발유', 'Scope 1', '업무용 차량', 'kL', 3],
+      ['lpg', 'LPG', 'Scope 1', '지게차·취사', 't', 4],
+      ['refrig', '냉매 보충량', 'Scope 1', '냉동·공조설비 보충분', 'tCO2e', 5]
+    ];
+    const actRows = actDef.map(([key, label, scope, sub, unit, idx]) => {
+      const open = s.help === key;
+      const fk = key === 'gasoline' ? 'fGasoline' : key === 'lpg' ? 'fLpg' : null;
+      return {
+        id: 'act-' + key, key, label, scope, sub, unit, value: a[key], onChange: this.setF('activity', key, true),
+        hasUnit: key === 'elec', noUnit: key !== 'elec',
+        isMWh: a.elecUnit === 'MWh', isKWh: a.elecUnit === 'kWh', mwhStyle: seg(a.elecUnit === 'MWh'), kwhStyle: seg(a.elecUnit === 'kWh'),
+        unitMWh: () => this.setState(st => ({ activity: { ...st.activity, elecUnit: 'MWh' }, dirty: true })),
+        unitKWh: () => this.setState(st => ({ activity: { ...st.activity, elecUnit: 'kWh' }, dirty: true })),
+        tco2: fmt(k.src[idx].t), helpOpen: open, helpMark: open ? '▴' : '▾', help: HELP[key][0], helpImg: HELP[key][1],
+        onHelp: () => this.setState(st => ({ help: st.help === key ? null : key })),
+        hasFactor: !!fk, fid: 'f-' + key, fValue: fk ? a[fk] : '', onFactor: fk ? this.setF('activity', fk, true) : null,
+        fUnit: key === 'lpg' ? 'tCO2e/t' : 'tCO2e/kL'
+      };
+    });
+    const fb = (t) => css(BADGE[t]);
+    const factorRows = [
+      { label: '전력', value: '0.4540', unit: 'tCO2e/MWh', badge: '예시값', badgeStyle: fb('sample'), src: '예시 데이터 역산값 · 실사용 시 국가 온실가스종합정보센터 고시 전력 간접배출계수' },
+      { label: '도시가스', value: '2.170', unit: 'tCO2e/천Nm³', badge: '예시값', badgeStyle: fb('sample'), src: '예시 데이터 역산값 · 실사용 시 국가 고유 배출계수와 공급사 단위열량' },
+      { label: '경유', value: '2.645', unit: 'tCO2e/kL', badge: '예시값', badgeStyle: fb('sample'), src: '예시 데이터 역산값 · 실사용 시 국가 고유 배출계수' },
+      { label: '휘발유', value: a.fGasoline || '—', unit: 'tCO2e/kL', badge: '사용자 입력', badgeStyle: fb('user'), src: '기본 계수 미탑재 · 사용자가 출처를 확인해 입력' },
+      { label: 'LPG', value: a.fLpg || '—', unit: 'tCO2e/t', badge: '사용자 입력', badgeStyle: fb('user'), src: '기본 계수 미탑재 · 사용자가 출처를 확인해 입력' },
+      { label: '냉매', value: '—', unit: 'tCO2e 직접 입력', badge: '사용자 입력', badgeStyle: fb('user'), src: 'GWP는 적용한 IPCC 평가보고서 버전을 보고서에 기재' }
+    ];
+    const em = {
+      totalStr: fmt(k.total), s1Str: fmt(k.s1), s2Str: fmt(k.s2), s1Pct: pctOf(k.s1), s2Pct: pctOf(k.s2), empty: emRows.length === 0,
+      rows: emRows.map(r => ({ label: r.label, scopeTag: 'S' + r.scope, scopeName: 'Scope ' + r.scope, tStr: fmt(r.t), pct: pctOf(r.t), w: (r.t / maxT * 100).toFixed(2) + '%', fillStyle: css(r.scope === 2 ? 'fill:url(#kyHatch)' : 'fill:#1F4E8C'), act: r.act, factor: r.factor }))
+    };
+    const cardSel = on => css(`text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border-radius:10px;cursor:pointer;font-family:inherit;background:${on ? '#EEF4FB' : '#fff'};border:${on ? '2px solid #1F4E8C' : '1px solid #DCE3EC'};margin:${on ? '0' : '1px'}`);
+    const isSbti = s.target.rule === 'sbti';
+    const tg = {
+      isSbti, isCustom: !isSbti, sbtiStyle: cardSel(isSbti), customStyle: cardSel(!isSbti), sbtiMark: isSbti ? '● 선택됨' : '○', customMark: !isSbti ? '● 선택됨' : '○',
+      pickSbti: () => this.setState(st => ({ target: { ...st.target, rule: 'sbti' }, dirty: st.target.rule === 'sbti' ? st.dirty : true })),
+      pickCustom: () => this.setState(st => ({ target: { ...st.target, rule: 'custom' }, dirty: true })),
+      pctVal: isSbti ? '42' : s.target.pct, onPct: this.setF('target', 'pct', true),
+      targetYear: String(k.ty), onYear: this.setF('target', 'targetYear', true),
+      targetStr: fmt(k.targetT), pctStr: fmt(k.pct, k.pct % 1 ? 1 : 0) + '%', perYear: fmt((k.total - k.targetT) / (k.ty - k.by)),
+      ruleName: isSbti ? 'SBTi 중소기업 트랙 현행 감축률 예시 (42%)' : '원청 요구·자체 목표 (사용자 입력)'
+    };
+    const badgeFor = src => src === 'sample' ? ['예시값', 'sample'] : src === 'edited' ? ['사용자 수정', 'user'] : src === 'source' ? ['출처값', 'source'] : ['사용자 입력', 'user'];
+    const msRows = k.ms.map(m => {
+      const [bl, bt] = badgeFor(m.src);
+      return {
+        ...m, payback: m.sv > 0 && m.cx > 0 ? fmt(m.cx / m.sv, 1) + '년' : '—',
+        redStr: fmt(m.r), capexStr: fmt(m.cx), saveStr: fmt(m.sv), badge: bl, badgeStyle: fb(bt), delLabel: (m.name || '감축수단') + ' 삭제',
+        onName: this.updM(m.id, 'name'), onStart: this.updM(m.id, 'startYear'), onRed: this.updM(m.id, 'reduction'), onCapex: this.updM(m.id, 'capex'), onSave: this.updM(m.id, 'saving'),
+        onDel: () => this.setState(st => ({ dirty: true, measures: st.measures.filter(x => x.id !== m.id) }))
+      };
+    });
+    const msObj = {
+      rows: msRows, count: msRows.length, empty: msRows.length === 0, redStr: fmt(totRed), capexStr: fmt(totCapex), saveStr: fmt(totSave),
+      paybackStr: totSave > 0 ? fmt(totCapex / totSave, 1) + '년' : '—',
+      add: () => this.setState(st => ({ dirty: true, measures: st.measures.concat([{ id: Date.now(), name: '', startYear: String(k.by + 1), reduction: '', capex: '', saving: '', src: 'user' }]) }))
+    };
+    const sumCards = [
+      { label: '총 투자비', value: fmt(totCapex), unit: '만원', note: msRows.length + '개 감축수단' },
+      { label: '보조 후 자부담', value: fmt(selfPay), unit: '만원', note: '보조율 ' + fmt(k.sub * 100) + '% 가정' },
+      { label: '연간 절감액(전체 도입 후)', value: fmt(totSave), unit: '만원/년', note: '자부담 회수 ' + (totSave > 0 ? fmt(selfPay / totSave, 1) + '년' : '—') },
+      { label: '누적 흑자 전환', value: breakEven ? String(breakEven) : '—', unit: breakEven ? '년' : '', note: '누적 감축 ' + fmt(totRed) + ' tCO2e/년' }
+    ];
+    const stepStyle = (on, done) => css(`display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border:none;background:none;cursor:pointer;font-size:13.5px;white-space:nowrap;font-weight:${on ? 700 : 500};color:${on ? '#1F4E8C' : done ? '#16202E' : '#5A6676'};box-shadow:${on ? 'inset 0 -2px 0 #1F4E8C' : 'none'}`);
+    const dotStyle = (on, done) => css(`width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:${on ? '#1F4E8C' : done ? '#EEF4FB' : '#fff'};color:${on ? '#fff' : '#1F4E8C'};border:1px solid ${on ? '#1F4E8C' : done ? '#C7D9EE' : '#DCE3EC'}`);
+    const steps = STEPS.map((x, i) => { const n = i + 1, on = n === step, done = n < step; return { label: x[0], go: () => this.go(n), current: on ? 'step' : undefined, style: stepStyle(on, done), dot: dotStyle(on, done), mark: done ? '✓' : String(n) }; });
+    const head = step >= 1 ? { kicker: `${step}단계 / 8`, title: STEPS[step - 1][1], desc: STEPS[step - 1][2] } : { kicker: '', title: '', desc: '' };
+    const company = s.company.name || '회사명 미입력';
+    const today = new Date(); const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const assumptions = [
+      `배출량은 ${k.by}년 1~12월 사용량에 배출계수를 곱해 산정했습니다. 전력 0.4540 tCO2e/MWh, 도시가스 2.170 tCO2e/천Nm³, 경유 2.645 tCO2e/kL를 적용했습니다.` + (isSample ? ' 예시 데이터의 계수는 예시 사용량·배출량에서 역산한 값입니다.' : ''),
+      `감축목표는 ${tg.ruleName}를 기준연도 배출량에 적용했습니다. 외부 기준의 감축률과 적용 조건은 개정될 수 있습니다.`,
+      '감축수단의 감축량은 시작연도부터 전액 반영했습니다. 목표 경로는 기준연도와 목표연도를 잇는 직선입니다.',
+      `목표연도 재생에너지 구매 ${fmt(num(s.renew))} MWh에 전력 배출계수를 적용해 차감했습니다.`,
+      `현금흐름은 보조율 ${fmt(k.sub * 100)}%를 가정하고, 투자비 자부담분은 시작연도에 지출, 절감액은 시작연도부터 발생하는 것으로 계산했습니다. 물가·할인율·유지보수비는 반영하지 않았습니다.`,
+      '산정 결과는 참고용이며 제3자 검증을 대체하지 않습니다.' + (isSample ? ' 이 보고서의 수치는 설명용 가상 데이터이며 단가는 가정입니다.' : '')
+    ];
+    const blank = v => v == null || v === '' ? '' : v;
+    const doCsv = () => {
+      const rows = [['구분', '항목', '값', '단위'],
+        ['회사', '회사명', s.company.name, ''], ['회사', '업종', s.company.sector, ''], ['회사', '사업장 수', s.company.sites, '곳'], ['회사', '기준연도', k.by, '년'],
+        ['배출', 'Scope 1', Math.round(k.s1), 'tCO2e'], ['배출', 'Scope 2', Math.round(k.s2), 'tCO2e'], ['배출', '총 배출량', Math.round(k.total), 'tCO2e'],
+        ...k.src.map(r => ['배출원', r.label, Math.round(r.t), 'tCO2e']),
+        ['목표', '적용 기준', tg.ruleName, ''], ['목표', '목표연도', k.ty, '년'], ['목표', '감축률', k.pct, '%'], ['목표', '목표 배출량', Math.round(k.targetT), 'tCO2e'],
+        ...k.years.map((y, i) => ['이행 경로', String(y), Math.round(k.path[i]), 'tCO2e'])];
+      this.download(`${s.company.name || '회사'}_감축목표_원청제출_${k.by}.csv`, rows.map(r => r.map(c => `"${String(blank(c)).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    const doXls = () => {
+      const esc = v => String(blank(v)).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const cell = v => typeof v === 'number' ? `<Cell><Data ss:Type="Number">${v}</Data></Cell>` : `<Cell><Data ss:Type="String">${esc(v)}</Data></Cell>`;
+      const sheet = (name, rows) => `<Worksheet ss:Name="${name}"><Table>${rows.map(r => `<Row>${r.map(cell).join('')}</Row>`).join('')}</Table></Worksheet>`;
+      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">` +
+        sheet('배출현황', [['배출원', '구분', '사용량', '배출량(tCO2e)'], ...k.src.map(r => [r.label, 'Scope ' + r.scope, r.act, Math.round(r.t)]), ['합계', '', '', Math.round(k.total)]]) +
+        sheet('목표', [['적용 기준', tg.ruleName], ['기준연도', k.by], ['목표연도', k.ty], ['감축률(%)', k.pct], ['목표 배출량(tCO2e)', Math.round(k.targetT)]]) +
+        sheet('감축수단', [['감축수단', '시작연도', '감축량(t/년)', '투자비(만원)', '연간 절감액(만원)', '회수기간(년)', '구분'], ...k.ms.map(m => [m.name, m.sy, m.r, m.cx, m.sv, m.sv > 0 ? +(m.cx / m.sv).toFixed(1) : '', badgeFor(m.src)[0]])]) +
+        sheet('로드맵', [['연도', '목표 경로', '이행 경로'], ...k.years.map((y, i) => [y, Math.round(k.tpath[i]), Math.round(k.path[i])])]) +
+        sheet('현금흐름', [['연도', '누적 현금흐름(만원)'], ...k.cf.map(c => [c.y, Math.round(c.cum)])]) + `</Workbook>`;
+      this.download(`${s.company.name || '회사'}_감축로드맵_${k.by}.xls`, xml, 'application/vnd.ms-excel');
+    };
+    const bys = []; for (let y = 2020; y <= 2026; y++) bys.push({ v: String(y), sel: y === k.by });
+    const tys = []; for (let y = k.by + 1; y <= 2040; y++) tys.push({ v: String(y), sel: y === k.ty });
+    const sectors = [['', '업종 선택'], ['자동차 부품 1차 협력사'], ['자동차 부품 2차 협력사'], ['전기·전자 부품'], ['기계·금속 가공'], ['화학·플라스틱'], ['기타 제조업']].map(x => ({ v: x[0], label: x[1] || x[0], sel: x[0] === s.company.sector }));
+    let savedAt = '';
+    if (s.savedAt) { const d = new Date(s.savedAt); savedAt = '마지막 저장 ' + d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    return {
+      defs: React.createElement('svg', { width: 0, height: 0, style: { position: 'absolute' }, 'aria-hidden': true },
+        React.createElement('defs', null,
+          React.createElement('pattern', { id: 'kyHatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
+            React.createElement('rect', { width: 6, height: 6, fill: '#D6E4F4' }), React.createElement('rect', { width: 3, height: 6, fill: '#3B78C2' })),
+          React.createElement('pattern', { id: 'kySand', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
+            React.createElement('rect', { width: 6, height: 6, fill: '#F3E6CF' }), React.createElement('rect', { width: 3, height: 6, fill: '#DDBE8C' })))),
+      isStart: step === 0, inApp: step >= 1, isSample, isPristine: k.pristine, hasSaved: !!s.saved,
+      is1: step === 1, is2: step === 2, is3: step === 3, is4: step === 4, is5: step === 5, is6: step === 6, is7: step === 7, is8: step === 8,
+      steps, head,
+      overview: STEPS.map((x, i) => ({ n: i + 1, label: x[1], desc: x[3] })),
+      startSample: () => { this.setState({ ...sampleState(), saved: false }); try { window.scrollTo({ top: 0 }); } catch (e) {} },
+      startNew: () => { this.setState({ ...emptyState(), saved: false }); try { window.scrollTo({ top: 0 }); } catch (e) {} },
+      resume: () => this.setState({ step: s.lastStep > 0 ? s.lastStep : 1, saved: false }),
+      toStart: () => this.setState({ step: 0, saved: !!s.mode }),
+      resetAll: () => { try { localStorage.removeItem(KEY); } catch (e) {} this.setState({ ...sampleState(), step: 0, mode: null, saved: false }); },
+      prev: () => this.go(step - 1), prevLabel: step === 1 ? '처음 화면' : '이전 단계',
+      hasNext: step < 8, next: () => this.go(step + 1), nextLabel: step < 8 ? '다음 단계: ' + STEPS[step] [0] : '',
+      c: { ...s.company, baseYear: String(k.by) },
+      hc: { name: this.setF('company', 'name'), sector: this.setF('company', 'sector'), sites: this.setF('company', 'sites'), employees: this.setF('company', 'employees'), revenue: this.setF('company', 'revenue'), baseYear: this.setF('company', 'baseYear', true) },
+      baseYears: bys, targetYears: tys, sectors,
+      actRows, factorRows, em, tg, ms: msObj, lc, cc, sumCards,
+      renew: s.renew, onRenew: e => this.setState({ renew: e.target.value, dirty: true }), renewT: fmt(k.renewT),
+      subsidy: s.subsidy, onSubsidy: e => this.setState({ subsidy: e.target.value }),
+      programs: SAMPLE.programs,
+      rp: { company, date, sub: [s.company.sector, s.company.siteNote || (s.company.sites ? '사업장 ' + s.company.sites + '곳' : ''), s.company.employees ? '종업원 ' + s.company.employees + '명' : ''].filter(Boolean).join(' · '), pathEnd: fmt(pathEnd), gap: gapStr },
+      assumptions,
+      exportPdf: () => setTimeout(() => window.print(), 50), exportCsv: doCsv, exportXls: doXls,
+      rail: {
+        company: isSample ? '예시정밀(주)' : (s.company.name || ''),
+        items: [
+          { label: `기준연도 배출 (${k.by})`, value: fmt(k.total) },
+          { label: `목표 (${k.ty})`, value: fmt(k.targetT) },
+          { label: `이행 경로 (${k.ty})`, value: fmt(pathEnd) },
+          { label: '남는 격차', value: gapStr.replace(' t', '') }
+        ],
+        status: Math.abs(gapV) < 0.5 || gapV < 0 ? '현재 계획으로 목표연도 목표에 도달합니다.' : `목표연도까지 ${fmt(gapV)} tCO2e의 추가 감축이 필요합니다.`
+      },
+      savedAt
+    };
+  }
+}
+</script>
+</body>
+</html>

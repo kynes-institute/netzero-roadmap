@@ -20,6 +20,7 @@ interface State {
 const KEY = 'kynes-roadmap-v1';
 const rules = rulesData as TargetRule[];
 const STEPS = ['시작', '회사·기준연도', '에너지 사용량', '배출 현황', '목표', '감축수단', '로드맵', '지원사업', '보고서'];
+const STEP_TITLE = ['', '회사 정보와 기준연도', '에너지 사용량', '배출 현황', '감축목표', '감축수단 계획', '이행 로드맵', '활용 가능한 지원사업', '보고서 미리보기'];
 const STEP_DESC = ['', '회사명, 업종, 사업장 수, 기준연도를 입력합니다.', '전력·연료·냉매 사용량을 고지서 단위로 입력합니다.', '총 배출량과 Scope 1·2, 배출원별 비중을 확인합니다.', '감축 기준과 목표연도로 목표 배출량을 계산합니다.', '감축수단별 감축량, 투자비, 절감액을 정리합니다.', '연도별 배출 경로와 누적 현금흐름을 확인합니다.', '활용 가능한 정부 지원사업을 확인합니다.', 'A4 보고서, 엑셀, 원청 제출용 CSV를 저장합니다.'];
 
 /** Inputs are entered in bill units and converted to factor units. */
@@ -45,7 +46,10 @@ function sampleState(): State {
       'diesel-mobile': sample.activity.diesel_kL * 1000,
       'refrigerant-r-410a': 14.5,
     },
-    measures: sample.measures.map((m, i) => ({ id: `m${i}`, name: m.name, startYear: m.startYear, reductionT: m.reduction_t, capexMan: m.capex_10k_krw, savingMan: m.saving_10k_krw_per_yr })),
+    measures: [
+      ...sample.measures.map((m, i) => ({ id: `m${i}`, name: m.name, startYear: m.startYear, reductionT: m.reduction_t, capexMan: m.capex_10k_krw, savingMan: m.saving_10k_krw_per_yr })),
+      { id: 'm-re', name: `재생에너지 전력 구매 (약 ${sample.renewablePurchase2030_MWh} MWh)`, startYear: 2030, reductionT: 94, capexMan: 0, savingMan: 0 },
+    ],
     subsidyPct: sample.subsidyRatePct_assumed, growthPct: 0,
   };
 }
@@ -72,7 +76,8 @@ function calc() {
   return { em, target, targetError, measures, path, cf, be: breakEvenYear(cf) };
 }
 
-const badge = () => (S.isSample ? '<span class="badge badge--sample">예시 데이터</span>' : '');
+const badge = () => '';
+const head = () => `<div class="step-head"><div class="step-meta"><span class="step-count">${S.step}단계 / ${STEPS.length - 1}</span>${S.isSample ? '<span class="badge badge--sample">예시 데이터 · 예시정밀(주)</span>' : ''}</div><h1 class="step-title">${STEP_TITLE[S.step]}</h1><p class="step-desc">${STEP_DESC[S.step]}</p></div>`;
 const card = (label: string, value: string, sub = '') => `<div class="kpi"><div class="kpi__label">${label}</div><div class="kpi__value">${value}</div>${sub ? `<div class="kpi__sub">${sub}</div>` : ''}</div>`;
 const statusLabel: Record<string, string> = { verified: '확인', partial: '부분 확인', derived: '계산값', unverified: '미확인' };
 
@@ -93,7 +98,7 @@ function viewStart(): string {
 
 function viewCompany(): string {
   const c = S.company;
-  return `<h2>회사·기준연도 ${badge()}</h2><div class="form">
+  return `${head()}<div class="form card">
     <label>회사명<input data-bind="company.name" value="${esc(c.name)}" placeholder="예: ○○정밀(주)"></label>
     <label>업종<input data-bind="company.sector" value="${esc(c.sector)}" placeholder="예: 자동차 부품 제조"></label>
     <label>사업장 수<input type="number" min="1" data-bind="company.sites" value="${c.sites}"></label>
@@ -104,7 +109,7 @@ function viewCompany(): string {
 
 function viewEnergy(): string {
   const f = factors();
-  return `<h2>에너지 사용량 ${badge()}</h2><p class="hint">${S.company.baseYear}년 1년치 사용량을 고지서 단위 그대로 입력합니다. 해당 없는 항목은 비워 둡니다.</p>
+  return `${head()}<p class="hint">${S.company.baseYear}년 1년치 사용량을 고지서 단위 그대로 입력합니다. 해당 없는 항목은 비워 둡니다.</p>
   <table class="table table--form"><thead><tr><th>항목</th><th class="r">사용량</th><th>단위</th><th>적용 계수 · 출처</th></tr></thead><tbody>
   ${INPUTS.map((i) => { const fac = f.find((x) => x.id === i.factorId)!; return `<tr><td><div class="cell-title">${i.label}</div><div class="cell-help">${i.help}</div></td>
     <td class="r"><input type="number" min="0" step="any" class="num-input" data-act-input="${i.factorId}" value="${S.activity[i.factorId] ?? ''}" aria-label="${i.label}"></td><td>${i.unit}</td>
@@ -114,10 +119,10 @@ function viewEnergy(): string {
 
 function viewEmissions(): string {
   const { em } = calc();
-  if (!em.total) return `<h2>배출 현황</h2><p class="empty">입력된 사용량이 없습니다. 에너지 사용량 단계에서 값을 입력합니다.</p>`;
+  if (!em.total) return `${head()}<p class="empty">입력된 사용량이 없습니다. 에너지 사용량 단계에서 값을 입력합니다.</p>`;
   const items = [...em.lines].sort((a, b) => b.tco2e - a.tco2e).map((l) => ({ label: l.label, value: l.tco2e, tag: `Scope ${l.scope}` }));
   const top = items[0];
-  return `<h2>배출 현황 ${badge()}</h2><div class="kpis">${card('총 배출량', `${n(em.total)} <small>tCO2e</small>`, `${S.company.baseYear}년, Scope 1·2`)}${card('Scope 1 직접배출', `${n(em.scope1)} <small>tCO2e</small>`, `${n((em.scope1 / em.total) * 100)}%`)}${card('Scope 2 간접배출(전력)', `${n(em.scope2)} <small>tCO2e</small>`, `${n((em.scope2 / em.total) * 100)}%`)}${card('가장 큰 배출원', esc(top.label.split(' (')[0]), `${n((top.value / em.total) * 100)}%`)}</div>
+  return `${head()}<div class="kpis">${card('총 배출량', `${n(em.total)} <small>tCO2e</small>`, `${S.company.baseYear}년, Scope 1·2`)}${card('Scope 1 직접배출', `${n(em.scope1)} <small>tCO2e</small>`, `${n((em.scope1 / em.total) * 100)}%`)}${card('Scope 2 간접배출(전력)', `${n(em.scope2)} <small>tCO2e</small>`, `${n((em.scope2 / em.total) * 100)}%`)}${card('가장 큰 배출원', esc(top.label.split(' (')[0]), `${n((top.value / em.total) * 100)}%`)}</div>
   <div class="panel"><div class="panel__head"><span>배출원별 배출량 (tCO2e)</span></div>${hbar(items, { unit: 'tCO2e' })}</div>
   ${em.warnings.length ? `<p class="warn">일부 계수(${em.warnings.map((id) => esc(factors().find((f) => f.id === id)?.label ?? id)).join(', ')})는 부분 확인 또는 계산값입니다. 보고서에도 같은 표시가 들어갑니다.</p>` : ''}`;
 }
@@ -125,7 +130,7 @@ function viewEmissions(): string {
 function viewTarget(): string {
   const { em, target, targetError } = calc();
   const r = rule();
-  return `<h2>목표 ${badge()}</h2><div class="form"><label>목표 기준<select data-bind="ruleId">${rules.map((x) => `<option value="${x.id}" ${x.id === S.ruleId ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label></div>
+  return `${head()}<div class="form card"><label>목표 기준<select data-bind="ruleId">${rules.map((x) => `<option value="${x.id}" ${x.id === S.ruleId ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label></div>
   ${target ? `<div class="kpis">${card('기준연도 배출량', `${n(em.total)} <small>tCO2e</small>`, `${target.baseYear}년`)}${card('감축률', `${target.reductionPct}%`, target.confirmed ? '원문 확인' : '<span class="st st--partial">확인 필요</span>')}${card(`${target.targetYear}년 목표 배출량`, `${n(target.targetEmissions)} <small>tCO2e</small>`, `감축 필요량 ${n(em.total - target.targetEmissions)} t`)}</div>` : `<p class="warn">${esc(targetError)}</p>`}
   <p class="hint">${esc(r.note ?? '')}</p><p class="src">출처: <a href="${r.source.url}" target="_blank" rel="noopener">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p>`;
 }
@@ -140,7 +145,7 @@ function viewMeasures(): string {
       <td class="r"><input type="number" class="num-input" data-m="${i}" data-k="savingMan" value="${m.savingMan}" aria-label="연간 절감액"></td>
       <td class="r tab">${pb === null ? '–' : n(pb, 1)}</td><td class="r tab strong">${pb2 === null ? '–' : n(pb2, 1)}</td>
       <td><button class="icon-btn" data-del="${i}" aria-label="삭제">삭제</button></td></tr>`; }).join('');
-  return `<h2>감축수단 ${badge()}</h2><p class="hint">감축량·투자비·절감액은 현장 진단이나 견적 값을 입력합니다. 이 도구는 출처 없는 기본값을 넣지 않습니다.</p>
+  return `${head()}<p class="hint">감축량·투자비·절감액은 현장 진단이나 견적 값을 입력합니다. 이 도구는 출처 없는 기본값을 넣지 않습니다.</p>
   <div class="form form--inline"><label>보조율(%)<input type="number" min="0" max="100" data-bind="subsidyPct" value="${S.subsidyPct}"></label>
   <label>템플릿 추가<select data-act-add><option value="">선택</option>${tpl.map((t) => `<option value="${esc(t.name)}">${esc(t.category)} · ${esc(t.name)}</option>`).join('')}</select></label><button class="btn" data-act="add-blank">빈 행 추가</button></div>
   <div class="table-wrap"><table class="table"><thead><tr><th>감축수단</th><th class="r">시작연도</th><th class="r">감축량(t/년)</th><th class="r">투자비(만원)</th><th class="r">연 절감(만원)</th><th class="r">회수(년)</th><th class="r">보조 ${S.subsidyPct}% 시</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="8" class="empty">감축수단이 없습니다.</td></tr>'}</tbody></table></div>`;
@@ -148,22 +153,22 @@ function viewMeasures(): string {
 
 function viewRoadmap(): string {
   const { target, path, cf, be, measures } = calc();
-  if (!target || !path) return `<h2>로드맵</h2><p class="empty">배출량과 목표를 먼저 입력합니다.</p>`;
+  if (!target || !path) return `${head()}<p class="empty">배출량과 목표를 먼저 입력합니다.</p>`;
   const capex = measures.reduce((s, m) => s + m.capexKrw, 0), saving = measures.reduce((s, m) => s + m.annualSavingKrw, 0);
-  return `<h2>로드맵 ${badge()}</h2><div class="kpis">${card(`${target.targetYear}년 이행 경로`, `${n(path.points.at(-1)!.plannedPath)} <small>tCO2e</small>`, `목표 ${n(target.targetEmissions)} t`)}${card('남는 격차', `${n(path.gapT)} <small>t</small>`, path.gapT > 0 ? '재생에너지 구매 등 추가 수단 필요' : '목표 달성')}${card('총 투자', `${n(capex / 1e8, 1)} <small>억원</small>`, `보조 ${S.subsidyPct}% 시 자부담 ${n((capex * (1 - S.subsidyPct / 100)) / 1e8, 1)}억원`)}${card('연간 절감(전체 도입 후)', `${n(saving / 1e8, 1)} <small>억원</small>`, be ? `누적 흑자 전환 ${be}년` : '')}</div>
+  return `${head()}<div class="kpis">${card(`${target.targetYear}년 이행 경로`, `${n(path.points.at(-1)!.plannedPath)} <small>tCO2e</small>`, `목표 ${n(target.targetEmissions)} t`)}${card('남는 격차', `${n(path.gapT)} <small>t</small>`, path.gapT > 0 ? '재생에너지 구매 등 추가 수단 필요' : '목표 달성')}${card('총 투자', `${n(capex / 1e8, 1)} <small>억원</small>`, `보조 ${S.subsidyPct}% 시 자부담 ${n((capex * (1 - S.subsidyPct / 100)) / 1e8, 1)}억원`)}${card('연간 절감(전체 도입 후)', `${n(saving / 1e8, 1)} <small>억원</small>`, be ? `누적 흑자 전환 ${be}년` : '')}</div>
   <div class="grid2"><div class="panel"><div class="panel__head"><span>배출 경로 (tCO2e)</span></div>${lines(path.points.map((p) => ({ year: p.year, a: p.targetPath, b: p.plannedPath })), { a: '목표 경로', b: '이행 경로' })}<div class="legend"><span class="lg lg--target">목표 경로(점선)</span><span class="lg lg--plan">이행 경로(실선)</span></div></div>
   <div class="panel"><div class="panel__head"><span>누적 현금흐름 (억원, 자부담 기준)</span></div>${columns(cf.map((p) => ({ label: String(p.year), value: p.cumulativeKrw / 1e8 })), '억원')}<p class="src">시작연도에 자부담 투자, 다음 해부터 절감액 반영.</p></div></div>
   <div class="form form--inline"><label>연간 활동량 증가율(%)<input type="number" step="0.5" data-bind="growthPct" value="${S.growthPct}"></label></div>`;
 }
 
 function viewPrograms(): string {
-  return `<h2>지원사업</h2><p class="hint">공고 시기와 요건은 해마다 바뀝니다. 신청 전에 공고 원문을 확인합니다.</p><div class="cards">${(programs as any[]).map((p) => `<article class="pcard"><h3>${esc(p.name)}</h3><div class="pcard__org">${esc(p.org)}</div><p>${esc(p.support)}</p>${p.schedule ? `<p class="pcard__meta">${esc(p.schedule)}</p>` : ''}<div class="pcard__foot"><a href="${p.url}" target="_blank" rel="noopener">공고·안내</a><span>확인 ${p.checked}</span></div></article>`).join('')}</div>`;
+  return `${head()}<p class="hint">공고 시기와 요건은 해마다 바뀝니다. 신청 전에 공고 원문을 확인합니다.</p><div class="cards">${(programs as any[]).map((p) => `<article class="pcard"><h3>${esc(p.name)}</h3><div class="pcard__org">${esc(p.org)}</div><p>${esc(p.support)}</p>${p.schedule ? `<p class="pcard__meta">${esc(p.schedule)}</p>` : ''}<div class="pcard__foot"><a href="${p.url}" target="_blank" rel="noopener">공고·안내</a><span>확인 ${p.checked}</span></div></article>`).join('')}</div>`;
 }
 
 function viewReport(): string {
   const { em, target, path, measures, cf, be } = calc();
   const c = S.company;
-  return `<div class="report-actions no-print"><button class="btn btn--primary" data-act="print">PDF 저장</button><button class="btn" data-act="xlsx">엑셀 저장</button><button class="btn" data-act="csv">원청 제출용 CSV</button></div>
+  return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">PDF 저장</button><button class="btn" data-act="xlsx">엑셀 저장</button><button class="btn" data-act="csv">원청 제출용 CSV</button></div>
   <article class="report"><header class="report__cover"><div class="report__eyebrow">온실가스 감축목표·이행 로드맵 ${S.isSample ? '(예시 데이터)' : ''}</div><h1>${esc(c.name || '회사명 미입력')}</h1><p>${esc(c.sector)} · 기준연도 ${c.baseYear} · 작성일 ${new Date().toISOString().slice(0, 10)}</p></header>
   <h2>1. 배출 현황</h2><table class="table"><thead><tr><th>배출원</th><th>범위</th><th class="r">활동량</th><th class="r">tCO2e</th><th>계수 출처</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope ${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${statusLabel[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">합계 (Scope 1 ${n(em.scope1)} / Scope 2 ${n(em.scope2)})</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr></tbody></table>
   ${target ? `<h2>2. 감축목표</h2><p>${esc(rule().label)}: ${target.baseYear}년 대비 ${target.targetYear}년까지 ${target.reductionPct}% 감축, 목표 배출량 ${n(target.targetEmissions)} tCO2e${target.confirmed ? '' : ' (감축률 확인 필요)'}.</p>` : ''}
@@ -176,11 +181,31 @@ function viewReport(): string {
 
 const VIEWS = [viewStart, viewCompany, viewEnergy, viewEmissions, viewTarget, viewMeasures, viewRoadmap, viewPrograms, viewReport];
 
+function aside(): string {
+  const { em, target, path } = calc();
+  const plan = path?.points.at(-1)?.plannedPath;
+  const row = (k: string, v: string) => `<div class="sum__row"><span>${k}</span><strong>${v}</strong></div>`;
+  const msg = !em.total ? '사용량을 입력하면 요약이 표시됩니다.' : !path ? '목표 기준을 확인합니다.' : path.gapT > 0 ? `목표연도까지 ${n(path.gapT)} tCO2e를 더 줄여야 합니다.` : '현재 계획으로 목표연도 목표에 도달합니다.';
+  return `<aside class="side no-print"><section class="sum card"><div class="sum__head"><span>요약</span><span>${esc(S.company.name || '회사명 미입력')}</span></div>
+    ${row(`기준연도 배출 (${S.company.baseYear})`, `${n(em.total)} <small>tCO2e</small>`)}
+    ${target ? row(`목표 (${target.targetYear})`, `${n(target.targetEmissions)} <small>tCO2e</small>`) : ''}
+    ${plan !== undefined && target ? row(`이행 경로 (${target.targetYear})`, `${n(plan)} <small>tCO2e</small>`) : ''}
+    ${path ? row('남는 격차', `${n(path.gapT)} <small>tCO2e</small>`) : ''}
+    <div class="sum__msg">${msg}</div></section>
+    <section class="card store"><h3><span class="dot"></span>데이터 저장 위치</h3><p>입력값은 이 브라우저의 로컬 저장소에만 보관되며 서버로 전송되지 않습니다. 브라우저 데이터를 삭제하면 함께 지워집니다.</p><button class="btn btn--sm" data-act="clear">저장값 삭제</button></section></aside>`;
+}
+
 function render() {
+  document.getElementById('sample-pill')!.hidden = !S.isSample || S.step === 0;
   const app = document.getElementById('app')!;
-  const nav = S.step === 0 ? '' : `<nav class="stepper no-print" aria-label="작성 단계">${STEPS.slice(1).map((s, i) => `<button class="stepper__item ${S.step === i + 1 ? 'is-active' : ''} ${S.step > i + 1 ? 'is-done' : ''}" data-go="${i + 1}" ${S.step === i + 1 ? 'aria-current="step"' : ''}><span class="num">${i + 1}</span><span class="lbl">${s}</span></button>`).join('')}</nav>`;
-  const pager = S.step === 0 ? '' : `<div class="pager no-print">${S.step > 1 ? '<button class="btn" data-go-rel="-1">이전 단계</button>' : '<span></span>'}${S.step < STEPS.length - 1 ? '<button class="btn btn--primary" data-go-rel="1">다음 단계</button>' : ''}</div>`;
-  app.innerHTML = `${nav}<div class="view">${VIEWS[S.step]()}</div>${pager}`;
+  const nav = document.getElementById('stepper')!;
+  nav.innerHTML = S.step === 0 ? '' : STEPS.slice(1).map((s, i) => `<button class="steptab ${S.step === i + 1 ? 'is-active' : ''} ${S.step > i + 1 ? 'is-done' : ''}" data-go="${i + 1}" ${S.step === i + 1 ? 'aria-current="step"' : ''}><span class="steptab__n">${S.step > i + 1 ? '✓' : i + 1}</span>${s}</button>`).join('');
+  nav.hidden = S.step === 0;
+  const prev = S.step === 1 ? '<button class="btn" data-act="home">처음 화면</button>' : `<button class="btn" data-go-rel="-1">이전 단계</button>`;
+  const next = S.step < STEPS.length - 1 ? `<button class="btn btn--primary" data-go-rel="1">다음 단계: ${STEPS[S.step + 1]}</button>` : '';
+  const pager = S.step === 0 ? '' : `<div class="pager no-print">${prev}${next}</div>`;
+  app.className = S.step === 0 ? 'container' : 'container layout';
+  app.innerHTML = S.step === 0 ? `<div class="view">${VIEWS[0]()}</div>` : `<div class="main"><div class="view">${VIEWS[S.step]()}</div>${pager}</div>${S.step === 8 ? '' : aside()}`;
 }
 
 function setPath(path: string, raw: string) {
@@ -199,6 +224,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'new') S = blankState();
   else if (act === 'resume') S = load() ?? S;
   else if (act === 'home') S.step = 0;
+  else if (act === 'clear') { if (confirm('이 브라우저에 저장된 입력값을 모두 삭제합니다.')) { localStorage.removeItem(KEY); S = { ...blankState(), step: 0 }; } }
   else if (act === 'add-blank') S.measures.push({ id: `m${Date.now()}`, name: '새 감축수단', startYear: S.company.baseYear + 1, reductionT: 0, capexMan: 0, savingMan: 0 });
   else if (act === 'print') { window.print(); return; }
   else if (act === 'csv') { const r = calc(); downloadCsv(S, r); return; }

@@ -18,6 +18,12 @@
 
 회사·기준연도 → 에너지 사용량 → 배출 현황 → 목표 → 감축수단 → 로드맵(경로·현금흐름) → 지원사업 → 보고서
 
+| 배출 현황 | 이행 로드맵 |
+|---|---|
+| ![배출 현황](docs/screenshot-emissions.png) | ![이행 로드맵](docs/screenshot-roadmap.png) |
+
+화면 디자인은 Claude Design으로 작성했으며 원본은 [`design/claude-design-v1`](design/claude-design-v1)에 있습니다. 화면의 예시정밀(주)는 가상 기업이고 수치는 설명용 예시입니다.
+
 ## 계산 엔진 사용
 
 ```ts
