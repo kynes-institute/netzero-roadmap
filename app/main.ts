@@ -101,7 +101,7 @@ function viewStart(): string {
     ${lines(Object.entries(sample.pathway_tCO2e).map(([y, v], i, a) => ({ year: +y, b: v as number, a: sample.emissions_tCO2e.total + (sample.target.target_tCO2e - sample.emissions_tCO2e.total) * i / (a.length - 1) })), { a: '목표 경로', b: '이행 경로' })}
     <div class="legend"><span class="lg lg--target">목표 경로(점선)</span><span class="lg lg--plan">이행 경로(실선)</span></div></div></section>
   <section class="steps-overview"><h2>작성 순서</h2><ol>${STEPS.slice(1).map((s, i) => `<li><span class="num">${i + 1}</span><div><strong>${s}</strong><p>${STEP_DESC[i + 1]}</p></div></li>`).join('')}</ol></section>
-  <section class="foot-note">오픈소스 · Apache-2.0 · <a href="https://github.com/kynes-institute/netzero-roadmap-kr" target="_blank" rel="noopener">소스 코드</a> · 산정 결과는 참고용이며 제3자 검증이나 SBTi 승인을 대체하지 않습니다.${r ? '' : ''}</section>`;
+  <section class="foot-note">오픈소스 · Apache-2.0 · <a href="https://kynes.institute/open-source/" target="_blank" rel="noopener">오픈소스 안내</a> · 산정 결과는 참고용이며 제3자 검증이나 SBTi 승인을 대체하지 않습니다.${r ? '' : ''}</section>`;
 }
 
 function viewCompany(): string {
