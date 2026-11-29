@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "KYNES Net-Zero Roadmap (netzero-roadmap-kr)"
+message: "If you use this software, please cite it."
+type: software
+authors:
+  - name: "KYNES Institute (카인즈연구소)"
+    email: j.park@kynes.institute
+version: 0.1.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/kynes-institute/netzero-roadmap-kr"
+keywords: [net-zero, SBTi, SME, supplier, Korea, scope 1, scope 2, decarbonization]

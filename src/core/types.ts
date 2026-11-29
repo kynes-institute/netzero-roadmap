@@ -1,0 +1,106 @@
+/** A cited source for a parameter. Every default value in this project must carry one. */
+export interface SourceRef {
+  title: string;
+  url: string;
+  version?: string;
+  accessed?: string;
+}
+
+export type Scope = 1 | 2;
+
+/** Emission factor expressed per activity unit, already converted to tCO2e. */
+export interface EmissionFactor {
+  id: string;
+  label: string;
+  /** Activity unit, e.g. "MWh", "thousand Nm3", "kL", "tCO2e". */
+  unit: string;
+  scope: Scope;
+  tco2ePerUnit: number;
+  source: SourceRef;
+  /** "verified" = checked against the primary source; "unverified" = must not be used without review. */
+  status: 'verified' | 'partial' | 'derived' | 'unverified';
+  note?: string;
+}
+
+export interface ActivityInput {
+  factorId: string;
+  amount: number;
+}
+
+export interface EmissionLine {
+  factorId: string;
+  label: string;
+  scope: Scope;
+  amount: number;
+  unit: string;
+  tco2e: number;
+  source: SourceRef;
+  factorStatus: EmissionFactor['status'];
+}
+
+export interface EmissionResult {
+  lines: EmissionLine[];
+  scope1: number;
+  scope2: number;
+  total: number;
+  /** Factor ids that were used but are not verified. */
+  warnings: string[];
+}
+
+export interface TargetRule {
+  id: string;
+  label: string;
+  targetYear: number;
+  /** Required absolute reduction (%) by base year. Missing years are not supported by the rule. */
+  reductionPctByBaseYear: Record<string, number>;
+  /** Base years whose percentage could not be confirmed against the primary source. */
+  unconfirmedBaseYears?: string[];
+  source: SourceRef;
+  note?: string;
+}
+
+export interface TargetResult {
+  ruleId: string;
+  baseYear: number;
+  targetYear: number;
+  reductionPct: number;
+  baseEmissions: number;
+  targetEmissions: number;
+  confirmed: boolean;
+}
+
+export interface Measure {
+  id: string;
+  name: string;
+  startYear: number;
+  /** Annual reduction once implemented, tCO2e/yr. */
+  reductionT: number;
+  /** Investment, KRW. */
+  capexKrw: number;
+  /** Annual cost saving, KRW/yr (0 if none). */
+  annualSavingKrw: number;
+  /** "sourced" when values come from a cited reference, "user" when entered by the user. */
+  origin: 'sourced' | 'user';
+  source?: SourceRef;
+}
+
+export interface PathwayPoint {
+  year: number;
+  targetPath: number;
+  plannedPath: number;
+}
+
+export interface PathwayResult {
+  points: PathwayPoint[];
+  /** Reduction still needed in the target year after all measures (>= 0). */
+  gapT: number;
+  totalMeasureReductionT: number;
+}
+
+export interface CashflowPoint {
+  year: number;
+  investmentKrw: number;
+  savingKrw: number;
+  netKrw: number;
+  cumulativeKrw: number;
+}

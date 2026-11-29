@@ -1,0 +1,84 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { computeEmissions, computeTarget, buildPathway, simplePayback, cashflow, breakEvenYear } from '../src/core/index.ts';
+import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
+
+const F = JSON.parse(readFileSync(new URL('../data/factors.kr.json', import.meta.url), 'utf8'));
+const factors: EmissionFactor[] = F.profiles['kr-ets4-sar'].factors;
+const rules: TargetRule[] = JSON.parse(readFileSync(new URL('../data/target-rules.json', import.meta.url), 'utf8'));
+const sbti = rules[0];
+
+test('emissions: electricity uses the ETS-4 fixed factor', () => {
+  const r = computeEmissions([{ factorId: 'electricity', amount: 1000 }], factors);
+  assert.equal(r.scope2, 454.4);
+  assert.equal(r.scope1, 0);
+  assert.equal(r.total, 454.4);
+});
+
+test('emissions: scope split, zero lines skipped, partial factors warned', () => {
+  const r = computeEmissions([
+    { factorId: 'electricity', amount: 3200 },
+    { factorId: 'city-gas', amount: 210 },
+    { factorId: 'diesel-mobile', amount: 40 },
+    { factorId: 'gasoline-mobile', amount: 0 },
+  ], factors);
+  assert.equal(r.lines.length, 3);
+  assert.equal(r.scope2, 1454.08);
+  assert.ok(r.scope1 > 500 && r.scope1 < 600);
+  assert.deepEqual(r.warnings, ['diesel-mobile']);
+});
+
+test('emissions: unknown factor and negative amount throw', () => {
+  assert.throws(() => computeEmissions([{ factorId: 'nope', amount: 1 }], factors));
+  assert.throws(() => computeEmissions([{ factorId: 'electricity', amount: -1 }], factors));
+});
+
+test('target: SBTi SME options by base year', () => {
+  assert.equal(computeTarget(sbti, 2018, 1000).targetEmissions, 500);
+  assert.equal(computeTarget(sbti, 2019, 1000).reductionPct, 46);
+  const t = computeTarget(sbti, 2020, 2000);
+  assert.equal(t.targetEmissions, 1160);
+  assert.equal(t.confirmed, true);
+  assert.equal(computeTarget(sbti, 2025, 2000).confirmed, false);
+  assert.throws(() => computeTarget(sbti, 2017, 1000));
+});
+
+const measures: Measure[] = [
+  { id: 'a', name: 'A', startYear: 2026, reductionT: 200, capexKrw: 100_000_000, annualSavingKrw: 50_000_000, origin: 'user' },
+  { id: 'b', name: 'B', startYear: 2028, reductionT: 300, capexKrw: 400_000_000, annualSavingKrw: 80_000_000, origin: 'user' },
+];
+
+test('pathway: linear target path, measures from start year, gap', () => {
+  const t = computeTarget(sbti, 2025, 2000);
+  const p = buildPathway(t, measures);
+  assert.equal(p.points.length, 6);
+  assert.equal(p.points[0].plannedPath, 2000);
+  assert.equal(p.points[1].plannedPath, 1800);
+  assert.equal(p.points[3].plannedPath, 1500);
+  assert.equal(p.points[5].targetPath, 1160);
+  assert.equal(p.gapT, 340);
+  assert.equal(p.totalMeasureReductionT, 500);
+});
+
+test('pathway: growth raises the planned path', () => {
+  const t = computeTarget(sbti, 2025, 1000);
+  const p = buildPathway(t, [], 10);
+  assert.equal(p.points[1].plannedPath, 1100);
+});
+
+test('finance: payback with and without subsidy; no saving → null', () => {
+  assert.equal(simplePayback(100, 50), 2);
+  assert.equal(simplePayback(100, 50, 50), 1);
+  assert.equal(simplePayback(100, 0), null);
+});
+
+test('finance: cumulative cash flow and break-even year', () => {
+  const cf = cashflow(measures, 2026, 2032, 50);
+  assert.equal(cf[0].investmentKrw, 50_000_000);
+  assert.equal(cf[0].savingKrw, 0);
+  assert.equal(cf[1].savingKrw, 50_000_000);
+  assert.equal(cf[2].investmentKrw, 200_000_000);
+  assert.equal(cf[3].savingKrw, 130_000_000);
+  assert.equal(breakEvenYear(cf), 2030);
+});

@@ -1,0 +1,487 @@
+{
+  "dataset": "korea-ghg-factors",
+  "version": "0.1.0",
+  "updated": "2026-11-29",
+  "license": "CC-BY-4.0",
+  "profiles": {
+    "kr-ets4-sar": {
+      "label": "배출권거래제 4기 기준 (SAR GWP, 전력 4기 고정 계수)",
+      "gwp": "SAR",
+      "factors": [
+        {
+          "id": "electricity",
+          "label": "전력 (배출권거래제 4기 고정 계수)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4544,
+          "status": "verified",
+          "source": {
+            "id": "ALLOC4",
+            "title": "제4차 계획기간 국가 배출권 할당계획",
+            "url": "https://mcee.go.kr/home/file/readDownloadFile.do?fileId=310512&fileSeq=2",
+            "version": "2025-11"
+          },
+          "note": "2026~2030 할당·인증에 고정 적용. 2020~22년 평균, SAR 기준."
+        },
+        {
+          "id": "electricity:elec-gir-2020-22-ar5",
+          "label": "전력 (2024년 승인, 2020~22년 평균, 소비단)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4541,
+          "status": "verified",
+          "source": {
+            "id": "GIR24",
+            "title": "2024년 승인 국가 온실가스 배출 계수 (온실가스종합정보센터)",
+            "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=67c1bdb1aa77ebb0f547f2e3c24963308aa77307065432ac&fileSeq=1",
+            "version": "2024 승인, 2025-03-31 게시"
+          },
+          "note": "CO2 0.4517 t, CH4 0.0048 kg, N2O 0.0084 kg per MWh."
+        },
+        {
+          "id": "electricity:elec-2023",
+          "label": "전력 (2023년 단년, 소비단)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4173,
+          "status": "verified",
+          "source": {
+            "id": "MCEE1218",
+            "title": "기후에너지환경부 보도자료: 2023년 전력 배출계수",
+            "url": "https://mcee.go.kr/home/web/board/read.do?boardMasterId=939&boardId=1829260",
+            "version": "2025-12-18"
+          },
+          "note": "기후에너지환경부가 2025년부터 매년 공표하는 단년 계수."
+        },
+        {
+          "id": "city-gas",
+          "label": "도시가스(LNG)",
+          "unit": "천Nm3",
+          "scope": 1,
+          "tco2ePerUnit": 2.161852,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 38.5 MJ/Nm3 (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "diesel-stationary",
+          "label": "경유 (보일러·발전기 등 고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.62452,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 35.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "kerosene-stationary",
+          "label": "등유 (고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.460281,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 34.1 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "bunker-c-stationary",
+          "label": "B-C유 (고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 3.051606,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 39.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "lpg-propane-stationary",
+          "label": "LPG 프로판 (고정연소)",
+          "unit": "t",
+          "scope": 1,
+          "tco2ePerUnit": 2.917622,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 46.2 MJ/kg (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "diesel-mobile",
+          "label": "경유 (차량·지게차 등 이동연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.661299,
+          "status": "partial",
+          "source": {
+            "id": "PUBGUIDE4",
+            "title": "공공부문 온실가스 지침 [별표 4] 이동연소 배출계수 (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=158424375",
+            "version": "2025-11-21"
+          },
+          "note": "순발열량 35.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. IPCC 2006 도로수송 기본값과 일치. 배출권거래제 지침 별표 6과 직접 대조하지 못함."
+        },
+        {
+          "id": "gasoline-mobile",
+          "label": "휘발유 (차량 이동연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.17638,
+          "status": "partial",
+          "source": {
+            "id": "PUBGUIDE4",
+            "title": "공공부문 온실가스 지침 [별표 4] 이동연소 배출계수 (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=158424375",
+            "version": "2025-11-21"
+          },
+          "note": "순발열량 30.1 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP SAR. IPCC 2006 도로수송 기본값과 일치. 배출권거래제 지침 별표 6과 직접 대조하지 못함."
+        },
+        {
+          "id": "refrigerant-r-410a",
+          "label": "냉매 R-410A 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.725,
+          "status": "derived",
+          "source": {
+            "id": "BLEND",
+            "title": "혼합냉매 구성비 (환경부 지침 2022년판 부록)",
+            "url": "https://www.mcee.go.kr/home/file/readDownloadFile2.do?fileId=241344&fileSeq=1&openYn=Y",
+            "version": "2022-07-27"
+          },
+          "note": "GWP 1725 (SAR, 구성비 기반 계산값)"
+        },
+        {
+          "id": "refrigerant-r-404a",
+          "label": "냉매 R-404A 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 3.26,
+          "status": "derived",
+          "source": {
+            "id": "BLEND",
+            "title": "혼합냉매 구성비 (환경부 지침 2022년판 부록)",
+            "url": "https://www.mcee.go.kr/home/file/readDownloadFile2.do?fileId=241344&fileSeq=1&openYn=Y",
+            "version": "2022-07-27"
+          },
+          "note": "GWP 3260 (SAR, 구성비 기반 계산값)"
+        },
+        {
+          "id": "refrigerant-hfc-32",
+          "label": "냉매 R-32 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 0.65,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE11",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별지 11] 참고3 (지구온난화지수)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151023125",
+            "version": "2025-04-11"
+          },
+          "note": "GWP 650 (SAR)"
+        },
+        {
+          "id": "refrigerant-hfc-134a",
+          "label": "냉매 R-134a 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.3,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE11",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별지 11] 참고3 (지구온난화지수)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151023125",
+            "version": "2025-04-11"
+          },
+          "note": "GWP 1300 (SAR)"
+        }
+      ]
+    },
+    "kr-inventory-ar5": {
+      "label": "국가 인벤토리 기준 (AR5 GWP, 전력 2024년 승인 계수)",
+      "gwp": "AR5",
+      "factors": [
+        {
+          "id": "electricity",
+          "label": "전력 (2024년 승인, 2020~22년 평균, 소비단)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4541,
+          "status": "verified",
+          "source": {
+            "id": "GIR24",
+            "title": "2024년 승인 국가 온실가스 배출 계수 (온실가스종합정보센터)",
+            "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=67c1bdb1aa77ebb0f547f2e3c24963308aa77307065432ac&fileSeq=1",
+            "version": "2024 승인, 2025-03-31 게시"
+          },
+          "note": "CO2 0.4517 t, CH4 0.0048 kg, N2O 0.0084 kg per MWh."
+        },
+        {
+          "id": "electricity:elec-ets4-fixed",
+          "label": "전력 (배출권거래제 4기 고정 계수)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4544,
+          "status": "verified",
+          "source": {
+            "id": "ALLOC4",
+            "title": "제4차 계획기간 국가 배출권 할당계획",
+            "url": "https://mcee.go.kr/home/file/readDownloadFile.do?fileId=310512&fileSeq=2",
+            "version": "2025-11"
+          },
+          "note": "2026~2030 할당·인증에 고정 적용. 2020~22년 평균, SAR 기준."
+        },
+        {
+          "id": "electricity:elec-2023",
+          "label": "전력 (2023년 단년, 소비단)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.4173,
+          "status": "verified",
+          "source": {
+            "id": "MCEE1218",
+            "title": "기후에너지환경부 보도자료: 2023년 전력 배출계수",
+            "url": "https://mcee.go.kr/home/web/board/read.do?boardMasterId=939&boardId=1829260",
+            "version": "2025-12-18"
+          },
+          "note": "기후에너지환경부가 2025년부터 매년 공표하는 단년 계수."
+        },
+        {
+          "id": "city-gas",
+          "label": "도시가스(LNG)",
+          "unit": "천Nm3",
+          "scope": 1,
+          "tco2ePerUnit": 2.161948,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 38.5 MJ/Nm3 (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "diesel-stationary",
+          "label": "경유 (보일러·발전기 등 고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.624308,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 35.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "kerosene-stationary",
+          "label": "등유 (고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.460076,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 34.1 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "bunker-c-stationary",
+          "label": "B-C유 (고정연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 3.05137,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 39.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "lpg-propane-stationary",
+          "label": "LPG 프로판 (고정연소)",
+          "unit": "t",
+          "scope": 1,
+          "tco2ePerUnit": 2.917738,
+          "status": "verified",
+          "source": {
+            "id": "GUIDE10",
+            "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+            "version": "환경부고시 제2025-64호, 2025-04-11"
+          },
+          "note": "순발열량 46.2 MJ/kg (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. 제조업·건설업 고정연소 열 기준. CH4·N2O 열 대응은 IPCC 표 순서로 판독."
+        },
+        {
+          "id": "diesel-mobile",
+          "label": "경유 (차량·지게차 등 이동연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.656067,
+          "status": "partial",
+          "source": {
+            "id": "PUBGUIDE4",
+            "title": "공공부문 온실가스 지침 [별표 4] 이동연소 배출계수 (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=158424375",
+            "version": "2025-11-21"
+          },
+          "note": "순발열량 35.3 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. IPCC 2006 도로수송 기본값과 일치. 배출권거래제 지침 별표 6과 직접 대조하지 못함."
+        },
+        {
+          "id": "gasoline-mobile",
+          "label": "휘발유 (차량 이동연소)",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.170812,
+          "status": "partial",
+          "source": {
+            "id": "PUBGUIDE4",
+            "title": "공공부문 온실가스 지침 [별표 4] 이동연소 배출계수 (IPCC 2006 기본값)",
+            "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=158424375",
+            "version": "2025-11-21"
+          },
+          "note": "순발열량 30.1 MJ/L (에너지법 시행규칙) × 배출계수(kg/TJ) × GWP AR5. IPCC 2006 도로수송 기본값과 일치. 배출권거래제 지침 별표 6과 직접 대조하지 못함."
+        },
+        {
+          "id": "refrigerant-r-410a",
+          "label": "냉매 R-410A 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.9235,
+          "status": "derived",
+          "source": {
+            "id": "BLEND",
+            "title": "혼합냉매 구성비 (환경부 지침 2022년판 부록)",
+            "url": "https://www.mcee.go.kr/home/file/readDownloadFile2.do?fileId=241344&fileSeq=1&openYn=Y",
+            "version": "2022-07-27"
+          },
+          "note": "GWP 1923.5 (AR5, 구성비 기반 계산값)"
+        },
+        {
+          "id": "refrigerant-r-404a",
+          "label": "냉매 R-404A 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 3.9428,
+          "status": "derived",
+          "source": {
+            "id": "BLEND",
+            "title": "혼합냉매 구성비 (환경부 지침 2022년판 부록)",
+            "url": "https://www.mcee.go.kr/home/file/readDownloadFile2.do?fileId=241344&fileSeq=1&openYn=Y",
+            "version": "2022-07-27"
+          },
+          "note": "GWP 3942.8 (AR5, 구성비 기반 계산값)"
+        },
+        {
+          "id": "refrigerant-hfc-32",
+          "label": "냉매 R-32 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 0.677,
+          "status": "verified",
+          "source": {
+            "id": "INV25",
+            "title": "국가 온실가스 인벤토리 보고서 2025, 표 1-9 (AR5 지구온난화지수)",
+            "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=3655641a3db5ce801393b9b02f2ba730fd74ef7932403931&fileSeq=1",
+            "version": "2026-05"
+          },
+          "note": "GWP 677 (AR5)"
+        },
+        {
+          "id": "refrigerant-hfc-134a",
+          "label": "냉매 R-134a 보충량",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.3,
+          "status": "verified",
+          "source": {
+            "id": "INV25",
+            "title": "국가 온실가스 인벤토리 보고서 2025, 표 1-9 (AR5 지구온난화지수)",
+            "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=3655641a3db5ce801393b9b02f2ba730fd74ef7932403931&fileSeq=1",
+            "version": "2026-05"
+          },
+          "note": "GWP 1300 (AR5)"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "GIR24": {
+      "title": "2024년 승인 국가 온실가스 배출 계수 (온실가스종합정보센터)",
+      "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=67c1bdb1aa77ebb0f547f2e3c24963308aa77307065432ac&fileSeq=1",
+      "version": "2024 승인, 2025-03-31 게시"
+    },
+    "MCEE1218": {
+      "title": "기후에너지환경부 보도자료: 2023년 전력 배출계수",
+      "url": "https://mcee.go.kr/home/web/board/read.do?boardMasterId=939&boardId=1829260",
+      "version": "2025-12-18"
+    },
+    "ALLOC4": {
+      "title": "제4차 계획기간 국가 배출권 할당계획",
+      "url": "https://mcee.go.kr/home/file/readDownloadFile.do?fileId=310512&fileSeq=2",
+      "version": "2025-11"
+    },
+    "ENERGYACT": {
+      "title": "에너지법 시행규칙 [별표] 에너지열량 환산기준",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=156772313&gubun",
+      "version": "개정 2022-11-21"
+    },
+    "GUIDE10": {
+      "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별표 10] (IPCC 2006 기본값)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151024595",
+      "version": "환경부고시 제2025-64호, 2025-04-11"
+    },
+    "GUIDE11": {
+      "title": "온실가스 배출권거래제의 배출량 보고 및 인증에 관한 지침 [별지 11] 참고3 (지구온난화지수)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=151023125",
+      "version": "2025-04-11"
+    },
+    "PUBGUIDE4": {
+      "title": "공공부문 온실가스 지침 [별표 4] 이동연소 배출계수 (IPCC 2006 기본값)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=158424375",
+      "version": "2025-11-21"
+    },
+    "INV25": {
+      "title": "국가 온실가스 인벤토리 보고서 2025, 표 1-9 (AR5 지구온난화지수)",
+      "url": "https://www.gir.go.kr/home/file/readDownloadFile.do?encFileId=3655641a3db5ce801393b9b02f2ba730fd74ef7932403931&fileSeq=1",
+      "version": "2026-05"
+    },
+    "BLEND": {
+      "title": "혼합냉매 구성비 (환경부 지침 2022년판 부록)",
+      "url": "https://www.mcee.go.kr/home/file/readDownloadFile2.do?fileId=241344&fileSeq=1&openYn=Y",
+      "version": "2022-07-27"
+    }
+  }
+}
