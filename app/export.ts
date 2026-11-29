@@ -26,7 +26,7 @@ export function downloadCsv(S: any, r: Calc) {
     rows.push(['목표연도 배출량', r1(r.target.targetEmissions), 'tCO2e', '']);
   }
   if (r.path) rows.push(['목표연도 격차', r1(r.path.gapT), 'tCO2e', '로드맵 이행 시']);
-  rows.push(['산정 도구', 'KYNES 감축 로드맵 v0.1', '', 'https://github.com/kynes-institute/netzero-roadmap-kr']);
+  rows.push(['산정 도구', 'KYNES 감축 로드맵 v0.2', '', 'https://github.com/kynes-institute/netzero-roadmap-kr']);
   const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   save(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `${slug(S)}_탄소자료.csv`);
 }

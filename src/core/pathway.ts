@@ -1,30 +1,51 @@
 import type { CashflowPoint, Measure, PathwayResult, TargetResult } from './types.ts';
 import { round } from './emissions.ts';
 
+export interface Milestone { year: number; emissions: number }
+
 /**
- * Build a year-by-year pathway: a straight-line target path and the planned path after measures.
- * A measure counts in full from its start year onward (no ramp-up). Emissions are held at the
+ * Year-by-year pathway through one or more milestones.
+ * The target path is piecewise linear from the base year through each milestone.
+ * A measure counts in full from its start year onward (no ramp-up). Emissions follow the
  * base-year level unless `bauGrowthPct` (annual activity growth) is given.
+ * `gapT` is measured at the last milestone.
  */
-export function buildPathway(target: TargetResult, measures: Measure[], bauGrowthPct = 0): PathwayResult {
-  const { baseYear, targetYear, baseEmissions, targetEmissions } = target;
+export function buildMilestonePathway(
+  baseYear: number,
+  baseEmissions: number,
+  milestones: Milestone[],
+  measures: Measure[],
+  bauGrowthPct = 0,
+): PathwayResult {
+  const ms = [...milestones].sort((a, b) => a.year - b.year);
+  if (!ms.length) throw new Error('At least one milestone is required');
+  if (ms[0].year <= baseYear) throw new Error('Milestones must be after the base year');
+  const knots = [{ year: baseYear, emissions: baseEmissions }, ...ms];
+  const targetAt = (year: number) => {
+    for (let i = 1; i < knots.length; i++) {
+      const a = knots[i - 1], b = knots[i];
+      if (year <= b.year) return a.emissions + ((b.emissions - a.emissions) * (year - a.year)) / (b.year - a.year);
+    }
+    return knots[knots.length - 1].emissions;
+  };
+  const endYear = ms[ms.length - 1].year;
   const points = [];
-  for (let year = baseYear; year <= targetYear; year++) {
-    const t = (year - baseYear) / (targetYear - baseYear);
+  for (let year = baseYear; year <= endYear; year++) {
     const bau = baseEmissions * (1 + bauGrowthPct / 100) ** (year - baseYear);
     const cut = measures.filter((m) => m.startYear <= year).reduce((s, m) => s + m.reductionT, 0);
-    points.push({
-      year,
-      targetPath: round(baseEmissions + (targetEmissions - baseEmissions) * t, 1),
-      plannedPath: round(Math.max(0, bau - cut), 1),
-    });
+    points.push({ year, targetPath: round(targetAt(year), 1), plannedPath: round(Math.max(0, bau - cut), 1) });
   }
   const last = points[points.length - 1];
   return {
     points,
-    gapT: round(Math.max(0, last.plannedPath - targetEmissions), 1),
-    totalMeasureReductionT: round(measures.filter((m) => m.startYear <= targetYear).reduce((s, m) => s + m.reductionT, 0), 1),
+    gapT: round(Math.max(0, last.plannedPath - ms[ms.length - 1].emissions), 1),
+    totalMeasureReductionT: round(measures.filter((m) => m.startYear <= endYear).reduce((s, m) => s + m.reductionT, 0), 1),
   };
+}
+
+/** Single-target pathway (straight line from base year to the target year). */
+export function buildPathway(target: TargetResult, measures: Measure[], bauGrowthPct = 0): PathwayResult {
+  return buildMilestonePathway(target.baseYear, target.baseEmissions, [{ year: target.targetYear, emissions: target.targetEmissions }], measures, bauGrowthPct);
 }
 
 /** Simple payback in years; null when there is no saving. */

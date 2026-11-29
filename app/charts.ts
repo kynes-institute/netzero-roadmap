@@ -25,8 +25,10 @@ export function lines(points: { year: number; a: number; b: number }[], labels: 
     return `<line x1="${pl}" x2="${w - pr}" y1="${y(v)}" y2="${y(v)}" class="c-grid"/><text x="${pl - 8}" y="${y(v) + 4}" class="c-axis" text-anchor="end">${fmt(v)}</text>`;
   }).join('');
   const path = (k: 'a' | 'b') => points.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p[k])}`).join(' ');
-  const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.b)}" r="4" class="c-dot"/><text x="${x(i)}" y="${y(p.b) - 10}" class="c-value" text-anchor="middle">${fmt(p.b)}</text>`).join('');
-  const xs = points.map((p, i) => `<text x="${x(i)}" y="${h - 10}" class="c-axis" text-anchor="middle">${p.year}</text>`).join('');
+  const dense = points.length > 8;
+  const show = (p: { year: number }, i: number) => !dense || i === 0 || i === points.length - 1 || p.year % 5 === 0;
+  const dots = points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.b)}" r="${dense ? 2.5 : 4}" class="c-dot"/>${show(p, i) ? `<text x="${x(i)}" y="${y(p.b) - 10}" class="c-value" text-anchor="middle">${fmt(p.b)}</text>` : ''}`).join('');
+  const xs = points.map((p, i) => (show(p, i) ? `<text x="${x(i)}" y="${h - 10}" class="c-axis" text-anchor="middle">${p.year}</text>` : '')).join('');
   return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="${esc(labels.a)}과 ${esc(labels.b)}">${grid}
     <path d="${path('a')}" class="c-line c-line--target"/><path d="${path('b')}" class="c-line c-line--plan"/>${dots}${xs}</svg>`;
 }
