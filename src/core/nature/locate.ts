@@ -45,6 +45,8 @@ export interface AqueductProvince extends WaterStressRow {
   match?: 'normalised' | 'manual';
   /** Corrected display name when the source name is mis-encoded or misspelt. */
   nameDisplay?: string;
+  /** Korean display name (Korean provinces). */
+  nameKo?: string;
   matchNote?: string;
 }
 export interface AqueductCountry {

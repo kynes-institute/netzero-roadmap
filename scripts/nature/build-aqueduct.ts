@@ -48,14 +48,14 @@ export function buildAqueduct() {
       .map((r) => ({ gid: r[P.gid1], name: r[P.name1], score: +(+r[P.score]).toFixed(4), cat: +r[P.cat], label: r[P.label] }));
     for (const r of rows) if (r.cat >= 0) labels.set(r.cat, r.label);
     const geo = readJson(join(OUT, `geo/${c.id.toLowerCase()}.json`));
-    const units: { iso: string; name: string }[] = geo.adm1?.units ?? geo.adm1Names?.units ?? [];
+    const units: { iso: string; name: string; nameKo?: string }[] = geo.adm1?.units ?? geo.adm1Names?.units ?? [];
     const manual: (ManualFix & { display?: string })[] = (MANUAL[c.id] ?? []).map((m) => {
       const g = m.gid ?? rows.find((r) => r.name === m.aq)?.gid; const u = units.find((x) => x.name === m.adm || x.name === m.adm.replace(/ Prefecture$/, ''))?.iso;
       if (!g || !u) throw new Error(`manual fix not resolvable: ${c.id} ${m.aq} → ${m.adm}`);
       return { gid: g, iso: u, reason: m.reason, display: m.display };
     });
     const cw = buildCrosswalk(rows, units, manual);
-    const provinces = rows.map((r) => { const p = cw.pairs.find((x) => x.gid === r.gid); const mf = manual.find((m) => m.gid === r.gid); return { ...r, ...(p ? { iso: p.iso, match: p.match } : {}), ...(mf ? { matchNote: mf.reason } : {}), ...(mf?.display ? { nameDisplay: mf.display } : {}) }; })
+    const provinces = rows.map((r) => { const p = cw.pairs.find((x) => x.gid === r.gid); const mf = manual.find((m) => m.gid === r.gid); return { ...r, ...(p ? { iso: p.iso, match: p.match } : {}), ...(mf ? { matchNote: mf.reason } : {}), ...(mf?.display ? { nameDisplay: mf.display } : {}), ...(p && units.find((u) => u.iso === p.iso)?.nameKo ? { nameKo: units.find((u) => u.iso === p.iso)!.nameKo } : {}) }; })
       .sort((a, b) => a.name.localeCompare(b.name));
     countries[c.id] = {
       country: { gid: c.iso3, name: crow[C.name0], score: +(+crow[C.score]).toFixed(4), cat: +crow[C.cat], label: crow[C.label] },
