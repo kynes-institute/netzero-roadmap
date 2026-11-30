@@ -4,9 +4,9 @@
  * fetched from other origins and no site information leaves the browser.
  */
 import {
-  locateSite, interpretEncore, parseCsv, readXlsx, filterByIsic, ratingOrder, parseIsicCode, isicLookup, guidanceFor, bboxDistanceKm, EARTH_RADIUS_KM,
+  locateSite, diagnoseEncore, parseCsv, readXlsx, filterByIsic, ratingOrder, parseIsicCode, isicLookup, guidanceFor, bboxDistanceKm, bboxOf, EARTH_RADIUS_KM,
   computeCoreMetrics, evaluatePriorities, checklistKind, checkEntry, summariseRegister, groupEntries, buildDisclosureDrafts, disclosureStatus,
-  coreDefs, NATURE_SCHEMA, WATER_SOURCES, QUALITATIVE, HORIZONS, VALUE_CHAIN, tnfdFacts, toCsv, plainNumber,
+  coreDefs, NATURE_SCHEMA, WATER_SOURCES, QUALITATIVE, HORIZONS, VALUE_CHAIN, tnfdFacts, toCsv, plainNumber, decodeProtectedDataset,
 } from '../src/core/index.ts';
 import type {
   NatureCountryGeo, ProtectedDataset, AqueductData, LocateResult, EncoreRecord, IsicData, SectorGuidance, Ring,
@@ -40,7 +40,10 @@ const GEO_LOAD: Record<string, () => Promise<{ default: unknown }>> = {
   KR: () => import('../data/nature/geo/kr.json'), JP: () => import('../data/nature/geo/jp.json'), CN: () => import('../data/nature/geo/cn.json'),
   UK: () => import('../data/nature/geo/uk.json'), US: () => import('../data/nature/geo/us.json'),
 };
-const PROT_LOAD: Record<string, () => Promise<{ default: unknown }>> = { 'kr-knps': () => import('../data/nature/protected/kr-knps.json') };
+const PROT_LOAD: Record<string, () => Promise<{ default: unknown }>> = {
+  'kr-knps': () => import('../data/nature/protected/kr-knps.json'), 'gb-ne': () => import('../data/nature/protected/gb-ne.json'),
+  'us-padus': () => import('../data/nature/protected/us-padus.json'), 'jp-a10': () => import('../data/nature/protected/jp-a10.json'),
+};
 
 const FW = frameworkJson as any;
 const METRICS = metricsJson as unknown as MetricsData & { source: { title: string; url: string; version: string; licence: string; attribution: string }; waterSources: { items: { id: WaterSource; name: string; nameEn: string }[] } };
@@ -126,10 +129,13 @@ function geoFor(cc: string): NatureCountryGeo | 'loading' | 'error' {
   geoCache.set(cc, 'loading');
   const files = (MANIFEST.countries[cc]?.protected ?? []) as string[];
   Promise.all([GEO_LOAD[cc](), ...files.map((f) => PROT_LOAD[f.replace(/^protected\/|\.json$/g, '')]())])
-    .then(([g, ...ps]) => { geoCache.set(cc, { ...(g.default as any), protected: ps.map((p) => p.default as ProtectedDataset) }); rerender(); })
+    .then(([g, ...ps]) => { geoCache.set(cc, { ...(g.default as any), protected: ps.map((p) => decodeProtectedDataset(p.default as ProtectedDataset)) }); rerender(); })
     .catch(() => { geoCache.set(cc, 'error'); rerender(); });
   return 'loading';
 }
+
+const gapName = (g: { name: string; nameKo?: string }) => (isKo() ? g.nameKo ?? g.name : g.name);
+const geoOf = (cc: string) => { const g = geoCache.get(cc); return typeof g === 'object' ? g : null; };
 
 // ---------- helpers ----------
 let D: NDict = NDICT.ko; let L: Lang = 'ko';
@@ -206,12 +212,19 @@ function paCell(r: LocateResult, geo: NatureCountryGeo): string {
   if (r.basis !== 'coords') return `<span class="na">${D.loc.paNoCoords}</span>`;
   return r.protectedScreened.map((p) => {
     const ds = geo.protected.find((d) => d.id === p.datasetId)!;
-    if (!p.hits.length) {
-      const nr = p.nearest ? ds.areas.find((a) => a.name === p.nearest!.name) : undefined;
-      return `<div>${D.loc.paNone}${p.nearest && nr ? `<div class="cell-help">${esc(D.loc.paNearest(paName(nr), num(p.nearest.distanceKm)))}</div>` : ''}</div>`;
-    }
-    return `<ul class="plain">${p.hits.map((h) => `<li data-pa="${esc(h.id)}" data-prox="${h.proximity}"><span class="st st--${h.proximity === 'inside' ? 'bad' : 'partial'}">${D.loc.prox[h.proximity]}</span> ${esc(paName(h))}${h.proximity !== 'inside' ? ` · ${num(h.distanceKm)} km` : ''}</li>`).join('')}</ul>`;
+    const gaps = (ds.coverageGaps ?? []).map(gapName).join(', ');
+    const covNote = p.coverage === 'gap' ? `<div class="na" data-cov="gap">${esc(D.loc.paGap(gapName(p.gap!)))}</div>` : p.coverage === 'unknown' ? `<div class="cell-help" data-cov="unknown">${esc(D.loc.paGapUnknown(gaps))}</div>` : '';
+    return covNote + paHits(p, ds);
   }).join('');
+}
+function paHits(p: LocateResult['protectedScreened'][number], ds: ProtectedDataset): string {
+  if (!p.hits.length && p.coverage === 'gap') return '';
+  if (!p.hits.length) {
+    const nr = p.nearest ? ds.areas.find((a) => a.name === p.nearest!.name) : undefined;
+    return `<div>${D.loc.paNone}${p.nearest && nr ? `<div class="cell-help">${esc(D.loc.paNearest(paName(nr), num(p.nearest.distanceKm)))}</div>` : ''}</div>`;
+  }
+  const desig = (h: LocateResult['protectedScreened'][number]['hits'][number]) => (h.designationEn ? `<span class="cell-help"> · ${esc(isKo() ? h.designation : h.designationEn)}</span>` : '');
+  return `<ul class="plain">${p.hits.map((h) => `<li data-pa="${esc(h.id)}" data-prox="${h.proximity}"><span class="st st--${h.proximity === 'inside' ? 'bad' : 'partial'}">${D.loc.prox[h.proximity]}</span> ${esc(paName(h))}${desig(h)}${h.proximity !== 'inside' ? ` · ${num(h.distanceKm)} km` : ''}</li>`).join('')}</ul>`;
 }
 
 function waterCell(r: LocateResult): string {
@@ -234,7 +247,7 @@ function adm1Cell(r: LocateResult, s: NSite, geo: NatureCountryGeo): string {
 }
 
 function coverageCell(geo: NatureCountryGeo): string {
-  const pa = geo.protected.length ? geo.protected.map((d) => `<div>${esc(D.loc.cov.screened(dsTitle(d)))}</div>`).join('') : `<div>${D.loc.cov.notScreened}</div>`;
+  const pa = geo.protected.length ? geo.protected.map((d) => `<div>${esc(D.loc.cov.screened(dsTitle(d)))}</div>${d.coverageGaps?.length ? `<div class="cell-help">${esc(D.loc.cov.gaps(d.coverageGaps.map(gapName).join(', ')))}</div>` : ''}`).join('') : `<div>${D.loc.cov.notScreened}</div>`;
   const adm = geo.adm1 ? 'geoBoundaries ADM0/ADM1' : 'geoBoundaries ADM0';
   return `${pa}<div class="cell-help">${esc(D.loc.cov.adm(adm))} · ${D.loc.cov.water}</div>`;
 }
@@ -252,7 +265,11 @@ function siteMap(s: NSite, r: LocateResult, geo: NatureCountryGeo, idx: number):
   const lon0 = s.lon!, lat0 = s.lat!, W = MAP_HALF_KM; const reach = W * 1.5;
   const units = geo.adm1 ? geo.adm1.units : [geo.adm0.unit];
   const adm = units.filter((u) => bboxDistanceKm(lon0, lat0, u.bbox) <= reach).map((u) => `<path d="${u.rings.map((rg) => ringPath(rg, lon0, lat0)).join('')}" class="m-adm"/>`).join('');
-  const pas = geo.protected.flatMap((ds) => ds.areas).filter((a) => bboxDistanceKm(lon0, lat0, a.bbox) <= reach).map((a) => `<path d="${a.rings.map((rg) => ringPath(rg, lon0, lat0)).join('')}" class="m-pa"><title>${esc(paName(a))}</title></path>`).join('');
+  const near = (rg: Ring) => bboxDistanceKm(lon0, lat0, bboxOf([rg])) <= reach;
+  const pas = geo.protected.flatMap((ds) => ds.areas).filter((a) => bboxDistanceKm(lon0, lat0, a.bbox) <= reach).map((a) => {
+    const rings = a.rings.length > 1 ? a.rings.filter(near) : a.rings;
+    return rings.length ? `<path d="${rings.map((rg) => ringPath(rg, lon0, lat0)).join('')}" class="m-pa"><title>${esc(paName(a))}</title></path>` : '';
+  }).join('');
   const name = s.name || D.sites.siteLabel(idx + 1); const tid = `nmap-t-${idx}`;
   return `<figure class="nmap"><svg viewBox="${-W} ${-W} ${2 * W} ${2 * W}" role="img" aria-labelledby="${tid}" class="nmap__svg" data-map="${idx}">
     <title id="${tid}">${esc(D.loc.mapAria(name, 2 * W))}</title>
@@ -281,7 +298,7 @@ function viewLocate(): string {
   const countries = [...new Set(N.sites.map((s) => s.country))];
   const unmatched = countries.flatMap((c) => AQ.countries[c].unmatchedAdm1.map((u) => `${cname(c)}: ${u.name} (${u.iso})`));
   const excluded = countries.flatMap((c) => (MANIFEST.countries[c].excluded ?? []).map((e: any) => `${cname(c)} ${e.level}: ${e.source} — ${e.licence}`));
-  const disclaimers = countries.flatMap((c) => { const g = geoCache.get(c); return typeof g === 'object' ? g.protected.map((d) => `<li>${esc(dsTitle(d))}: ${esc(isKo() ? d.disclaimer ?? '' : d.disclaimerEn ?? '')} ${esc(isKo() ? d.coverage : d.coverageEn ?? d.coverage)}</li>`) : []; });
+  const disclaimers = countries.flatMap((c) => { const g = geoCache.get(c); return typeof g === 'object' ? g.protected.map((d) => `<li>${esc(dsTitle(d))}: ${esc(isKo() ? d.disclaimer ?? '' : d.disclaimerEn ?? '')} ${esc(isKo() ? d.coverage : d.coverageEn ?? d.coverage)}<div class="src">${esc(d.provenance.attribution)}</div></li>`) : []; });
   return `${head()}
     <section class="card nsec"><h2>${D.loc.h}</h2><div class="table-wrap"><table class="table" id="locate-table"><thead><tr><th scope="col">${D.loc.th.site}</th><th scope="col">${D.loc.th.basis}</th><th scope="col">${D.loc.th.adm1}</th><th scope="col">${D.loc.th.pa}</th><th scope="col">${D.loc.th.water}</th><th scope="col">${D.loc.th.cov}</th></tr></thead><tbody>${body}</tbody></table></div>
     <p class="src">${D.loc.bands}</p>
@@ -407,7 +424,7 @@ function draftSites(loc = locateById(), pr = priorities()) {
     return {
       id: s.id, name: sName(s, i),
       protectedHit: best ? { name: isKo() ? best.name : best.nameEn ?? best.name, proximity: best.proximity as 'inside' | 'within1km' | 'within5km' } : null,
-      protectedScreened: !!l && l.protectedScreened.length > 0,
+      protectedScreened: !!l && l.protectedScreened.some((d) => d.coverage !== 'gap'),
       waterScarce: l ? l.water.waterScarce : null,
       priorities: { dependency: p?.items.filter((x) => x.kind === 'dependency').length ?? 0, pressure: p?.items.filter((x) => x.kind === 'pressure').length ?? 0 },
     };
@@ -677,7 +694,8 @@ function natureSheets(fp: string): Sheet[] {
   const locate: Cell[][] = [...headRows(t.sheets[1]), [D.loc.th.site, D.loc.th.basis, D.loc.th.adm1, D.loc.th.pa, 'km', D.loc.th.water, D.loc.score, 'GADM gid', 'C3.0'].map(HC),
     ...N.sites.flatMap((s, i) => { const r = loc.get(s.id)?.res; if (!r) return [[VC(sName(s, i)), VC(D.loc.loading)]];
       const hits = r.protectedScreened.flatMap((d) => d.hits);
-      const pa = hits.length ? hits.map((h) => `${paName(h)} (${D.loc.prox[h.proximity]})`).join('; ') : r.protectedScreened.length ? D.loc.paNone : D.loc.paNotScreened;
+      const gapNote = r.protectedScreened.filter((d) => d.coverage !== 'full').map((d) => (d.coverage === 'gap' ? D.loc.paGap(gapName(d.gap!)) : D.loc.paGapUnknown((geoOf(s.country)?.protected.find((x) => x.id === d.datasetId)?.coverageGaps ?? []).map(gapName).join(', '))));
+      const pa = [hits.length ? hits.map((h) => `${paName(h)} (${D.loc.prox[h.proximity]})`).join('; ') : r.protectedScreened.some((d) => d.coverage !== 'gap') ? D.loc.paNone : D.loc.paNotScreened, ...gapNote].join(' / ');
       const km = hits.length ? Math.min(...hits.map((h) => h.distanceKm)) : r.protectedScreened[0]?.nearest?.distanceKm ?? null;
       return [[VC(sName(s, i)), VC(D.loc.basis[r.basis]), VC(r.adm1 ? `${provName(s.country, r.adm1.iso) || r.adm1.name} (${r.adm1.iso})` : null), VC(pa), VC(km === null ? null : Math.round(km * 100) / 100), VC(r.water.cat !== undefined && r.water.cat >= 0 ? D.loc.waterCat[r.water.cat] : D.loc.waterNone), VC(r.water.row?.score ?? null), VC(r.water.row?.gid), VC(r.water.waterScarce === null ? D.mt.scarce.null : D.mt.scarce[String(r.water.waterScarce)])]]; }),
     [], [VC(D.loc.bands)], [VC(isKo() ? AQ.waterScarceRule.text : AQ.waterScarceRule.textEn)], [VC(AQ.provenance.attribution)]];
@@ -811,20 +829,24 @@ export function natureChange(el: HTMLInputElement | HTMLSelectElement): boolean 
   return false;
 }
 
-/** Reads a user-selected ENCORE CSV/XLSX on the device. */
+/** Reads a user-selected ENCORE CSV/XLSX on the device; unrecognised files get a message naming the reason. */
 export async function natureEncoreFile(f: File): Promise<void> {
   encoreMsg = '';
+  const E = D.chk.encoreErr;
+  if (!/\.(csv|txt|xlsx)$/i.test(f.name)) { encoreMsg = E.type(f.name); save(); rerender(); return; }
+  let sheets: { name: string; rows: string[][] }[];
   try {
-    const sheets = /\.xlsx$/i.test(f.name) ? await readXlsx(new Uint8Array(await f.arrayBuffer())) : [{ name: '', rows: parseCsv(await f.text()) }];
-    let added = 0;
-    for (const sh of sheets) {
-      const hint = /pressure|impact/i.test(`${f.name} ${sh.name}`) ? 'pressure' : /depend/i.test(`${f.name} ${sh.name}`) ? 'dependency' : undefined;
-      const t = interpretEncore(sh.rows, hint);
-      if (!t || !t.records.length) continue;
-      N.encore.push({ name: sh.name && sheets.length > 1 ? `${f.name} · ${sh.name}` : f.name, kind: t.kind, layout: t.layout, records: t.records }); added++;
-    }
-    if (!added) encoreMsg = D.chk.encoreBad(f.name);
-  } catch { encoreMsg = D.chk.encoreBad(f.name); }
+    sheets = /\.xlsx$/i.test(f.name) ? await readXlsx(new Uint8Array(await f.arrayBuffer())) : [{ name: '', rows: parseCsv(await f.text()) }];
+  } catch { encoreMsg = E.xlsx(f.name); save(); rerender(); return; }
+  let added = 0; const problems: string[] = [];
+  for (const sh of sheets) {
+    const hint = /pressure|impact/i.test(`${f.name} ${sh.name}`) ? 'pressure' : /depend/i.test(`${f.name} ${sh.name}`) ? 'dependency' : undefined;
+    const d = diagnoseEncore(sh.rows, hint);
+    const label = sh.name && sheets.length > 1 ? `${f.name} · ${sh.name}` : f.name;
+    if (!d.ok) { problems.push(d.problem === 'no-isic' ? E.noIsic(label, d.headers.slice(0, 8).join(', ')) : d.problem === 'no-ratings' ? E.noRatings(label, d.isicColumn ?? '') : d.problem === 'no-records' ? E.noRecords(label) : E.empty(label)); continue; }
+    N.encore.push({ name: label, kind: d.table.kind, layout: d.table.layout, records: d.table.records }); added++;
+  }
+  if (!added) encoreMsg = problems.join(' ') || E.empty(f.name);
   save(); rerender();
 }
 

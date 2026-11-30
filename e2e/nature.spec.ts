@@ -87,15 +87,15 @@ test('nature: province-only site, coordinates outside the country and a province
   await expect(row(page, 3).locator('[data-col="water"]')).toContainText('국가 평균');
 });
 
-test('nature (EN): UK and US sites are located; protected areas are not screened; US territories listed as not matched', async ({ page }) => {
+test('nature (EN): UK and US sites are located and screened; US territories listed as not matched', async ({ page }) => {
   await open(page, 'en');
   await expect(page.locator('#stepper .steptab')).toHaveText(['1Sites', '2Locate', '3Dependencies and impacts', '4Evaluate: priorities', '5Risks and opportunities', '6TNFD core metrics', '7Disclosures', '8Report']);
   await addSite(page, 0, { name: 'London office', country: 'UK', lat: '51.5074', lon: '-0.1278', isic: '62' });
   await addSite(page, 1, { name: 'LA plant', country: 'US', lat: '34.0522', lon: '-118.2437' });
   await page.locator('[data-ngo="2"]').click();
   await expect(row(page, 0).locator('[data-adm1]')).toHaveAttribute('data-adm1', 'GB-ENG');
-  await expect(row(page, 0)).toContainText('Protected areas: not screened');
-  await expect(row(page, 0).locator('[data-col="pa"]')).toContainText('No bundled data');
+  await expect(row(page, 0)).toContainText('Screened with Designated sites in England (Natural England)');
+  await expect(row(page, 0).locator('[data-col="pa"]')).not.toContainText('No bundled data');
   await expect(row(page, 1).locator('[data-adm1]')).toHaveAttribute('data-adm1', 'US-CA');
   await expect(row(page, 1).locator('[data-col="water"]')).toContainText('USA.5_1');
   await expect(page.locator('#unmatched-list')).toContainText('Puerto Rico');
