@@ -157,11 +157,11 @@ const koX = {
   q: {
     status: { calculated: '산정', user: '사용자 입력', 'not-calculated': '미산정' } as Record<string, string>,
     th: { id: '항목 ID', name: '항목명', value: '값', unit: '단위', status: '상태', ref: '근거 (문서·조항)', note: '비고' },
-    source: '출처', unverifiedId: '문항 번호 미확인', period: (y: number) => `${y}년 (역년, 기준연도)`,
+    source: '출처', context: '참고', unverifiedId: '문항 번호 미확인', period: (y: number) => `${y}년 (역년, 기준연도)`,
     method: (boundary: string, profile: string) => `활동량 × 배출계수 (산정 근거표 참조). 조직경계: ${boundary || '미지정'}. 계수 기준: ${profile}. Scope 2는 위치 기반과 시장 기반(GHG 프로토콜 Scope 2 지침, 2015)을 함께 산정.`,
     tool: (v: string) => `KYNES 감축 로드맵 v${v} (오픈소스, https://github.com/kynes-institute/netzero-roadmap)`,
     targetText: (b: number, y: number, p: number) => `Scope 1·2 절대량 ${b}년 대비 ${y}년까지 ${p}% 감축`,
-    intro: '엑셀 파일에는 원청 공통 양식, EFRAG VSME B3, KSSB 2호 지표, CDP SME 시트가 함께 들어갑니다. 이 도구가 산정하지 않는 항목은 값을 비우고 "미산정"으로 표시합니다.',
+    intro: '엑셀 파일에는 원청 공통 양식, EFRAG VSME B3, KSSB 2호 지표, CDP SME, TNFD 핵심지표 시트가 함께 들어갑니다. TNFD 핵심지표 시트는 자연·생물다양성 영역의 입력으로 채웁니다. 이 도구가 산정하지 않는 항목은 값을 비우고 "미산정"으로 표시합니다.',
     h: '원청 질의서 양식', th2: { sheet: '시트', source: '근거 문서', n: '항목 수', filled: '값이 있는 항목' },
   },
   s2: {
@@ -296,11 +296,11 @@ const enX: typeof koX = {
   q: {
     status: { calculated: 'calculated', user: 'user input', 'not-calculated': 'not calculated' },
     th: { id: 'Field ID', name: 'Field', value: 'Value', unit: 'Unit', status: 'Status', ref: 'Reference (document · section)', note: 'Note' },
-    source: 'Source', unverifiedId: 'question number not confirmed', period: (y) => `${y} (calendar year, base year)`,
+    source: 'Source', context: 'Context', unverifiedId: 'question number not confirmed', period: (y) => `${y} (calendar year, base year)`,
     method: (boundary, profile) => `Activity × emission factor (see calculation ledger). Boundary: ${boundary || 'not specified'}. Factor set: ${profile}. Scope 2 location-based and market-based (GHG Protocol Scope 2 Guidance, 2015).`,
     tool: (v) => `KYNES Net-Zero Roadmap v${v} (open source, https://github.com/kynes-institute/netzero-roadmap)`,
     targetText: (b, y, p) => `Absolute Scope 1·2 −${p}% by ${y} from ${b}`,
-    intro: 'The Excel file also contains sheets for a generic supplier template, EFRAG VSME B3, KSSB No. 2 and CDP SME. Fields this tool does not calculate are left blank and marked "not calculated".',
+    intro: 'The Excel file also contains sheets for a generic supplier template, EFRAG VSME B3, KSSB No. 2, CDP SME and TNFD core metrics. The TNFD sheet is filled from the Nature workspace. Fields this tool does not calculate are left blank and marked "not calculated".',
     h: 'Customer questionnaire templates', th2: { sheet: 'Sheet', source: 'Source document', n: 'Fields', filled: 'Fields with a value' },
   },
   s2: {

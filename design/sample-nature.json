@@ -1,0 +1,32 @@
+{
+  "_note": "자연·생물다양성 영역의 가상 기업 예시. 사업장, 물 사용량, 폐기물, 대기오염물질, 위험·기회 내용은 모두 설명용 가상 입력값이며 실제 기업이나 측정값이 아닙니다. 위치 확인 결과는 번들 자료로 계산합니다.",
+  "_noteEn": "Fictional example for the Nature workspace. Sites, water volumes, waste, air pollutants and the risk/opportunity entries are illustrative user inputs, not a real company or measurements. Locate results are computed from the bundled data.",
+  "company": { "name": "예시화학(주)", "nameEn": "Example Chemicals Co. (fictional)", "year": 2025 },
+  "sites": [
+    { "id": "ex-yangju", "name": "양주 공장(예시)", "nameEn": "Yangju plant (example)", "country": "KR", "lat": 37.75, "lon": 127.06, "areaHa": 4.2, "isic": "20", "isicDetail": "2029",
+      "withdrawalM3": 52000, "dischargeM3": 41000, "waterSource": "third-party" },
+    { "id": "ex-jeonju", "name": "전주 공장(예시)", "nameEn": "Jeonju plant (example)", "country": "KR", "lat": 35.8242, "lon": 127.148, "areaHa": 6.8, "isic": "20", "isicDetail": "2011",
+      "withdrawalM3": 86000, "dischargeM3": 63000, "waterSource": "groundwater" }
+  ],
+  "checklist": {
+    "ex-yangju": { "svc:water-supply": "yes", "svc:water-purification": "no", "prs:water-pollutants": "yes", "prs:air": "yes", "prs:land-use": "no" },
+    "ex-jeonju": { "svc:water-supply": "yes", "svc:water-flow": "yes", "prs:water-use": "yes", "prs:water-pollutants": "yes", "prs:solid-waste": "yes" }
+  },
+  "entries": {
+    "C2.2": { "v": { "generatedHazardous": 120, "generatedNonHazardous": 340, "incinerated": 95, "landfill": 60, "recycled": 305 } },
+    "C2.4": { "v": { "nox": 3.1, "voc": 1.4 } },
+    "C4.0": { "na": true, "reason": "침입 외래종 영향 가능성이 높은 활동이 없습니다(예시).", "reasonEn": "No activities with high IAS-related impact potential (example)." }
+  },
+  "horizons": { "short": "1년 이내", "shortEn": "up to 1 year", "medium": "1~5년", "mediumEn": "1 to 5 years", "long": "5년 초과", "longEn": "more than 5 years" },
+  "register": [
+    { "id": "ex-r1", "type": "risk", "category": "chronic", "likelihood": "medium", "magnitude": "high", "horizon": "medium", "valueChain": "direct", "siteIds": ["ex-jeonju"],
+      "description": "물 부족 지역(Aqueduct 높음)에 있는 전주 공장의 용수 공급 제약(예시)", "descriptionEn": "Water supply constraints at the Jeonju plant in a water-scarce area (Aqueduct High) (example)",
+      "response": "공정수 재이용 설비와 대체 수원을 검토합니다(예시).", "responseEn": "Process water reuse and alternative sources under review (example)." },
+    { "id": "ex-r2", "type": "risk", "category": "policy", "likelihood": "low", "magnitude": "medium", "horizon": "long", "valueChain": "direct", "siteIds": ["ex-yangju"],
+      "description": "국립공원 인근 사업장의 배출 기준과 인허가 요건 강화(예시)", "descriptionEn": "Stricter discharge limits and permit conditions near a national park (example)",
+      "response": "배출수 수질 관리 기준을 법정 기준보다 엄격하게 운영합니다(예시).", "responseEn": "Effluent quality is managed below the legal limits (example)." },
+    { "id": "ex-o1", "type": "opportunity", "category": "resource-efficiency", "likelihood": "medium", "magnitude": "medium", "horizon": "short", "valueChain": "direct", "siteIds": ["ex-jeonju"],
+      "description": "공정수 재이용으로 취수량과 용수 비용 감소(예시)", "descriptionEn": "Lower withdrawal and water cost through process water reuse (example)",
+      "response": "재이용 설비 투자 타당성을 검토합니다(예시).", "responseEn": "Feasibility of reuse equipment under review (example)." }
+  ]
+}

@@ -95,11 +95,11 @@ export const zh: Dict = {
   q: {
     status: { calculated: '已核算', user: '用户输入', 'not-calculated': '未核算' },
     th: { id: '项目ID', name: '项目名称', value: '数值', unit: '单位', status: '状态', ref: '依据（文件·条款）', note: '备注' },
-    source: '来源', unverifiedId: '题号未核实', period: (y) => `${y}年（日历年，基准年）`,
+    source: '来源', context: '参考', unverifiedId: '题号未核实', period: (y) => `${y}年（日历年，基准年）`,
     method: (boundary, profile) => `活动数据 × 排放因子（参见核算依据表）。组织边界：${boundary || '未指定'}。排放因子依据：${profile}。Scope 2同时按基于位置和基于市场方法核算（GHG Protocol Scope 2 指南，2015）。`,
     tool: (v) => `KYNES 减排路线图 v${v}（开源，https://github.com/kynes-institute/netzero-roadmap）`,
     targetText: (b, y, p) => `Scope 1·2 绝对排放量以${b}年为基准，到${y}年减排${p}%`,
-    intro: 'Excel文件同时包含客户企业通用模板、EFRAG VSME B3、韩国可持续发展准则委员会（KSSB）第2号准则指标和CDP SME工作表。本工具未核算的项目留空并标注为“未核算”。',
+    intro: 'Excel文件同时包含客户企业通用模板、EFRAG VSME B3、韩国可持续发展准则委员会（KSSB）第2号准则指标、CDP SME和TNFD核心指标（TNFD core metrics）工作表。TNFD工作表根据Nature（自然）板块的输入生成。本工具未核算的项目留空并标注为“未核算”。',
     h: '客户企业问卷模板', th2: { sheet: '工作表', source: '依据文件', n: '项目数', filled: '已填值项目数' },
   },
   s2: {

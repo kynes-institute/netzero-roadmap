@@ -95,11 +95,11 @@ export const ja: Dict = {
   q: {
     status: { calculated: '算定', user: '利用者入力', 'not-calculated': '未算定' },
     th: { id: '項目ID', name: '項目名', value: '値', unit: '単位', status: '状態', ref: '根拠（文書・条項）', note: '備考' },
-    source: '出典', unverifiedId: '設問番号未確認', period: (y) => `${y}年（暦年、基準年）`,
+    source: '出典', context: '参考', unverifiedId: '設問番号未確認', period: (y) => `${y}年（暦年、基準年）`,
     method: (boundary, profile) => `活動量 × 排出係数（算定根拠表参照）。組織境界：${boundary || '未指定'}。係数基準：${profile}。Scope 2はロケーション基準とマーケット基準（GHG Protocol Scope 2 ガイダンス、2015）を併せて算定。`,
     tool: (v) => `KYNES 削減ロードマップ v${v}（オープンソース、https://github.com/kynes-institute/netzero-roadmap）`,
     targetText: (b, y, p) => `Scope 1·2 総量を${b}年比で${y}年までに${p}%削減`,
-    intro: 'Excelファイルには、取引先共通様式、EFRAG VSME B3、韓国サステナビリティ開示基準（KSSB）第2号の指標、CDP SMEのシートが含まれます。本ツールで算定しない項目は値を空欄とし、「未算定」と表示します。',
+    intro: 'Excelファイルには、取引先共通様式、EFRAG VSME B3、韓国サステナビリティ開示基準（KSSB）第2号の指標、CDP SME、TNFD中核指標（TNFD core metrics）のシートが含まれます。TNFDのシートはNature（自然）領域の入力から作成します。本ツールで算定しない項目は値を空欄とし、「未算定」と表示します。',
     h: '取引先質問票の様式', th2: { sheet: 'シート', source: '根拠文書', n: '項目数', filled: '値のある項目' },
   },
   s2: {

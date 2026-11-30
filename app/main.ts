@@ -1,6 +1,7 @@
 import './styles.css';
-import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE } from '../src/core/index.ts';
-import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult, Instrument, InstrumentType, EnergyContentData, Scope3Data, Scope3Factor, Scope3Input, Relevance } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE, tnfdQuestionnaire } from '../src/core/index.ts';
+import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult, Instrument, InstrumentType, EnergyContentData, Scope3Data, Scope3Factor, Scope3Input, Relevance, GhgInput } from '../src/core/index.ts';
+import tnfdMetrics from '../data/nature/tnfd-core-metrics.json' with { type: 'json' };
 import scope3Data from '../data/scope3.json' with { type: 'json' };
 import energyData from '../data/energy-content.json' with { type: 'json' };
 import qGeneric from '../data/questionnaires/generic-supplier.json' with { type: 'json' };
@@ -16,7 +17,7 @@ import { hbar, lines, columns, esc } from './charts.ts';
 import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet, instrumentSheet, energySheet, scope3Sheet } from './export.ts';
 import { DICT, detectLang, type Lang } from './i18n.ts';
 import { COUNTRIES, countryList, type Country } from './countries.ts';
-import { natureNav, natureView, natureClick, natureChange, natureEncoreFile, natureFooter, natureStepsLabel, onNatureUpdate } from './nature.ts';
+import { natureNav, natureView, natureClick, natureChange, natureEncoreFile, natureFooter, natureStepsLabel, onNatureUpdate, setClimateBridge, natureSpec, natureEnsureGeo, natureFacts, natureDatasetNote } from './nature.ts';
 import { NDICT } from './i18n.nature.ts';
 
 export interface UIMeasure { id: string; name: string; startYear: number; reductionT: number; capex: number; saving: number; scope?: '1-2' | '3' }
@@ -52,7 +53,7 @@ const TRACK_KEY = 'kynes-track';
 let track: 'roadmap' | 'nature' = localStorage.getItem(TRACK_KEY) === 'nature' ? 'nature' : 'roadmap';
 const setTrack = (t: 'roadmap' | 'nature') => { track = t; localStorage.setItem(TRACK_KEY, t); };
 const rules = rulesData as (TargetRule & { labelEn?: string; noteEn?: string; labelJa?: string; noteJa?: string; labelZh?: string; noteZh?: string })[];
-const QUESTIONNAIRES = [qGeneric, qVsme, qKssb, qCdp] as QuestionnaireDef[];
+const QUESTIONNAIRES = [qGeneric, qVsme, qKssb, qCdp, tnfdQuestionnaire(tnfdMetrics as any)] as QuestionnaireDef[];
 const sbtiSet = sbtiData as SbtiCriteriaSet;
 const ENERGY = energyData as unknown as EnergyContentData;
 const S3DATA = scope3Data as unknown as Scope3Data;
@@ -136,7 +137,7 @@ function calcInputs(): ActivityInput[] {
 }
 function spec(): CalculationSpec {
   const c = C();
-  return { engineVersion: pkg.version, country: c.id, profile: C().profiles[S.profile] ? S.profile : c.defaultProfile, gwp: profile().gwp ?? '', dataset: { id: c.datasetId, version: c.datasetVersion }, baseYear: S.company.baseYear, inputs: calcInputs(), instruments: instrumentsForCalc(), scope3: scope3Input() };
+  return { engineVersion: pkg.version, country: c.id, profile: C().profiles[S.profile] ? S.profile : c.defaultProfile, gwp: profile().gwp ?? '', dataset: { id: c.datasetId, version: c.datasetVersion }, baseYear: S.company.baseYear, inputs: calcInputs(), instruments: instrumentsForCalc(), scope3: scope3Input(), nature: natureSpec() };
 }
 
 /** Instruments without UI ids; rows with no amount are ignored. */
@@ -172,6 +173,13 @@ export function calc() {
   return { em, target, longTarget, targetError, measures, path, nearGap, cf, be: breakEvenYear(cf), market, energy, s3, allScopes };
 }
 
+/** GHG results for the TNFD GHG row (same rule as the verification package: market-based only with instruments). */
+function ghgInput(): GhgInput | null {
+  const { em, market, s3 } = calc();
+  if (!(em.total > 0) && !(s3.total > 0)) return null;
+  return { scope1: em.scope1, scope2Location: em.scope2, scope2Market: instrumentsForCalc().length ? market.scope2Market : undefined, scope3: s3.lines.length ? s3.total : null };
+}
+
 const ledger = (em = calc().em) => buildLedger(em.lines, factors(), { profile: spec().profile, gwp: profile().gwp ?? '' });
 
 // Reproducibility code: computed asynchronously (Web Crypto) and written into [data-fp] elements.
@@ -192,7 +200,7 @@ function questionnaireFacts(fp: string) {
   const { em, target, market, energy, s3 } = calc(); const c = S.company; const prof = profile();
   const rows = ledger(em);
   const boundary = c.boundary ? T.extra.boundaryOpts[c.boundary] : '';
-  return buildFacts({
+  const facts = buildFacts({
     companyName: c.name, period: T.q.period(c.baseYear), baseYear: c.baseYear, boundary: boundary || undefined, emissions: em,
     market, marketMethod: marketMethodText(market), instrumentsText: instrumentsText(market) || undefined, energy, revenue: c.revenue ? c.revenue * C().money.mult : undefined, turnoverEur: toEur(c.revenue),
     target: target ? { text: `${T.q.targetText(target.baseYear, target.targetYear, target.reductionPct)} (${rlabel(rule())})`, emissions: target.targetEmissions } : undefined,
@@ -202,6 +210,7 @@ function questionnaireFacts(fp: string) {
     fingerprint: fp || undefined, tool: T.q.tool(pkg.version),
     scope3: s3, scope3CategoriesText: s3CategoriesText(s3), scope3ScreeningText: s3ScreeningText(s3), scope3MethodText: s3MethodText(s3),
   });
+  return { ...facts, ...natureFacts(L, ghgInput()) };
 }
 type S3Res = ReturnType<typeof calc>['s3'];
 const s3CategoriesText = (r: S3Res) => r.categories.filter((c) => c.tco2e !== null).map((c) => T.s3.catsText(c.category, plainNumber(c.tco2e!))).join('; ');
@@ -287,6 +296,7 @@ async function checkPackage(text: string) {
   if (!prof) notes.push(T.vp.noProfile);
   if (res.current?.engineChanged) notes.push(T.vp.engineChanged(data.calculation.engineVersion, pkg.version));
   if (res.current?.datasetChanged) notes.push(T.vp.datasetChanged(`${data.calculation.dataset.id} ${data.calculation.dataset.version}`, `${country.datasetId} ${country.datasetVersion}`));
+  const nNote = natureDatasetNote(data.calculation.nature?.datasets, L === 'ko' ? 'ko' : 'en'); if (nNote) notes.push(nNote);
   const meta = [data.company?.name ? `${T.vp.company}: ${esc(data.company.name)}` : '', `${T.vp.created}: ${esc(String(data.createdAt ?? ''))}`, `${esc(data.calculation.country)} · ${esc(data.calculation.profile)} · ${esc(data.calculation.dataset?.id ?? '')} ${esc(data.calculation.dataset?.version ?? '')} · v${esc(data.calculation.engineVersion ?? '')}`].filter(Boolean).join(' · ');
   verifyState = { res, stated: String(data.fingerprint?.hex ?? '').slice(0, 12), recomputed: res.current?.fingerprint.slice(0, 12) ?? '', meta, note: notes.join(' ') };
   render();
@@ -294,6 +304,7 @@ async function checkPackage(text: string) {
 }
 
 async function saveVerificationPackage() {
+  await natureEnsureGeo();
   const p = await buildVerificationPackage({ spec: spec(), factors: factors(), scope3Factors: scope3Factors(), createdAt: new Date().toISOString(), app: { name: 'KYNES Net-Zero Roadmap', version: pkg.version, url: 'https://github.com/kynes-institute/netzero-roadmap' }, company: { name: S.company.name || undefined, sector: S.company.sector || undefined } });
   downloadText(JSON.stringify(p, null, 2), 'application/json', fileName(T.vp.file, 'json'));
 }
@@ -592,9 +603,7 @@ function viewPrograms(): string {
 }
 
 function viewReport(): string {
-  const { em, target, longTarget, path, nearGap, measures, be, allScopes } = calc();
-  const c = S.company; const mu = moneyUnit();
-  const { market } = calc();
+  const c = S.company;
   const facts = questionnaireFacts(fpCache.hex.slice(0, 12));
   const qRows = QUESTIONNAIRES.map((d) => { const rows = fillQuestionnaire(d, facts, L, { currency: C().currency }); return `<tr><td>${esc(loc(d, 'sheet'))}</td><td class="src"><a href="${d.source.url}" target="_blank" rel="noopener">${esc(d.source.title)}</a> (${esc(d.source.version ?? '')})</td><td class="r tab">${rows.length}</td><td class="r tab">${rows.filter((r) => r.status !== 'not-calculated').length}</td></tr>`; }).join('');
   return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button><button class="btn" data-act="ledger-csv">${T.lg.csv}</button></div>
@@ -602,7 +611,16 @@ function viewReport(): string {
   <section class="card qsec no-print" id="questionnaires"><h2>${T.q.h}</h2><p class="hint">${T.q.intro}</p><div class="table-wrap"><table class="table"><thead><tr><th>${T.q.th2.sheet}</th><th>${T.q.th2.source}</th><th class="r">${T.q.th2.n}</th><th class="r">${T.q.th2.filled}</th></tr></thead><tbody>${qRows}<tr><td>${T.sb.sheet}</td><td class="src">${Object.values(sbtiSet.sources).map((x) => esc(`${x.title} (${x.version ?? ''})`)).join('; ')}</td><td class="r tab">${sbtiSet.criteria.length}</td><td></td></tr></tbody></table></div></section>
   <section class="card vsec no-print" id="verification"><h2>${T.vp.section}</h2><p class="hint">${T.vp.hint}</p><div class="report-actions"><button class="btn" data-act="vp-save">${T.vp.save}</button><button class="btn" data-act="vp-check">${T.vp.check}</button></div>${verifyPanel()}</section>
   <article class="report"><header class="report__cover"><div class="report__eyebrow">${T.rp.title} ${S.isSample ? T.rp.sampleTag : ''}</div><h1>${esc(c.name || T.rp.noName)}</h1><p>${esc(T.rp.meta(c.sector, c.baseYear, new Date().toISOString().slice(0, 10)))}</p><p class="fp-line">${T.fp.label} ${fpTag()}</p></header>
-  <h2>${T.rp.h1}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.src}</th><th>${T.rp.th.scope}</th><th class="r">${T.rp.th.act}</th><th class="r">${T.rp.th.t}</th><th>${T.rp.th.fsrc}</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope&nbsp;${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${T.status[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">${T.rp.sum(n(em.scope1), n(em.scope2))}</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr><tr class="s2m"><td colspan="3">${T.s2.mkt}</td><td class="r tab">${n(market.scope2Market, 1)}</td><td class="src">${esc(T.csv.s2mb)}</td></tr></tbody></table></div>
+  ${reportBody()}
+  </article>
+  <section class="contact no-print"><h3>${T.rp.contactH}</h3><p>${T.rp.contact}</p><p><a href="mailto:j.park@kynes.institute">j.park@kynes.institute</a></p></section>`;
+}
+
+/** Report content after the cover; also used as part 1 of the combined climate and nature report. */
+function reportBody(): string {
+  const { em, target, longTarget, path, nearGap, measures, be, allScopes, market } = calc();
+  const mu = moneyUnit();
+  return `  <h2>${T.rp.h1}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.src}</th><th>${T.rp.th.scope}</th><th class="r">${T.rp.th.act}</th><th class="r">${T.rp.th.t}</th><th>${T.rp.th.fsrc}</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope&nbsp;${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${T.status[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">${T.rp.sum(n(em.scope1), n(em.scope2))}</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr><tr class="s2m"><td colspan="3">${T.s2.mkt}</td><td class="r tab">${n(market.scope2Market, 1)}</td><td class="src">${esc(T.csv.s2mb)}</td></tr></tbody></table></div>
   <section id="scope2-section"><h3>${T.s2.loc} · ${T.s2.mkt}</h3>${scope2Panel(true)}</section>
   <h3>${T.ener.h}</h3>${energyTable()}
   <section id="scope3-section"><h3>${T.s3.reportH}</h3>${scope3Summary()}${scope3Screening(false)}</section>
@@ -612,9 +630,7 @@ function viewReport(): string {
   <h2>${T.rp.h3}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.m}</th><th class="r">${T.rp.th.start}</th><th class="r">${T.rp.th.red}</th><th class="r">${esc(T.rp.th.capex(mu))}</th><th class="r">${esc(T.rp.th.saving(mu))}</th></tr></thead><tbody>${S.measures.map((m) => `<tr><td>${esc(m.name)}</td><td class="r">${m.startYear}</td><td class="r tab">${n(m.reductionT)}</td><td class="r tab">${n(m.capex)}</td><td class="r tab">${n(m.saving)}</td></tr>`).join('')}</tbody></table></div>
   ${path && target ? `<h2>${T.rp.h4}</h2>${lines(path.points.map((p) => ({ year: p.year, a: p.targetPath, b: p.plannedPath })), { a: T.rm.lt, b: T.rm.lp, aria: T.loc.ariaPair(T.rm.lt, T.rm.lp) })}<p>${esc(T.rp.gapLine(target.targetYear, n(nearGap), longTarget ? n(path.gapT) : null, money(measures.reduce((s, m) => s + m.capex, 0)), S.subsidyPct, be))}</p>` : ''}
   ${allScopes ? `<h3>${T.s3.pathH}</h3>${lines(allScopes.path.points.map((p) => ({ year: p.year, a: p.targetPath, b: p.plannedPath })), { a: T.rm.lt, b: T.rm.lp, aria: T.loc.ariaPair(T.rm.lt, T.rm.lp) })}<p>${T.s3.longLine(2050, n(allScopes.targetEmissions), n(allScopes.base))}. ${esc(T.s3.gapAt(2050))}: ${n(allScopes.path.gapT)} t.</p><p class="small">${esc(T.s3.pathNote)}</p>` : ''}
-  <h2>${T.rp.h5}</h2><ul class="small">${T.rp.limits.map((x) => `<li>${x}</li>`).join('')}<li>${esc(T.rp.calcBy(pkg.version, C().dataset))}</li>${C().packNote ? `<li id="report-pack-note">${T.loc.packH}: ${T.loc.packStatus[C().packStatus ?? 'complete']} — ${esc(C().packNote![L] ?? C().packNote!.en ?? '')}</li>` : ''}</ul>
-  </article>
-  <section class="contact no-print"><h3>${T.rp.contactH}</h3><p>${T.rp.contact}</p><p><a href="mailto:j.park@kynes.institute">j.park@kynes.institute</a></p></section>`;
+  <h2>${T.rp.h5}</h2><ul class="small">${T.rp.limits.map((x) => `<li>${x}</li>`).join('')}<li>${esc(T.rp.calcBy(pkg.version, C().dataset))}</li>${C().packNote ? `<li id="report-pack-note">${T.loc.packH}: ${T.loc.packStatus[C().packStatus ?? 'complete']} — ${esc(C().packNote![L] ?? C().packNote!.en ?? '')}</li>` : ''}</ul>`;
 }
 
 const VIEWS = [viewStart, viewCompany, viewEnergy, viewScope3, viewEmissions, viewTarget, viewMeasures, viewRoadmap, viewPrograms, viewReport];
@@ -802,5 +818,19 @@ document.getElementById('encore-input')?.addEventListener('change', async (e) =>
 });
 document.getElementById('home')?.addEventListener('click', () => { setTrack('roadmap'); S.step = 0; save(); render(); });
 onNatureUpdate(() => render());
+setClimateBridge({
+  ghg: ghgInput,
+  reportBody,
+  summaryRows: () => {
+    const { em, market, s3, target } = calc(); const c = T.csv;
+    return [[c.item, c.value, c.unit], [c.company, S.company.name, ''], [c.baseYear, S.company.baseYear, ''],
+      [c.s1, em.scope1, 'tCO2e'], [c.s2, em.scope2, 'tCO2e'], ...(instrumentsForCalc().length ? [[c.s2m, market.scope2Market, 'tCO2e']] : []),
+      ...(s3.lines.length ? [[c.s3, s3.total, 'tCO2e']] : []), [c.total, em.total, 'tCO2e'],
+      ...(target ? [[c.target, c.targetText(target.baseYear, target.targetYear, target.reductionPct), ''], [c.targetE, target.targetEmissions, 'tCO2e']] : [])];
+  },
+  fpTag, fingerprint: fingerprintAsync, savePackage: saveVerificationPackage,
+  checkPackage: () => (document.getElementById('verify-input') as HTMLInputElement).click(),
+  verifyPanel,
+});
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});

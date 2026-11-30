@@ -57,6 +57,12 @@ export async function downloadXlsx(S: any, r: Calc, T: Dict, name: string, extra
   save(blob, name);
 }
 
+/** Workbook with the given sheets (used by the Nature report). */
+export async function downloadWorkbook(sheets: Sheet[], name: string) {
+  const blob = (await writeXlsxFile(sheets.map((x) => x.rows) as any, { sheets: sheets.map((x) => x.name) })) as unknown as Blob;
+  save(blob, name);
+}
+
 interface LedgerInfo { meta: string; fp: string; total: number; s3?: Scope3Line[]; s3Total?: number }
 const ledgerHeader = (T: Dict) => { const th = T.lg.th; return [th.src, th.id, th.scope, th.qty, T.csv.unit, th.factor, th.profile, th.gwp, th.status, th.source, th.url, th.formula, th.t]; };
 const ledgerRow = (l: LedgerRow, T: Dict) => [l.label, l.factorId, `Scope ${l.scope}`, l.quantity, l.unit, `${l.factorValue} ${l.factorUnit}`, l.profile, l.gwp, T.status[l.factorStatus] ?? l.factorStatus, `${l.sourceTitle} (${l.sourceVersion})`, l.sourceUrl, l.formula, l.tco2e];
@@ -85,6 +91,7 @@ export function questionnaireSheet(def: QuestionnaireDef, rows: QuestionnaireRow
   return [
     [H(pickLang(def, 'title', lang) ?? def.title)],
     [V(T.q.source), V(`${def.source.title} (${def.source.version ?? ''})`)], [null, V(def.source.url)],
+    ...(def.context ?? []).map((c) => [V(T.q.context), V(pickLang(c, 'text', lang) ?? c.text), V(c.url)]),
     [V(T.fp.label), V(fp)], [],
     [th.id, th.name, th.value, th.unit, th.status, th.ref, th.note].map(H),
     ...rows.map((r) => [V(r.id + (r.idVerified ? '' : ` [${T.q.unverifiedId}]`)), V(r.name), V(r.value), V(r.unit), V(T.q.status[r.status]), V(r.ref), V(r.note)]),

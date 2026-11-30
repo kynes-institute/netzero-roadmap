@@ -123,3 +123,22 @@ ul.plain{list-style:none;margin:0;padding:0}ul.plain li{margin:2px 0}
 .nchk h4,.encore-res h4{font-size:14px;margin:12px 0 6px;color:var(--ink)}
 .foot{padding-top:0;padding-bottom:40px;font-size:13px;color:var(--sub)}.foot__attr summary{cursor:pointer;color:var(--blue);font-weight:600}.foot__attr h2{font-size:14px;margin:12px 0 4px}.foot__attr ul{margin:0;padding-left:18px}.foot__attr li{margin:4px 0}
 @media (max-width:640px){.tracks button{padding:4px 8px;font-size:12px}}
+
+/* v0.4 round 6: Nature Evaluate, Assess, metrics, disclosures, report */
+.nsec textarea,.nro textarea,.ndisc textarea,.nmet textarea{font:inherit;font-size:13.5px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;box-sizing:border-box;resize:vertical;line-height:1.5;color:var(--ink)}
+label.wide{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink);margin:10px 0}
+label.wide input[type="text"]{font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.check-inline{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400;margin:4px 14px 4px 0;color:var(--ink)}
+.nro{padding:14px 20px 12px;margin:0 0 14px}.nro legend{font-weight:700;color:var(--ink);padding:0 6px}.nro .form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.nro__sites{border:0;padding:0;margin:6px 0}.nro__sites legend{font-size:13.5px;font-weight:600;padding:0;margin-bottom:4px;color:var(--ink)}
+.nro[data-ro-type="opportunity"]{border-left:4px solid #2E7D4F}.nro[data-ro-type="risk"]{border-left:4px solid #B42318}
+.defs{margin:6px 0 10px}.defs dt{font-weight:700;font-size:13.5px;color:var(--ink);margin-top:8px}.defs dd{margin:2px 0 0 0;font-size:13px;line-height:1.5}
+.quote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--line);font-size:13px;color:var(--sub)}
+.ndisc{padding:14px 18px;margin:10px 0}.ndisc h3{font-size:15px;display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.nmet{margin:8px 0 0}.nmet .form{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.nmet .form input{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.table--metrics td,.table--metrics th{vertical-align:top}.table--metrics th[scope="row"]{text-align:left;font-weight:700;color:var(--ink);background:#fff}.table--metrics td.formula,.table--metrics .formula{white-space:normal}
+#water-sites .num-input{width:130px}
+td.pre,.pre{white-space:pre-line}
+.report h2.part{font-size:20px;margin-top:28px;padding-top:10px;border-top:2px solid var(--ink)}
+.nmaps--report{grid-template-columns:repeat(2,minmax(0,1fr))}.nmap--report{margin:8px 0}.nmap--report .nmap__svg{max-width:300px}
+@media print{.report--nature .table{font-size:9.5px}.report--nature h2{break-after:avoid}.nmaps--report{break-inside:avoid}.report--nature .nmap__svg{max-width:62mm}#disclosure-table td.pre{font-size:9px}.climate-part{break-after:page}}

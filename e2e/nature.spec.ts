@@ -31,7 +31,7 @@ const row = (page: Page, i: number) => page.locator(`#locate-table tr[data-site-
 test('nature: track switch shows the Nature steps and keeps the net-zero track intact', async ({ page }) => {
   await open(page);
   await expect(page.locator('[data-track="nature"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#stepper .steptab')).toHaveText(['1사업장', '2위치 확인', '3업종 의존·영향 점검']);
+  await expect(page.locator('#stepper .steptab')).toHaveText(['1사업장', '2위치 확인', '3업종 의존·영향 점검', '4우선 의존·영향', '5위험·기회', '6TNFD 핵심지표', '7공시 대응', '8보고서']);
   await expect(page.locator('h1.step-title')).toHaveText('사업장');
   await page.reload();
   await expect(page.locator('h1.step-title')).toHaveText('사업장');
@@ -89,7 +89,7 @@ test('nature: province-only site, coordinates outside the country and a province
 
 test('nature (EN): UK and US sites are located; protected areas are not screened; US territories listed as not matched', async ({ page }) => {
   await open(page, 'en');
-  await expect(page.locator('#stepper .steptab')).toHaveText(['1Sites', '2Locate', '3Dependencies and impacts']);
+  await expect(page.locator('#stepper .steptab')).toHaveText(['1Sites', '2Locate', '3Dependencies and impacts', '4Evaluate: priorities', '5Risks and opportunities', '6TNFD core metrics', '7Disclosures', '8Report']);
   await addSite(page, 0, { name: 'London office', country: 'UK', lat: '51.5074', lon: '-0.1278', isic: '62' });
   await addSite(page, 1, { name: 'LA plant', country: 'US', lat: '34.0522', lon: '-118.2437' });
   await page.locator('[data-ngo="2"]').click();

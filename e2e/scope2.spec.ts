@@ -121,7 +121,7 @@ test('quick links in the summary panel open the ledger, pre-check, questionnaire
   await expect(page.locator('#sbti-precheck')).toBeInViewport();
   await page.locator('[data-go="9"]').click();
   await expect(page.locator('.report-nav a')).toHaveCount(5);
-  await expect(page.locator('#questionnaires tbody tr')).toHaveCount(5);
+  await expect(page.locator('#questionnaires tbody tr')).toHaveCount(6);
 });
 
 test('print: the A4 report has no horizontal overflow and renders to PDF', async ({ page }) => {
