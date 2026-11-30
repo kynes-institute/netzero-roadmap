@@ -18,9 +18,25 @@ export interface AdmUnit { iso: string; name: string; bbox: BBox; rings: Ring[] 
 export interface ProtectedArea {
   id: string; name: string; nameEn?: string; designation: string; designationEn?: string; bbox: BBox; rings: Ring[]; areaKm2?: number;
 }
+/** A first-level unit (ISO 3166-2) inside the country for which a dataset holds no data. */
+export interface CoverageGap { iso: string; name: string; nameKo?: string; reason: string }
 export interface ProtectedDataset {
   id: string; title: string; titleEn?: string; provenance: Provenance; disclaimer?: string; disclaimerEn?: string; coverage: string; coverageEn?: string;
+  /** Units the dataset does not cover (e.g. Scotland for an England-only dataset). */
+  coverageGaps?: CoverageGap[];
   areas: ProtectedArea[];
+}
+
+/**
+ * Whether a dataset covers the site's first-level unit: 'full' when the dataset has no gaps or the unit is
+ * known and not a gap; 'gap' when the unit is a gap; 'unknown' when the dataset has gaps and the unit is not known.
+ */
+export function coverageOf(ds: Pick<ProtectedDataset, 'coverageGaps'>, adm1Iso: string | undefined): { status: 'full' | 'gap' | 'unknown'; gap?: CoverageGap } {
+  const gaps = ds.coverageGaps ?? [];
+  if (!gaps.length) return { status: 'full' };
+  if (!adm1Iso) return { status: 'unknown' };
+  const gap = gaps.find((g) => g.iso === adm1Iso);
+  return gap ? { status: 'gap', gap } : { status: 'full' };
 }
 
 /** Per-country geometry file (data/nature/geo/<cc>.json). */
@@ -163,7 +179,12 @@ export interface LocateResult {
   adm1: { iso: string; name: string; how: 'inside' | 'nearest' | 'selected'; distanceKm: number } | null;
   /** Selected province differs from the one found from coordinates. */
   adm1Mismatch: boolean;
-  protectedScreened: { datasetId: string; hits: ProtectedHit[]; nearest: { name: string; distanceKm: number } | null }[];
+  /**
+   * One entry per protected-area dataset of the country. `coverage` is 'gap' when the site's province is not
+   * covered by the dataset (hits then come only from neighbouring covered units and no nearest area is given),
+   * 'unknown' when the dataset has gaps and the province could not be determined.
+   */
+  protectedScreened: { datasetId: string; hits: ProtectedHit[]; nearest: { name: string; distanceKm: number } | null; coverage: 'full' | 'gap' | 'unknown'; gap?: CoverageGap }[];
   water: WaterStressResult;
 }
 
@@ -183,9 +204,10 @@ export function locateSite(site: SiteInput, geo: NatureCountryGeo | null, aq: Aq
     if (site.adm1Iso && m && m.unit.iso !== site.adm1Iso) res.adm1Mismatch = true;
     if (!m && site.adm1Iso) res.adm1 = { iso: site.adm1Iso, name: provName(site.adm1Iso), how: 'selected', distanceKm: 0 };
     for (const ds of geo.protected) {
+      const cov = coverageOf(ds, res.adm1?.iso);
       const hits = screenProtected(ds, lon, lat);
-      const nr = hits.length ? null : nearestProtected(ds, lon, lat);
-      res.protectedScreened.push({ datasetId: ds.id, hits, nearest: nr ? { name: nr.area.name, distanceKm: nr.distanceKm } : null });
+      const nr = hits.length || cov.status === 'gap' ? null : nearestProtected(ds, lon, lat);
+      res.protectedScreened.push({ datasetId: ds.id, hits, nearest: nr ? { name: nr.area.name, distanceKm: nr.distanceKm } : null, coverage: cov.status, ...(cov.gap ? { gap: cov.gap } : {}) });
     }
   } else if (site.adm1Iso) {
     res.adm1 = { iso: site.adm1Iso, name: provName(site.adm1Iso), how: 'selected', distanceKm: 0 };

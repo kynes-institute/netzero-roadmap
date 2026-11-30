@@ -9,3 +9,4 @@ export * from './assess.ts';
 export * from './disclosures.ts';
 export * from './package.ts';
 export * from './questionnaire-tnfd.ts';
+export * from './codec.ts';
