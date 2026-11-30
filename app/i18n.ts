@@ -1,4 +1,4 @@
-export type Lang = 'ko' | 'en';
+export type Lang = 'ko' | 'en' | 'es';
 
 const ko = {
   appName: 'KYNES 감축 로드맵', appSub: 'KYNES Net-Zero Roadmap', pillLocal: '브라우저 저장 · 서버 전송 없음', sample: '예시 데이터', oss: 'GitHub',
@@ -108,10 +108,66 @@ const en: typeof ko = {
     sheets: ['Emissions', 'Measures', 'Roadmap'], year: 'Year', tpath: 'Target pathway (tCO2e)', ppath: 'Planned pathway (tCO2e)', status: 'Status' },
 };
 
-export const DICT = { ko, en };
+const es: typeof ko = {
+  appName: 'KYNES Net-Zero Roadmap', appSub: 'Herramienta abierta de metas y hoja de ruta', pillLocal: 'Guardado en tu navegador · no se envía nada', sample: 'Datos de ejemplo', oss: 'GitHub',
+  steps: ['Inicio', 'Empresa', 'Energía', 'Emisiones', 'Meta', 'Medidas', 'Hoja de ruta', 'Apoyos', 'Informe'],
+  stepTitle: ['', 'Empresa y año base', 'Consumo de energía', 'Emisiones', 'Meta de reducción', 'Medidas de reducción', 'Hoja de ruta', 'Programas de apoyo', 'Vista previa del informe'],
+  stepDesc: ['', 'Nombre de la empresa, sector, número de sedes y año base.', 'Consumo de electricidad, combustibles y refrigerantes, en las unidades de tus facturas.', 'Emisiones totales, reparto entre Scope 1 y 2 y las fuentes más grandes.', 'Elige un marco de metas para calcular las emisiones objetivo.', 'Reducción, inversión y ahorro de cada medida.', 'Trayectoria de emisiones año por año y flujo de caja acumulado.', 'Programas de apoyo del gobierno que podrías usar.', 'Guarda un informe A4, un libro de Excel o un CSV para los cuestionarios de tus clientes.'],
+  stepCount: (n, of) => `Paso ${n} de ${of}`,
+  sampleBadge: (name) => `Datos de ejemplo · ${name}`,
+  start: {
+    eyebrow: 'Metas de reducción y hojas de ruta para proveedores pymes',
+    lead: 'Una herramienta gratuita y de código abierto para proveedores a los que sus clientes les piden datos de emisiones y metas de reducción. Convierte las cifras de tus facturas de servicios en emisiones de Scope 1 y 2, una meta SBTi para pymes y una hoja de ruta año por año con su periodo de recuperación, y exporta un informe A4, un Excel o un CSV.',
+    sample: 'Ver un ejemplo', new: 'Empezar de cero', resume: 'Continuar',
+    notice: '<strong>Todo lo que escribes se queda en este navegador y nunca se envía a un servidor.</strong> Sin registro, sin analítica y sin rastreadores.',
+    chartTitle: (name) => `${name}: trayectoria de emisiones`, order: 'Cómo funciona',
+    foot: 'Código abierto · Apache-2.0 · <a href="https://github.com/kynes-institute/netzero-roadmap" target="_blank" rel="noopener">GitHub</a> · Los resultados son orientativos y no reemplazan una verificación externa ni la validación de SBTi.',
+    countries: 'Países',
+  },
+  company: { name: 'Nombre de la empresa', namePh: 'p. ej. Componentes Andinos S.A.S.', sector: 'Sector', sectorPh: 'p. ej. Autopartes', sites: 'Número de sedes', baseYear: 'Año base', country: 'País', profile: 'Conjunto de factores',
+    hint: 'Elige el año más reciente del que tengas doce meses de facturas. Usa el conjunto de factores por defecto, a menos que tu cliente pida uno en particular.',
+    switchConfirm: 'Al cambiar el país se borran el consumo de energía y las medidas que ingresaste. ¿Continuar?' },
+  energy: { hint: (y) => `Ingresa doce meses de consumo de ${y}, en las unidades de tus facturas. Deja vacíos los conceptos que no apliquen.`, item: 'Concepto', amount: 'Cantidad', unit: 'Unidad', factor: 'Factor aplicado · fuente' },
+  status: { verified: 'verificado', partial: 'verificado en parte', derived: 'calculado', unverified: 'sin verificar' },
+  em: { empty: 'Todavía no hay consumo de energía. Agrega valores en el paso Energía.', total: 'Emisiones totales', s1: 'Scope 1 (directas)', s2: 'Scope 2 (electricidad)', top: 'Fuente más grande', bySource: 'Emisiones por fuente (tCO2e)', yearScope: (y) => `${y}, Scope 1·2`,
+    warn: (list) => `Algunos factores (${list}) están verificados en parte o son calculados. El informe lleva la misma nota.` },
+  tg: { rule: 'Marco de metas', base: 'Emisiones del año base', rate: 'Reducción', confirmed: 'según la fuente', toConfirm: 'por confirmar', targetAt: (y) => `Meta ${y}`, need: (v) => `${v} t por reducir`, source: 'Fuente',
+    longToggle: 'Mostrar también la trayectoria a cero neto en 2050', longLine: (y, v, p) => `Meta ${y}: <strong>${v} tCO2e</strong> (−${p}% frente al año base, Scope 1·2)` },
+  ms: { hint: 'Ingresa la reducción, la inversión y el ahorro a partir de diagnósticos en sitio o cotizaciones. La herramienta no trae valores por defecto sin fuente.', subsidy: 'Subsidio (%)', addTpl: 'Agregar desde plantilla', choose: 'Elegir', addBlank: 'Agregar fila vacía', newName: 'Medida nueva',
+    col: { name: 'Medida', start: 'Año de inicio', red: 'Reducción (t/año)', capex: (u) => `Inversión (${u})`, saving: (u) => `Ahorro/año (${u})`, pb: 'Recuperación (años)', pbSub: (p) => `con ${p}% de subsidio` },
+    user: 'dato ingresado', del: 'Quitar', empty: 'Todavía no hay medidas.' },
+  hp: { title: 'Ayuda: reducción y ahorro a partir de cambios de energía', hint: 'Ingresa el cambio anual de energía de un diagnóstico en sitio o de la ficha técnica de un equipo; la herramienta lo convierte con los factores de emisión activos. Ingresa las tarifas como el valor de la factura ÷ el consumo. No trae precios por defecto.',
+    target: 'Aplicar a la medida', changes: 'Cambio anual', prices: 'Tarifas (dato tuyo)', saving: (l) => `Ahorro de ${l}`, elecAdd: 'Electricidad añadida (cambio de combustible)', perYear: '/año',
+    red: 'Reducción', annual: 'Ahorro anual', needPrice: 'ingresa las tarifas', apply: 'Aplicar a la medida elegida' },
+  rm: { empty: 'Primero ingresa las emisiones y una meta.', planAt: (y) => `${y} según el plan`, target: (v) => `meta ${v} t`, gap2050: (v) => ` · brecha a 2050: ${v} t`, gapAt: (y) => `Brecha que queda en ${y}`, gapMore: 'hacen falta más medidas (p. ej. electricidad renovable)', gapOk: 'meta de corto plazo cumplida',
+    capex: 'Inversión total', selfPay: (p, v) => `${v} después de ${p}% de subsidio`, saving: 'Ahorro anual (todas las medidas)', be: (y) => `flujo de caja positivo desde ${y}`, path: 'Trayectoria de emisiones (tCO2e)', cf: 'Flujo de caja acumulado (después del subsidio)', cfNote: 'La inversión va en el año de inicio; el ahorro, desde el año siguiente.', growth: 'Crecimiento anual de la actividad (%)',
+    legendT: 'Trayectoria de la meta (punteada)', legendP: 'Trayectoria del plan (continua)', lt: 'trayectoria de la meta', lp: 'trayectoria del plan' },
+  pg: { hint: 'Las convocatorias y sus requisitos cambian cada año. Revisa la convocatoria oficial antes de postularte.', link: 'Convocatoria', checked: (d) => `revisado ${d}`, none: 'Todavía no hay programas de apoyo recopilados para este país. Las sugerencias son bienvenidas como issues en GitHub.' },
+  rp: { pdf: 'Guardar PDF', xlsx: 'Guardar Excel', csv: 'CSV para clientes', title: 'Meta de reducción de GEI y hoja de ruta', sampleTag: '(datos de ejemplo)', noName: 'Sin nombre de empresa', meta: (s, y, d) => [s, `año base ${y}`, `elaborado ${d}`].filter(Boolean).join(' · '),
+    h1: '1. Emisiones', h2: '2. Meta de reducción', h3: '3. Medidas', h4: '4. Hoja de ruta', h5: '5. Supuestos y limitaciones',
+    th: { src: 'Fuente', scope: 'Scope', act: 'Actividad', t: 'tCO2e', fsrc: 'Fuente del factor', m: 'Medida', start: 'Inicio', red: 'Reducción (t/año)', capex: (u) => `Inversión (${u})`, saving: (u) => `Ahorro/año (${u})` },
+    sum: (s1, s2) => `Total (Scope 1 ${s1} / Scope 2 ${s2})`,
+    target: (l, b, y, p, v, c) => `${l}: −${p}% a ${y} frente a ${b}, meta de ${v} tCO2e${c ? '' : ' (tasa de reducción por confirmar)'}.`,
+    gapLine: (y, g, lt, capex, sub, be) => `Brecha en ${y}: ${g} t${lt ? `; brecha frente a la meta de cero neto en 2050: ${lt} t` : ''}. Inversión total ${capex}, con un subsidio supuesto del ${sub}%${be ? `; flujo de caja acumulado positivo desde ${be}` : ''}.`,
+    limits: ['Solo Scope 1 y 2, con enfoque basado en la ubicación; no incluye Scope 3 ni el enfoque basado en el mercado.', 'Los valores de las medidas los ingresa el usuario; cada medida cuenta completa desde su año de inicio.', 'Las tasas de subsidio son supuestos; el apoyo real depende de cada programa.', 'Este informe es orientativo y no reemplaza una verificación externa ni la validación de SBTi.'],
+    calcBy: (v, d) => `Calculado con KYNES Net-Zero Roadmap v${v} (código abierto); factores de emisión: ${d}.`,
+    contactH: 'Asesoría', contact: 'KYNES Institute ofrece asesoría en metas para proveedores, diagnósticos en sitio, envíos a SBTi y programas de apoyo. El alcance y los plazos se acuerdan caso por caso. Adjunta este informe a tu correo; la herramienta nunca envía datos por sí sola.' },
+  side: { sum: 'Resumen', base: (y) => `Año base (${y})`, target: (y) => `Meta (${y})`, plan: (y) => `Plan (${y})`, gap: 'Brecha restante', nz: (y) => `Meta de cero neto (${y})`,
+    msgEmpty: 'Ingresa el consumo de energía para ver un resumen.', msgRule: 'Revisa el marco de metas.', msgGap: (y, v) => `Faltan ${v} tCO2e por reducir a ${y}.`, msgOk: (y) => `El plan cumple la meta de ${y}.`, msgLt: (v) => ` Faltan ${v} tCO2e para la meta de 2050.`,
+    store: 'Dónde quedan tus datos', storeText: 'Lo que ingresas se guarda solo en el almacenamiento local de este navegador y nunca se envía a un servidor. Si borras los datos del navegador, se borra también.', saveFile: 'Guardar archivo de trabajo', loadFile: 'Abrir archivo de trabajo', clear: 'Borrar los datos guardados',
+    clearConfirm: '¿Borrar todo lo que se guardó en este navegador?', badFile: 'Este no es un archivo de trabajo de KYNES Net-Zero Roadmap.', fileSuffix: 'archivo-de-trabajo' },
+  nav: { home: 'Inicio', prev: 'Atrás', next: (s) => `Siguiente: ${s}` },
+  csv: { item: 'Concepto', value: 'Valor', unit: 'Unidad', basis: 'Base', company: 'Empresa', baseYear: 'Año base', s1: 'Emisiones de Scope 1', s1b: 'combustibles y refrigerantes × factores nacionales', s2: 'Emisiones de Scope 2 (basadas en la ubicación)', s2b: 'electricidad × factor de la red nacional', total: 'Total Scope 1·2', src: (l) => `Fuente: ${l}`, ruleBasis: 'Marco de metas', toConfirm: 'tasa de reducción por confirmar',
+    target: 'Meta de reducción', targetText: (b, y, p) => `−${p}% a ${y} frente a ${b}`, targetE: 'Emisiones del año meta', gap: 'Brecha en el año meta', gapB: 'con la hoja de ruta', tool: 'Herramienta', file: 'datos-de-carbono', xfile: 'hoja-de-ruta',
+    sheets: ['Emisiones', 'Medidas', 'Hoja de ruta'], year: 'Año', tpath: 'Trayectoria de la meta (tCO2e)', ppath: 'Trayectoria del plan (tCO2e)', status: 'Estado' },
+};
+
+export const DICT = { ko, en, es };
 export type Dict = typeof ko;
 export function detectLang(): Lang {
   const saved = localStorage.getItem('kynes-roadmap-lang');
-  if (saved === 'ko' || saved === 'en') return saved;
-  return (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  if (saved === 'ko' || saved === 'en' || saved === 'es') return saved;
+  const nav = (navigator.language || '').toLowerCase();
+  if (nav.startsWith('ko')) return 'ko';
+  return nav.startsWith('es') ? 'es' : 'en';
 }
