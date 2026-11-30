@@ -4,8 +4,8 @@
 //   node cli/netzero-roadmap.ts verify <package.json>  → recompute a verification package and compare
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { computeEmissions, buildLedger, computeFingerprint, usedFactors, normaliseInputs, verifyPackage, computeMarketBased, normaliseInstruments, energyBreakdown, INSTRUMENT_TYPES } from '../src/core/index.ts';
-import type { CalculationSpec, EmissionFactor, Instrument, EnergyContentData } from '../src/core/index.ts';
+import { computeEmissions, buildLedger, computeFingerprint, usedFactors, normaliseInputs, verifyPackage, computeMarketBased, normaliseInstruments, energyBreakdown, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, normaliseScope3 } from '../src/core/index.ts';
+import type { CalculationSpec, EmissionFactor, Instrument, EnergyContentData, Scope3Data, Scope3Input } from '../src/core/index.ts';
 
 const root = new URL('../', import.meta.url);
 const readJson = (rel: string | URL) => JSON.parse(readFileSync(typeof rel === 'string' ? new URL(rel, root) : rel, 'utf8'));
@@ -20,7 +20,8 @@ function loadCountry(id: string) {
   return { country, factors };
 }
 
-export interface CalcInput { country: string; profile?: string; baseYear: number; activity: { factorId: string; amount: number }[]; instruments?: Instrument[] }
+export interface CalcInput { country: string; profile?: string; baseYear: number; activity: { factorId: string; amount: number }[]; instruments?: Instrument[]; scope3?: Partial<Scope3Input> }
+const scope3Data = () => readJson('data/scope3.json') as Scope3Data;
 
 export async function calc(input: CalcInput) {
   if (!input || !Array.isArray(input.activity) || !Number.isInteger(input.baseYear)) throw new Error('Input needs "country", "baseYear" (integer) and "activity" ([{ factorId, amount }] in factor units)');
@@ -31,7 +32,10 @@ export async function calc(input: CalcInput) {
   const factors: EmissionFactor[] = profile.factors;
   for (const i of input.instruments ?? []) if (!INSTRUMENT_TYPES.includes(i?.type)) throw new Error(`Unknown instrument type "${i?.type}". Available: ${INSTRUMENT_TYPES.join(', ')}`);
   const instruments = input.instruments?.length ? normaliseInstruments(input.instruments) : undefined;
-  const spec: CalculationSpec = { engineVersion: VERSION, country: country.id, profile: profileId, gwp: profile.gwp ?? '', dataset: { id: data.dataset, version: data.version }, baseYear: input.baseYear, inputs: normaliseInputs(input.activity), instruments };
+  const s3in = input.scope3 ? normaliseScope3({ screening: input.scope3.screening ?? [], activities: input.scope3.activities ?? [], spend: input.scope3.spend ?? [] }) : undefined;
+  const spec: CalculationSpec = { engineVersion: VERSION, country: country.id, profile: profileId, gwp: profile.gwp ?? '', dataset: { id: data.dataset, version: data.version }, baseYear: input.baseYear, inputs: normaliseInputs(input.activity), instruments, scope3: s3in };
+  const s3factors = buildScope3Factors(scope3Data(), country.id, factors, profile.gwp ?? '');
+  const s3 = s3in ? computeScope3(s3in, s3factors) : undefined;
   const em = computeEmissions(spec.inputs, factors);
   const market = computeMarketBased(em.lines, instruments ?? [], { reportingYear: spec.baseYear, factorValue: (id) => factors.find((f) => f.id === id)?.tco2ePerUnit ?? 0 });
   const energy = energyBreakdown(em.lines, readJson('data/energy-content.json') as EnergyContentData, country.id, { onsiteRenewableMWh: market.onsiteRenewableMWh, purchasedRenewableMWh: market.claimedMWh });
@@ -49,8 +53,12 @@ export async function calc(input: CalcInput) {
     energyMWh: energy,
     ledger: buildLedger(em.lines, factors, { profile: profileId, gwp: spec.gwp }),
     factorsUsed: used.map((f) => ({ id: f.id, label: f.labelEn ?? f.label, unit: f.unit, tco2ePerUnit: f.tco2ePerUnit, status: f.status, source: f.source })),
-    warnings: em.warnings.map((id) => `Factor ${id} is not fully verified (see its status).`),
-    fingerprint: await computeFingerprint(spec, factors),
+    scope3: s3 ? {
+      method: 'GHG Protocol Scope 3 Standard (2011) and Technical Guidance (2013): activity × sourced factor; spend-based lines use only user-entered factors. The total covers calculated categories only. Near-term SBTi SME targets cover Scope 1+2 only.',
+      total: s3.total, categories: s3.categories, lines: s3.lines,
+    } : undefined,
+    warnings: [...em.warnings.map((id) => `Factor ${id} is not fully verified (see its status).`), ...(s3?.warnings ?? []).map((id) => `Scope 3 factor ${id} is not verified for this country (proxy or derived; see its status).`)],
+    fingerprint: await computeFingerprint(spec, factors, s3factors),
   };
 }
 
@@ -60,7 +68,7 @@ export async function verify(pkg: any) {
   try {
     const { factors: data } = loadCountry(c?.country);
     const prof = data.profiles[c?.profile];
-    if (prof) current = { factors: prof.factors as EmissionFactor[], engineVersion: VERSION, dataset: { id: data.dataset, version: data.version } };
+    if (prof) current = { factors: prof.factors as EmissionFactor[], engineVersion: VERSION, dataset: { id: data.dataset, version: data.version }, scope3Factors: buildScope3Factors(scope3Data(), String(c?.country).toUpperCase(), prof.factors, prof.gwp ?? '') };
   } catch { current = undefined; }
   return verifyPackage(pkg, current);
 }

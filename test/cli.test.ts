@@ -68,3 +68,29 @@ test('cli calc: instrument register gives a market-based Scope 2 and energy in M
   assert.equal((await calc({ ...input, instruments: [] })).fingerprint.hex, a.fingerprint.hex);
   await assert.rejects(calc({ ...input, instruments: [{ type: 'offset', mwh: 1 } as any] }), /Unknown instrument type/);
 });
+
+test('cli calc: Scope 3 input gives per-category results, a proxy warning and a different fingerprint; the Scope 1·2 results are unchanged', async () => {
+  const base = await calc(JSON.parse(readFileSync(example, 'utf8')));
+  const s3in = JSON.parse(readFileSync(fileURLToPath(new URL('../examples/calc-input.kr.scope3.json', import.meta.url)), 'utf8'));
+  const out = await calc(s3in);
+  assert.equal(out.scope3!.total, 1.801);
+  assert.deepEqual(out.scope3!.lines.map((l) => l.formula), ['12000 tkm × 0.00010356 tCO2e/tkm = 1.243 tCO2e', '10 room-night × 0.0558 tCO2e/room-night = 0.558 tCO2e']);
+  assert.deepEqual(out.results, base.results);
+  assert.notEqual(out.fingerprint.hex, base.fingerprint.hex);
+  assert.ok(out.warnings.some((w) => w.includes('uk-freight-hgv-avg')));
+  assert.equal((await calc({ ...s3in, scope3: { screening: [], activities: [], spend: [] } })).fingerprint.hex, base.fingerprint.hex);
+  await assert.rejects(calc({ ...s3in, scope3: { activities: [{ category: 7, factorId: 'uk-freight-hgv-avg', amount: 1 }] } }), /not for category 7/);
+});
+
+test('cli verify: a package with Scope 3 verifies against the current data', async () => {
+  const s3in = JSON.parse(readFileSync(fileURLToPath(new URL('../examples/calc-input.kr.scope3.json', import.meta.url)), 'utf8'));
+  const out = await calc(s3in);
+  const { buildScope3Factors } = await import('../src/core/index.ts');
+  const kr = JSON.parse(readFileSync(fileURLToPath(new URL('../data/factors.kr.json', import.meta.url)), 'utf8')).profiles['kr-ets4-sar'];
+  const s3f = buildScope3Factors(JSON.parse(readFileSync(fileURLToPath(new URL('../data/scope3.json', import.meta.url)), 'utf8')), 'KR', kr.factors, kr.gwp);
+  const pkg = await buildVerificationPackage({ spec: out.calculation, factors: kr.factors, scope3Factors: s3f, createdAt: 'x', app: { name: 't', version: '0', url: '' } });
+  assert.equal(pkg.fingerprint.hex, out.fingerprint.hex);
+  const r = await verify(JSON.parse(JSON.stringify(pkg)));
+  assert.equal(r.ok, true);
+  assert.equal(r.current!.resultsMatch, true);
+});
