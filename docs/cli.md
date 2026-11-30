@@ -23,7 +23,7 @@ Node 22.18 or later is needed (TypeScript type stripping).
 }
 ```
 
-- `country`: `KR`, `UK` or `US`. `profile` is optional (the country's default factor set is used).
+- `country`: `KR`, `UK`, `US`, `JP` or `CN`. `profile` is optional (the country's default factor set is used).
 - `instruments` (optional): the Scope 2 contractual instrument register, e.g. `[{"type":"rec","mwh":1000,"vintage":2025,"ref":"REC-2025-000123","qualityConfirmed":true}]`. Types: `rec`, `green-premium`, `ppa-third-party`, `ppa-direct`, `onsite` (with `certificatesRetained`). Only instruments with `qualityConfirmed: true` count in the market-based figure.
 - `scope3` (optional): `{"screening":[{"category":4,"relevance":"relevant","reason":"…"}],"activities":[{"category":4,"factorId":"uk-freight-hgv-avg","amount":12000}],"spend":[{"category":1,"amount":5000000,"currency":"KRW","kgco2ePerCurrency":0.0004,"factorSource":"…","factorYear":2024}]}`. Factor ids, units and categories are in `data/scope3.json` (`fuel:<id>` uses the profile's Scope 1 fuel factor). Spend lines need your own factor and its source. See `examples/calc-input.kr.scope3.json`.
 - `amount` is in the **factor unit** (MWh, 천Nm3, kL, kg …), not the bill unit. Factor ids and units are in `data/factors.*.json`.
@@ -36,4 +36,6 @@ JSON with `results` (Scope 1, location-based and market-based Scope 2, totals in
 
 ## Use from an AI agent
 
-An AI assistant should not estimate emission factors. Give it this command as a tool: it passes activity data in, receives sourced numbers and the ledger back, and quotes them together with the reproducibility code. The assistant can then write the narrative around numbers that a third party can reproduce. Nothing is sent over the network by the CLI; whether the agent itself sends the output elsewhere depends on the agent you use.
+For MCP clients (Claude Desktop, Claude Code and others), use the local MCP server instead: [docs/mcp.md](mcp.md). It exposes the same calculation as the tool `calculate_footprint`, plus factor lookup, the SBTi SME pre-check and site screening.
+
+An AI assistant should not estimate emission factors. Without MCP, give it this command as a tool: it passes activity data in, receives sourced numbers and the ledger back, and quotes them together with the reproducibility code. The assistant can then write the narrative around numbers that a third party can reproduce. Nothing is sent over the network by the CLI; whether the agent itself sends the output elsewhere depends on the agent you use.

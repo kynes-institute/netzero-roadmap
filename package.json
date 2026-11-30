@@ -30,7 +30,7 @@
     "./data/*": "./data/*"
   },
   "engines": {
-    "node": ">=23.6"
+    "node": ">=22.18"
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
@@ -42,6 +42,7 @@
     "e2e": "playwright test",
     "calc": "node cli/netzero-roadmap.ts calc",
     "verify-package": "node cli/netzero-roadmap.ts verify",
+    "mcp": "node cli/mcp-server.ts",
     "nature:build": "node scripts/nature/build-all.ts",
     "nature:size": "node scripts/nature/check-size.ts"
   },
