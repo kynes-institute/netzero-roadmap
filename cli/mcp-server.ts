@@ -6,7 +6,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { createInterface } from 'node:readline';
-import { calc, type CalcInput } from './netzero-roadmap.ts';
+import { calc, COUNTRY_FILES, type CalcInput } from './netzero-roadmap.ts';
 import { buildScope3Factors, precheckSbtiSme, minimumAmbitionPct, locateSite, inCountry, PROXIMITY_BANDS_KM } from '../src/core/index.ts';
 import type { EmissionFactor, SbtiCriteriaSet, Scope3Data, NatureCountryGeo, AqueductData, ProtectedDataset } from '../src/core/index.ts';
 
@@ -15,7 +15,7 @@ const readJson = (rel: string) => JSON.parse(readFileSync(new URL(rel, root), 'u
 const VERSION: string = readJson('package.json').version;
 export const SERVER_NAME = 'netzero-roadmap-mcp';
 export const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
-const COUNTRY_KEYS: Record<string, string> = { KR: 'kr', UK: 'uk', US: 'us', JP: 'jp', CN: 'cn' };
+const COUNTRY_KEYS = COUNTRY_FILES;
 const DISCLAIMER = 'Indicative results from bundled, versioned data. Not SBTi validation, not third-party verification or assurance.';
 
 const INSTRUCTIONS = [

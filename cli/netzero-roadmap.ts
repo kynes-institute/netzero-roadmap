@@ -10,7 +10,7 @@ import type { CalculationSpec, EmissionFactor, Instrument, EnergyContentData, Sc
 const root = new URL('../', import.meta.url);
 const readJson = (rel: string | URL) => JSON.parse(readFileSync(typeof rel === 'string' ? new URL(rel, root) : rel, 'utf8'));
 const VERSION: string = readJson('package.json').version;
-const COUNTRY_FILES: Record<string, string> = { KR: 'kr', UK: 'uk', US: 'us', JP: 'jp', CN: 'cn' };
+export const COUNTRY_FILES: Record<string, string> = { KR: 'kr', UK: 'uk', US: 'us', JP: 'jp', CN: 'cn' };
 
 function loadCountry(id: string) {
   const key = COUNTRY_FILES[String(id).toUpperCase()];

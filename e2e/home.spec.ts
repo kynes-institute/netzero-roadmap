@@ -19,7 +19,7 @@ async function open(page: Page, lang: Lang) {
 /** Elements wider than the viewport, ignoring content inside horizontally scrollable wrappers and SVG drawings. */
 const overflow = (page: Page) => page.evaluate(() => {
   const W = document.documentElement.clientWidth; const out: string[] = [];
-  for (const el of document.querySelectorAll('body *')) {
+  for (const el of Array.from(document.querySelectorAll('body *'))) {
     const b = el.getBoundingClientRect();
     if (b.width > 0 && b.right > W + 1 && !el.closest('.table-wrap, .tabs, svg, details:not([open])')) out.push(`${el.tagName.toLowerCase()}.${String((el as HTMLElement).className)}`);
   }

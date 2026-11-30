@@ -1,6 +1,6 @@
 # Add a country
 
-A country pack is two files in `data/`, plus one line in `app/countries.ts` and one in `cli/netzero-roadmap.ts`. The Japan (`jp`) and China (`cn`) packs are the most recent worked examples.
+A country pack is two files in `data/`, plus one line in `app/countries.ts` and one in `cli/netzero-roadmap.ts` (the CLI and the MCP server share that list). The Japan (`jp`) and China (`cn`) packs are the most recent worked examples.
 
 ## 0. Collect and keep the sources
 
@@ -49,6 +49,19 @@ Lists the inputs users enter from their bills and how each converts to the facto
 
 If the country has no official distance, waste or material factors, a proxy pack can be offered explicitly in `data/scope3.json` → `proxies.<CC>` (factors keep status `proxy` and are labelled). Fuel-based Scope 3 uses the pack's `diesel-mobile` and `gasoline-mobile` factors automatically.
 
-## 4. Register and test
+## 4. Nature data (optional, separate pull request)
 
-Add the pack to `COUNTRIES` in `app/countries.ts` and to `COUNTRY_FILES` in `cli/netzero-roadmap.ts`; add the country code to the list in the country-pack test in `test/more.test.ts`. Run `npm test` (the country-pack tests check that every input has a sourced factor and labels in all four languages), `npm run typecheck`, `npm run build` and `npx playwright test` (add an e2e flow for the new country, including the zero third-party request check). Record the licence and attribution in `NOTICE`.
+The nature track can be extended independently of the emission factors. Boundaries, water stress and protected areas are built by `scripts/nature` from source files kept outside the repository (see `scripts/nature/README.md`):
+
+- Country outline and provinces from geoBoundaries gbOpen, only when `boundaryLicense` is CC BY 4.0 or public domain (Japan's ADM1 is ODbL and is excluded).
+- WRI Aqueduct 4.0 province rows (CC BY 4.0) with the name crosswalk; unmatched provinces are listed, never filled with the country value.
+- Protected areas only from a publisher whose terms permit redistribution (never WDPA, KBA or IBAT). Record coverage, the source notice and the simplification in the dataset file.
+- Register the files in `scripts/nature/build-manifest.ts`, keep `npm run nature:size` within budget, and add the licence to `NOTICE`.
+
+## 5. Translations
+
+Labels and help texts in the pack files need `ko`, `en`, `ja` and `zh`. If you cannot write one of the languages, copy the English text and say so in the pull request; a reviewer will mark it for translation. Interface strings are in `app/i18n*.ts` (start screen: `app/i18n.home.ts`).
+
+## 6. Register and test
+
+Add the pack to `COUNTRIES` in `app/countries.ts` and to `COUNTRY_FILES` in `cli/netzero-roadmap.ts`; add the country code to the list in the country-pack test in `test/more.test.ts` and to the expected list in `test/mcp.test.ts`. Run `npm test` (the country-pack tests check that every input has a sourced factor and labels in all four languages), `npm run typecheck`, `npm run build` and `npx playwright test` (add an e2e flow for the new country, including the zero third-party request check). Record the licence and attribution in `NOTICE`.
