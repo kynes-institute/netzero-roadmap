@@ -75,6 +75,12 @@ let N: NState = loadState();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(N)); } catch { localStorage.setItem(KEY, JSON.stringify({ ...N, encore: [] })); } };
 export const natureState = () => N;
 export function resetNature() { N = blank(); save(); }
+/** Entry from the start screen: load the example company or open the saved work at step 1 or later. */
+export function natureStart(mode: 'sample' | 'open', lang: Lang) {
+  L = lang; D = NDICT[lang];
+  if (mode === 'sample') N = sampleNature(); else N.step = Math.max(1, N.step || 1);
+  save();
+}
 
 /** Example company (fictional inputs, labelled as an example). */
 function sampleNature(): NState {

@@ -17,8 +17,9 @@ import { hbar, lines, columns, esc } from './charts.ts';
 import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet, instrumentSheet, energySheet, scope3Sheet } from './export.ts';
 import { DICT, detectLang, type Lang } from './i18n.ts';
 import { COUNTRIES, countryList, type Country } from './countries.ts';
-import { natureNav, natureView, natureClick, natureChange, natureEncoreFile, natureFooter, natureStepsLabel, onNatureUpdate, setClimateBridge, natureSpec, natureEnsureGeo, natureFacts, natureDatasetNote } from './nature.ts';
+import { natureNav, natureView, natureClick, natureChange, natureEncoreFile, natureFooter, natureStepsLabel, onNatureUpdate, setClimateBridge, natureSpec, natureEnsureGeo, natureFacts, natureDatasetNote, natureState, natureStart } from './nature.ts';
 import { NDICT } from './i18n.nature.ts';
+import { HOME } from './i18n.home.ts';
 
 export interface UIMeasure { id: string; name: string; startYear: number; reductionT: number; capex: number; saving: number; scope?: '1-2' | '3' }
 export interface UIScope3 {
@@ -464,16 +465,19 @@ const head = () => `<div class="step-head"><div class="step-meta"><span class="s
 const card = (label: string, value: string, sub = '') => `<div class="kpi"><div class="kpi__label">${label}</div><div class="kpi__value">${value}</div>${sub ? `<div class="kpi__sub">${sub}</div>` : ''}</div>`;
 
 function viewStart(): string {
-  const sName = loc(sample.company, 'name');
-  const pts = Object.entries(sample.pathway_tCO2e).map(([y, v], i, a) => ({ year: +y, b: v as number, a: sample.emissions_tCO2e.total + ((sample.target.target_tCO2e - sample.emissions_tCO2e.total) * i) / (a.length - 1) }));
-  return `<section class="hero"><div class="hero__text">
-    <p class="eyebrow">${T.start.eyebrow}</p><h1>${T.appName}</h1><p class="lead">${T.start.lead}</p>
-    <div class="actions"><button class="btn btn--primary" data-act="sample">${T.start.sample}</button><button class="btn" data-act="new">${T.start.new}</button>${load() && !S.isSample ? `<button class="btn btn--ghost" data-act="resume">${T.start.resume}</button>` : ''}</div>
-    <div class="notice">${T.start.notice}</div>
-    <p class="countries">${T.start.countries}: ${countryList().map((c) => `<span class="pill">${loc(c, 'name')}</span>`).join(' ')}</p>
-  </div><div class="hero__chart panel"><div class="panel__head"><span>${esc(T.start.chartTitle(sName))}</span><span class="badge badge--sample">${T.sample}</span></div>
-    ${lines(pts, { a: T.rm.lt, b: T.rm.lp, aria: T.loc.ariaPair(T.rm.lt, T.rm.lp) })}<div class="legend"><span class="lg lg--target">${T.rm.legendT}</span><span class="lg lg--plan">${T.rm.legendP}</span></div></div></section>
-  <section class="steps-overview"><h2>${T.start.order}</h2><ol>${T.steps.slice(1).map((s, i) => `<li><span class="num">${i + 1}</span><div><strong>${s}</strong><p>${T.stepDesc[i + 1]}</p></div></li>`).join('')}</ol></section>
+  const H = HOME[L];
+  const li = (xs: string[]) => `<ul>${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  const ns = natureState(); const nHas = ns.sites.length > 0 || ns.register.length > 0;
+  return `<section class="home-hero"><p class="eyebrow">${H.eyebrow}</p><h1>${T.appName}</h1><p class="lead">${H.lead}</p></section>
+  <section class="home-tracks" aria-labelledby="home-tracks-h"><h2 id="home-tracks-h" class="sr-only">${H.tracksH}</h2>
+    <article class="track-card" id="track-roadmap"><h3>${H.roadmap.h}</h3>${li(H.roadmap.lines)}
+      <div class="actions"><button class="btn btn--primary" data-act="sample">${H.roadmap.sample}</button><button class="btn" data-act="new">${H.roadmap.new}</button>${load() && !S.isSample ? `<button class="btn btn--ghost" data-act="resume">${H.roadmap.resume}</button>` : ''}</div></article>
+    <article class="track-card track-card--nature" id="track-nature"><h3>${H.nature.h}</h3>${li(H.nature.lines)}${H.nature.langNote ? `<p class="hint">${H.nature.langNote}</p>` : ''}
+      <div class="actions"><button class="btn btn--primary" data-home-nature="sample">${H.nature.sample}</button><button class="btn" data-home-nature="open">${nHas ? H.nature.resume : H.nature.new}</button></div></article>
+  </section>
+  <section class="home-info"><div class="home-col"><h2>${H.needH}</h2>${li(H.need)}</div><div class="home-col"><h2>${H.getH}</h2>${li(H.get)}</div>
+    <div class="home-col home-col--privacy"><h2>${H.privacyH}</h2>${li(H.privacy)}</div></section>
+  <p class="countries">${T.start.countries}: ${countryList().map((c) => `<span class="pill">${loc(c, 'name')}</span>`).join(' ')}</p>
   <section class="foot-note">${T.start.foot}</section>`;
 }
 
@@ -734,6 +738,7 @@ document.addEventListener('click', (e) => {
   const act = t.dataset.act;
   if (t.dataset.lang) { L = t.dataset.lang as Lang; T = DICT[L]; localStorage.setItem('kynes-roadmap-lang', L); render(); return; }
   if (t.dataset.track) { setTrack(t.dataset.track === 'nature' ? 'nature' : 'roadmap'); render(); window.scrollTo({ top: 0 }); return; }
+  if (t.dataset.homeNature) { natureStart(t.dataset.homeNature === 'sample' ? 'sample' : 'open', L); setTrack('nature'); render(); window.scrollTo({ top: 0 }); return; }
   if (track === 'nature') { if (natureClick(t)) { render(); if (t.dataset.ngo || t.dataset.ngoRel) window.scrollTo({ top: 0 }); } return; }
   if (act === 'sample') S = sampleState();
   else if (act === 'new') S = blankState();
@@ -833,4 +838,4 @@ setClimateBridge({
   verifyPanel,
 });
 render();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});
