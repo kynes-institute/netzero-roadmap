@@ -4,7 +4,7 @@
 
 First release candidate. It brings together the development rounds 1–7 that were published as 0.4.0-dev on the `feat/v0.4-audit-trail` branch.
 
-### Summary of rounds 1–8
+### Summary of the development rounds
 - **Audit trail** (round 1): calculation ledger (activity × factor = emissions, with source, version, GWP basis and status), SHA-256 reproducibility code, verification package that recalculates and compares; buyer questionnaire exports (generic supplier template, EFRAG VSME B3, KSSB No. 2, CDP SME); SBTi SME pre-check (FAQs v6.2, Checklist v4.1); offline CLI.
 - **Accuracy hardening** (round 2): market-based Scope 2 from a contractual instrument register (GHG Protocol Scope 2 Guidance 2015); fuel energy in MWh from official calorific values (Korea, US); SBTi default ambition from Checklist v4.1 Table 1.
 - **Scope 3** (round 3): relevance screening of all 15 categories; activity-based calculation with UK DESNZ 2026 and US EPA Hub 2025 factors (labelled proxies elsewhere); spend-based lines only with a user factor.
@@ -12,6 +12,17 @@ First release candidate. It brings together the development rounds 1–7 that we
 - **Nature track** (rounds 5–6): TNFD LEAP Locate (Korean national parks, WRI Aqueduct 4.0 water stress, provinces, offline maps), Evaluate, Assess, the 19 TNFD core global metrics, the 14 recommended disclosures with template-built drafts, nature and combined reports, nature inputs in the verification package.
 - **Product finish** (round 7, below): start screen, MCP server, documentation, demo assets, offline precache, audit pass.
 - **Nature coverage** (round 8, below): protected areas for England, the US and Japan; ENCORE import robustness.
+- **Review fixes** (round 10, below): work-file validation and CSP, keyboard focus, C3.0 and cash-flow corrections.
+
+### Round 10 (2026-11-30): independent review and fixes
+- **Security**: work files opened with "Load" are type-checked field by field before use (a crafted file could previously place markup in number fields and run script in the app). The built page carries a Content Security Policy (`default-src 'self'`, `script-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `form-action 'none'`) and `no-referrer`; all external links use `noopener noreferrer`. CSV cells that a spreadsheet would read as a formula get a leading apostrophe (`csvText`).
+- **Keyboard access**: editing a field re-rendered the screen and dropped keyboard focus, so a value typed after Tab was lost (e.g. site coordinates). Renders after a change now wait until focus has moved and restore it; on a step change focus goes to the step heading.
+- **C3.0**: when no site with withdrawal has a water-stress value, withdrawal and consumption from water-scarce areas are "not calculated" instead of 0 m³.
+- **Cash flow**: the table starts at the earliest measure start year when that is on or before the base year, so the investment is no longer dropped (`cashflowStartYear`); subsidy rates outside 0–100% are rejected by `simplePayback` and `cashflow`.
+- **Nature sites** start in the country of the net-zero workspace (from the browser language when empty) instead of the UK for every non-Korean user. The start screen lists the bundled protected-area sets (Korea, England, US, Japan) in all four languages.
+- **Performance**: the Excel writer is loaded on the first export; the first-load script is 200 kB gzipped (was 240 kB).
+- **Provenance**: 20 bundled values across KR, UK, US, JP and CN were re-checked against their primary sources (round 10 review); all matched.
+- Tests: 150 unit tests (C3.0 undetermined case, cash-flow window, subsidy range, CSV injection, exact Scope 1 value); 6 e2e tests (`e2e/review-fixes.spec.ts`: keyboard Tab flows on the sites and energy steps, a crafted work file, CSP and no violations across both tracks and exports, site country default, axe), 106 in total.
 
 ### Round 8 (2026-11-30): protected areas for the UK (England), US and Japan; ENCORE import
 - **England** (`data/nature/protected/gb-ne.json`, `scripts/nature/build-gb-protected.ts`): Natural England open data, OGL v3.0 with the Ordnance Survey attribution — 4,128 SSSIs, 226 NNRs, 260 SACs, 88 SPAs, 10 National Parks, 34 AONBs; merged by site code, Douglas–Peucker 50 m; small sites kept at a finer tolerance instead of being dropped. Scotland, Wales and Northern Ireland are reported as "not screened" (licences of NatureScot, NRW and DAERA data not verified in this round).

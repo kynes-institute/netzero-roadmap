@@ -53,7 +53,7 @@ Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for
   CC BY 4.0); CHN ADM0/ADM1 (geoBoundaries, Wikimedia Commons, public domain); GBR ADM0/ADM1
   (Eurostat, CC BY 4.0); USA ADM0/ADM1 (US Census Bureau, public domain). JPN ADM1 (OpenStreetMap,
   ODbL 1.0) is not included.
-- 국립공원공단 국립공원 공원경계 (공공데이터포털 15017313, 이용허락범위 제한 없음). 출처: 국립공원공단.
+- data/nature/protected/kr-knps.json: 국립공원공단 국립공원 공원경계 (공공데이터포털 15017313, 이용허락범위 제한 없음). 출처: 국립공원공단.
   Rings rebuilt and simplified by KYNES Institute. The source states that the data have no legal
   effect on park boundaries and are for reference only.
 - data/nature/protected/gb-ne.json: Natural England open data (England only): Sites of Special Scientific
