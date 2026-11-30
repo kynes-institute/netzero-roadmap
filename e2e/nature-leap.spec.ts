@@ -264,12 +264,16 @@ test('a table that scrolls horizontally is keyboard-reachable; axe passes on nar
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), `step ${step}`).toEqual([]);
   }
-  const wraps = await page.locator('.table-wrap').evaluateAll((els) => els.map((el) => ({ over: el.scrollWidth > el.clientWidth + 1, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label') })));
-  expect(wraps.some((w) => w.over)).toBe(true);
-  for (const w of wraps) expect(w.over ? [w.tab, w.role, !!w.label] : [w.tab, w.role]).toEqual(w.over ? ['0', 'region', true] : [null, null]);
+  // A wrapper is a named tab stop exactly when it overflows.
+  const wraps = () => page.locator('.table-wrap').evaluateAll((els) => els.map((el) => ({ over: el.scrollWidth > el.clientWidth + 1, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: !!el.getAttribute('aria-label') })));
+  const mismatches = async () => (await wraps()).filter((w) => (w.over ? w.tab !== '0' || w.role !== 'region' || !w.label : w.tab !== null || w.role !== null)).length;
+  const narrow = await wraps();
+  expect(narrow.some((w) => w.over)).toBe(true);
+  expect(await mismatches()).toBe(0);
   // Widening the window takes wrappers that no longer overflow out of the tab order.
   await page.setViewportSize({ width: 3000, height: 900 });
-  await expect.poll(() => page.locator('.table-wrap[tabindex]').count()).toBe(0);
+  await expect.poll(async () => (await wraps()).filter((w) => w.over).length).toBeLessThan(narrow.filter((w) => w.over).length);
+  await expect.poll(mismatches).toBe(0);
   // Climate track report at the same narrow width.
   await page.setViewportSize({ width: 480, height: 900 });
   await page.locator('[data-track="roadmap"]').click();
