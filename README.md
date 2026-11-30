@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/social-preview.png" alt="KYNES Net-Zero Roadmap" width="760"></p>
+<p align="center"><img src="docs/social-preview-en.png" alt="KYNES Net-Zero Roadmap" width="760"></p>
 
 # KYNES Net-Zero Roadmap
 

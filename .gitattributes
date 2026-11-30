@@ -1,0 +1,3 @@
+design/** linguist-vendored
+docs/** linguist-documentation
+*.json linguist-detectable=false
