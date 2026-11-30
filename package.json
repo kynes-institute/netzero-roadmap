@@ -1,7 +1,7 @@
 {
   "name": "netzero-roadmap",
-  "version": "0.4.0-dev",
-  "description": "Open-source reduction target and roadmap toolkit for Korean SME suppliers (Scope 1·2, SBTi SME route, payback, subsidies).",
+  "version": "1.0.0-rc.1",
+  "description": "Open-source, browser-only toolkit for a net-zero pathway (Scope 1·2, Scope 3 screening, SBTi SME route, roadmap) and a TNFD LEAP-style nature report, with sourced, versioned data and reproducible results.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "KYNES Institute (카인즈연구소)",
@@ -20,7 +20,11 @@
     "scope-2",
     "decarbonization",
     "sme",
-    "supplier"
+    "supplier",
+    "tnfd",
+    "nature",
+    "biodiversity",
+    "mcp"
   ],
   "exports": {
     ".": {
@@ -60,7 +64,6 @@
     "lib",
     "data",
     "README.md",
-    "README.en.md",
     "LICENSE",
     "NOTICE"
   ]

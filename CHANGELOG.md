@@ -1,6 +1,38 @@
 # Changelog
 
-## 0.4.0-dev — unreleased
+## 1.0.0-rc.1 — 2026-11-30 (release candidate)
+
+First release candidate. It brings together the development rounds 1–7 that were published as 0.4.0-dev on the `feat/v0.4-audit-trail` branch.
+
+### Summary of rounds 1–7
+- **Audit trail** (round 1): calculation ledger (activity × factor = emissions, with source, version, GWP basis and status), SHA-256 reproducibility code, verification package that recalculates and compares; buyer questionnaire exports (generic supplier template, EFRAG VSME B3, KSSB No. 2, CDP SME); SBTi SME pre-check (FAQs v6.2, Checklist v4.1); offline CLI.
+- **Accuracy hardening** (round 2): market-based Scope 2 from a contractual instrument register (GHG Protocol Scope 2 Guidance 2015); fuel energy in MWh from official calorific values (Korea, US); SBTi default ambition from Checklist v4.1 Table 1.
+- **Scope 3** (round 3): relevance screening of all 15 categories; activity-based calculation with UK DESNZ 2026 and US EPA Hub 2025 factors (labelled proxies elsewhere); spend-based lines only with a user factor.
+- **Countries and languages** (round 4): Japan and China (partial) packs; Japanese and Simplified Chinese interface and exports.
+- **Nature track** (rounds 5–6): TNFD LEAP Locate (Korean national parks, WRI Aqueduct 4.0 water stress, provinces, offline maps), Evaluate, Assess, the 19 TNFD core global metrics, the 14 recommended disclosures with template-built drafts, nature and combined reports, nature inputs in the verification package.
+- **Product finish** (round 7, below): start screen, MCP server, documentation, demo assets, offline precache, audit pass.
+
+### Round 7 (2026-11-30): start screen, MCP server, docs, release candidate
+- **Start screen** for both tracks in Korean, English, Japanese and Chinese: three lines per track, what to prepare, what you get, the privacy guarantee, and one-click example companies for each track (`app/i18n.home.ts`). The nature card notes that the track is shown in English in the Japanese and Chinese interface.
+- **Mobile**: layouts fixed for 360 px width (grid column minimum, form controls, buttons, KPI tiles); an e2e test checks every step of both tracks for horizontal overflow.
+- **Offline**: the build writes the list of all built files into `sw.js` (`vite.config.ts`), so the app, including lazily loaded nature data, works offline after the first visit; cached responses are matched regardless of `Vary`. The service worker also registers on `localhost` so that this is tested.
+- **MCP server** `netzero-roadmap-mcp` (`cli/mcp-server.ts`, `npm run mcp`): local stdio JSON-RPC, no SDK, no network; tools `list_countries`, `get_emission_factor`, `calculate_footprint`, `sbti_sme_precheck`, `nature_locate`. `calculate_footprint` returns the same reproducibility code as the web app and CLI. Docs: `docs/mcp.md`.
+- **Docs**: README rewritten as the landing page (two tracks, demo GIFs, AI comparison, coverage table with factor statuses, privacy, MCP/CLI, contributing, citation); ko/ja/zh READMEs shortened and synchronised; `docs/add-a-country.md` (nature data, translations), CONTRIBUTING, SECURITY, issue templates (country pack, data correction, translation, nature dataset); release notes draft `docs/release-notes-1.0.0.md`.
+- **Demo assets**: `docs/demo.gif` (net-zero flow) regenerated and `docs/demo-nature.gif` added from Playwright screenshots (ffmpeg); English social preview updated for both tracks and five countries.
+- `engines.node` set to `>=22.18` (TypeScript type stripping), matching docs/cli.md; tests run on Node 22 locally and Node 24 in CI.
+- The engine version is part of the reproducibility code, so codes made with 0.4.0-dev differ from codes made with 1.0.0-rc.1 for the same inputs; verification packages from 0.4.0-dev still recalculate and report the version difference.
+- Tests: see the round report; new `test/mcp.test.ts` and `e2e/home.spec.ts`.
+
+### Known limitations of 1.0.0-rc.1
+- Results are indicative; not third-party verification or assurance, and the SBTi pre-check is not SBTi validation.
+- Targets and pathways cover Scope 1·2. The Scope 3 total is the sum of calculated categories only. No official Korean, Japanese or Chinese Scope 3 factors are bundled.
+- Japanese and Chinese factors are CO2 only; the China pack has no confirmed open-data licence (numeric values with attribution, marked partial). Fuel energy (MWh) is not calculated for Japan, China and UK liquid fuels.
+- CDP SME question numbers are partly unconfirmed (topic names used where no number was found).
+- Nature track: directly operated sites only (no value chain); protected-area screening only for the 22 Korean national parks in the source file (Palgongsan missing); no WDPA, KBA or IBAT data; the ENCORE file layout is not yet checked against a real download; Japanese and Chinese screens of the track are in English.
+- Japanese and Chinese translations, and Korean translations of TNFD text, have not been reviewed by native speakers or against official translations.
+- The A4 print layout has been checked on screen, not in every browser's print preview.
+
+## 0.4.0-dev — development rounds 1–6 (superseded by 1.0.0-rc.1)
 
 ### Round 6 (2026-11-30): Nature module, part 2 — Evaluate, Assess, Prepare and the nature report
 - **Nature track now has eight steps**: sites, Locate, dependencies and impacts, *Evaluate: priorities*, *Risks and opportunities*, *TNFD core metrics*, *Disclosures*, *Report*. Reporting company and year on step 1; fictional example company (KO/EN, labelled 예시/example) with two Korean sites.
