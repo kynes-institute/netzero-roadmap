@@ -29,7 +29,11 @@
     "nearTermYearsMin": 5,
     "nearTermYearsMax": 10,
     "recommendedTargetYear": 2030,
-    "maxExclusionPct": 5
+    "maxExclusionPct": 5,
+    "scope3RecalcSharePct": 40
+  },
+  "_thresholdRefs": {
+    "scope3RecalcSharePct": "FAQ v6.2 Q43 (NT C27): target recalculation is triggered by Scope 3 emissions becoming 40% or more of total Scope 1, 2 and 3 emissions. It is not a requirement to set a Scope 3 target on the SME route (FAQ Q2, Q46)."
   },
   "criteria": [
     {
@@ -132,9 +136,9 @@
       "id": "scope3",
       "group": "target",
       "source": "FAQ",
-      "ref": "FAQ Q2, Q46; Checklist 2.1.1 target template",
-      "label": "Scope 3 배출량 측정·감축 약속",
-      "labelEn": "Commitment to measure and reduce Scope 3 emissions"
+      "ref": "FAQ Q2, Q25, Q43, Q46, Q51; Checklist 2.1.1 target template",
+      "label": "Scope 3 배출량 측정·감축 약속 (중소기업 단기 목표에는 Scope 3 목표가 요구되지 않음)",
+      "labelEn": "Commitment to measure and reduce Scope 3 emissions (no near-term Scope 3 target required for SMEs)"
     }
   ]
 }

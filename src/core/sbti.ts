@@ -9,6 +9,8 @@ export interface SbtiCriteriaSet {
     emissionsMaxT: number; employeesMax: number; turnoverEurMax: number; assetsEurMax: number; sizeCriteriaMin: number;
     earliestBaseYear: number; minAnnualReductionPct: number; nearTermYearsMin: number; nearTermYearsMax: number;
     recommendedTargetYear: number; maxExclusionPct: number;
+    /** FAQ v6.2 Q43 (NT C27): Scope 3 share that triggers target recalculation. */
+    scope3RecalcSharePct?: number;
   };
   criteria: SbtiCriterion[];
 }
@@ -34,6 +36,8 @@ export interface SbtiPrecheckInput {
   baseYear: number;
   targetYear?: number;
   reductionPct?: number;
+  /** Scope 3 screening and calculation (calculated categories only). Undefined = no Scope 3 data. */
+  scope3?: { screeningComplete: boolean; answered: number; calculatedCategories: number[]; relevantNotCalculated: number[]; total: number };
 }
 
 export type PrecheckStatus = 'met' | 'not-met' | 'check';
@@ -55,6 +59,29 @@ export function minimumAmbitionPct(set: SbtiCriteriaSet, baseYear: number, targe
 
 const below = (v: number | undefined, max: number): PrecheckStatus => (v === undefined || !Number.isFinite(v) ? 'check' : v < max ? 'met' : 'not-met');
 const isFalse = (v: boolean | undefined): PrecheckStatus => (v === undefined ? 'check' : v ? 'not-met' : 'met');
+
+/**
+ * Scope 3 commitment (FAQ v6.2 Q2, Q46): SMEs need no near-term Scope 3 target but must commit to measure and reduce Scope 3.
+ * The tool can show screening and measurement progress; the commitment itself is declared at submission, so the item stays "check".
+ */
+function scope3Item(t: SbtiCriteriaSet['thresholds'], i: SbtiPrecheckInput, s12: number): Omit<PrecheckItem, 'id' | 'ref' | 'label' | 'labelEn'> {
+  const s3 = i.scope3;
+  const list = (xs: number[]) => (xs.length ? xs.join(', ') : '—');
+  const screened = { id: 'screened', status: (s3?.screeningComplete ? 'met' : 'check') as PrecheckStatus, observed: `${s3?.answered ?? 0}/15` };
+  const measured = {
+    id: 'measured',
+    status: (!s3 || !s3.calculatedCategories.length ? 'check' : s3.relevantNotCalculated.length ? 'check' : 'met') as PrecheckStatus,
+    observed: s3 ? `${list(s3.calculatedCategories)} / ${list(s3.relevantNotCalculated)}` : '—',
+  };
+  const commit = { id: 'commit', status: 'check' as PrecheckStatus, observed: '—' };
+  const sub = [screened, measured, commit];
+  const limit = t.scope3RecalcSharePct;
+  if (limit !== undefined && s3 && s3.total > 0) {
+    const share = round((s3.total / (s12 + s3.total)) * 100, 1);
+    sub.push({ id: 'recalc', status: share < limit ? 'met' : 'check', observed: `${share}% ${share < limit ? '<' : '≥'} ${limit}%` });
+  }
+  return { status: 'check', observed: s3 && s3.total > 0 ? `${s3.total} tCO2e` : '—', sub };
+}
 
 /** Pre-check SBTi SME route eligibility and near-term target criteria. Indicative only. */
 export function precheckSbtiSme(set: SbtiCriteriaSet, i: SbtiPrecheckInput): PrecheckItem[] {
@@ -86,7 +113,7 @@ export function precheckSbtiSme(set: SbtiCriteriaSet, i: SbtiPrecheckInput): Pre
     const min = minimumAmbitionPct(set, i.baseYear, i.targetYear);
     out['ambition'] = { status: i.reductionPct >= min ? 'met' : 'not-met', observed: `${i.reductionPct}% ${i.reductionPct >= min ? '≥' : '<'} ${min}%` };
   }
-  out['scope3'] = { status: 'check', observed: '—' };
+  out['scope3'] = scope3Item(t, i, s12);
   return set.criteria.map((c) => {
     const r = out[c.id];
     if (!r) throw new Error(`No evaluation for SBTi criterion ${c.id}`);

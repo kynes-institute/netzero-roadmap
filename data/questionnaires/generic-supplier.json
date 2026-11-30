@@ -137,6 +137,37 @@
       "nameEn": "Calculation tool",
       "ref": "—",
       "key": "tool"
+    },
+    {
+      "id": "G16",
+      "name": "Scope 3 배출량 (산정한 범주 합계)",
+      "nameEn": "Scope 3 emissions (sum of calculated categories)",
+      "ref": "Scope 3 Standard ch. 11.1 (total Scope 3 emissions reported separately by category)",
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated)."
+    },
+    {
+      "id": "G17",
+      "name": "Scope 3 범주별 배출량",
+      "nameEn": "Scope 3 emissions by category",
+      "ref": "Scope 3 Standard ch. 11.1 (for each category, total emissions in tCO2e; categories included)",
+      "key": "scope3.categories"
+    },
+    {
+      "id": "G18",
+      "name": "Scope 3 범주 선별 결과 (포함·제외와 사유)",
+      "nameEn": "Scope 3 screening (categories included and excluded, with reasons)",
+      "ref": "Scope 3 Standard ch. 6.3 and Table 6.1; ch. 11.1 (categories excluded, with justification)",
+      "key": "scope3.screening"
+    },
+    {
+      "id": "G19",
+      "name": "Scope 3 산정 방법·배출계수·GWP",
+      "nameEn": "Scope 3 methods, emission factors and GWP values",
+      "ref": "Scope 3 Standard ch. 11.1 (data types and sources, emission factors and GWP values; methodologies)",
+      "key": "scope3.method"
     }
   ]
 }

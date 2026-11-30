@@ -2,6 +2,7 @@ import type { EmissionLine, EmissionResult, SourceRef } from './types.ts';
 import { round } from './emissions.ts';
 import type { EnergyBreakdown } from './energy.ts';
 import type { MarketBasedResult } from './scope2.ts';
+import type { Scope3Result } from './scope3.ts';
 
 export interface QuestionnaireField {
   /** Field id or reference as written in the source document. */
@@ -92,6 +93,14 @@ export interface FactsInput {
   initiatives?: string;
   fingerprint?: string;
   tool: string;
+  /** Scope 3 result. Totals are filled only when at least one line was calculated. */
+  scope3?: Scope3Result;
+  /** Plain-text list of calculated categories with tCO2e, e.g. "4 (12.3 tCO2e); 6 (4.5 tCO2e)". */
+  scope3CategoriesText?: string;
+  /** Plain-text screening summary (relevant / not relevant / not screened, with reasons). */
+  scope3ScreeningText?: string;
+  /** Plain-text Scope 3 method disclosure. */
+  scope3MethodText?: string;
 }
 
 const isFuel = (l: EmissionLine) => l.scope === 1 && !l.factorId.startsWith('refrigerant');
@@ -148,6 +157,11 @@ export function buildFacts(i: FactsInput): Facts {
     initiatives: u(i.initiatives),
     fingerprint: c(i.fingerprint),
     tool: c(i.tool),
+    'scope3.total': i.scope3 && i.scope3.lines.length ? c(i.scope3.total) : undefined,
+    'scope3.categories': i.scope3 && i.scope3.lines.length ? c(i.scope3CategoriesText) : undefined,
+    'scope3.screening': i.scope3 && i.scope3.categories.some((x) => x.relevance !== 'unknown') ? u(i.scope3ScreeningText) : undefined,
+    'scope3.method': i.scope3 && i.scope3.lines.length ? c(i.scope3MethodText) : undefined,
+    totalWithScope3: i.scope3 && i.scope3.lines.length ? c(round(em.total + i.scope3.total)) : undefined,
   };
   return facts;
 }

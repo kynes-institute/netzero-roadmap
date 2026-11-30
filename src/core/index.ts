@@ -17,3 +17,5 @@ export { energyBreakdown, mwhPerFactorUnit, joulesPer } from './energy.ts';
 export type { EnergyContentData, FuelEnergy, EnergyBreakdown, EnergyRow } from './energy.ts';
 export { computeMarketBased, normaliseInstruments, INSTRUMENT_TYPES } from './scope2.ts';
 export type { Instrument, InstrumentType, InstrumentFlag, InstrumentRow, MarketBasedResult, MarketLedgerRow } from './scope2.ts';
+export { computeScope3, buildScope3Factors, normaliseScope3, usedScope3Factors, scope3FormulaText, spendFormulaText, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE } from './scope3.ts';
+export type { Scope3Data, Scope3Factor, Scope3FactorData, Scope3Category, Scope3Input, Scope3Activity, SpendItem, ScreeningAnswer, Relevance, Scope3Method, Scope3Line, Scope3Result, Scope3CategoryRow, Scope3Flag } from './scope3.ts';

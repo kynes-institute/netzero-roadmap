@@ -2,6 +2,7 @@ import type { ActivityInput, EmissionFactor, EmissionResult } from './types.ts';
 import { computeEmissions } from './emissions.ts';
 import { buildLedger, type LedgerRow } from './ledger.ts';
 import { computeMarketBased, normaliseInstruments, type Instrument } from './scope2.ts';
+import { computeScope3, normaliseScope3, usedScope3Factors, type Scope3Factor, type Scope3Input } from './scope3.ts';
 
 /**
  * Canonical JSON: object keys sorted by UTF-16 code units (as in RFC 8785), no whitespace,
@@ -50,6 +51,8 @@ export interface CalculationSpec {
   inputs: ActivityInput[];
   /** Scope 2 contractual instrument register (market-based method). Omitted or empty = no instruments. */
   instruments?: Instrument[];
+  /** Scope 3 screening, activity lines and user spend lines. Omitted or empty = no Scope 3 (fingerprints without it are unchanged). */
+  scope3?: Scope3Input;
 }
 
 /** Instruments in canonical form, or undefined when there are none (so fingerprints without instruments are unchanged). */
@@ -71,7 +74,13 @@ export function usedFactors(inputs: ActivityInput[], factors: EmissionFactor[]):
   return factors.filter((f) => ids.has(f.id)).sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
-export function fingerprintPayload(spec: CalculationSpec, factors: EmissionFactor[]) {
+const s3Factor = (f: Scope3Factor) => ({
+  id: f.id, unit: f.unit, categories: [...f.categories].sort((a, b) => a - b), method: f.method, tco2ePerUnit: f.tco2ePerUnit, status: f.status,
+  sourceUrl: f.source.url, sourceVersion: f.source.version ?? '',
+});
+
+export function fingerprintPayload(spec: CalculationSpec, factors: EmissionFactor[], scope3Factors: Scope3Factor[] = []) {
+  const s3 = normaliseScope3(spec.scope3);
   return {
     schema: FINGERPRINT_SCHEMA,
     engineVersion: spec.engineVersion,
@@ -86,18 +95,24 @@ export function fingerprintPayload(spec: CalculationSpec, factors: EmissionFacto
       id: f.id, unit: f.unit, scope: f.scope, tco2ePerUnit: f.tco2ePerUnit, status: f.status,
       sourceUrl: f.source.url, sourceVersion: f.source.version ?? '',
     })),
+    scope3: s3,
+    scope3Factors: s3 ? usedScope3Factors(s3, scope3Factors).map(s3Factor) : undefined,
   };
 }
 
 export interface Fingerprint { algorithm: 'SHA-256'; canonicalization: string; hex: string; short: string }
 
 /** Reproducibility fingerprint: SHA-256 over the canonical JSON of inputs, factors used, dataset and engine version. */
-export async function computeFingerprint(spec: CalculationSpec, factors: EmissionFactor[]): Promise<Fingerprint> {
-  const hex = await sha256Hex(canonicalJson(fingerprintPayload(spec, factors)));
+export async function computeFingerprint(spec: CalculationSpec, factors: EmissionFactor[], scope3Factors: Scope3Factor[] = []): Promise<Fingerprint> {
+  const hex = await sha256Hex(canonicalJson(fingerprintPayload(spec, factors, scope3Factors)));
   return { algorithm: 'SHA-256', canonicalization: 'JSON, keys sorted (RFC 8785 style)', hex, short: hex.slice(0, 12) };
 }
 
-export interface PackageResults { scope1: number; scope2: number; total: number; lines: { factorId: string; tco2e: number }[]; scope2Market?: number }
+export interface PackageResults {
+  scope1: number; scope2: number; total: number; lines: { factorId: string; tco2e: number }[]; scope2Market?: number;
+  /** Scope 3 over calculated categories only. */
+  scope3?: { total: number; categories: { category: number; tco2e: number }[] };
+}
 
 export interface VerificationPackage {
   schema: typeof PACKAGE_SCHEMA;
@@ -106,12 +121,14 @@ export interface VerificationPackage {
   company?: { name?: string; sector?: string };
   calculation: CalculationSpec;
   factors: EmissionFactor[];
+  /** Scope 3 factors used by the activity lines (present only with Scope 3 input). */
+  scope3Factors?: Scope3Factor[];
   results: PackageResults;
   ledger: LedgerRow[];
   fingerprint: Fingerprint;
 }
 
-const summarise = (r: EmissionResult, spec?: CalculationSpec, factors?: EmissionFactor[]): PackageResults => {
+const summarise = (r: EmissionResult, spec?: CalculationSpec, factors?: EmissionFactor[], scope3Factors: Scope3Factor[] = []): PackageResults => {
   const out: PackageResults = {
     scope1: r.scope1, scope2: r.scope2, total: r.total,
     lines: r.lines.map((l) => ({ factorId: l.factorId, tco2e: l.tco2e })).sort((a, b) => (a.factorId < b.factorId ? -1 : 1)),
@@ -121,15 +138,21 @@ const summarise = (r: EmissionResult, spec?: CalculationSpec, factors?: Emission
     const byId = new Map(factors.map((f) => [f.id, f.tco2ePerUnit]));
     out.scope2Market = computeMarketBased(r.lines, ins, { reportingYear: spec!.baseYear, factorValue: (id) => byId.get(id) ?? 0 }).scope2Market;
   }
+  const s3 = spec ? normaliseScope3(spec.scope3) : undefined;
+  if (s3) {
+    const res = computeScope3(s3, scope3Factors);
+    out.scope3 = { total: res.total, categories: res.categories.filter((c) => c.tco2e !== null).map((c) => ({ category: c.category, tco2e: c.tco2e as number })) };
+  }
   return out;
 };
 
 export async function buildVerificationPackage(opts: {
   spec: CalculationSpec; factors: EmissionFactor[]; createdAt: string;
-  app: VerificationPackage['app']; company?: VerificationPackage['company'];
+  app: VerificationPackage['app']; company?: VerificationPackage['company']; scope3Factors?: Scope3Factor[];
 }): Promise<VerificationPackage> {
-  const spec: CalculationSpec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs), instruments: specInstruments(opts.spec) };
+  const spec: CalculationSpec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs), instruments: specInstruments(opts.spec), scope3: normaliseScope3(opts.spec.scope3) };
   const used = usedFactors(spec.inputs, opts.factors);
+  const used3 = spec.scope3 ? usedScope3Factors(spec.scope3, opts.scope3Factors ?? []) : undefined;
   const em = computeEmissions(spec.inputs, used);
   return {
     schema: PACKAGE_SCHEMA,
@@ -138,15 +161,18 @@ export async function buildVerificationPackage(opts: {
     company: opts.company,
     calculation: spec,
     factors: used,
-    results: summarise(em, spec, used),
+    scope3Factors: used3,
+    results: summarise(em, spec, used, used3),
     ledger: buildLedger(em.lines, used, { profile: spec.profile, gwp: spec.gwp }),
-    fingerprint: await computeFingerprint(spec, used),
+    fingerprint: await computeFingerprint(spec, used, used3),
   };
 }
 
 export interface FactorDiff {
   factorId: string;
   kind: 'missing' | 'value' | 'unit' | 'source-version' | 'status';
+  /** Set for Scope 3 factors. */
+  scope3?: boolean;
   before: string;
   after: string;
 }
@@ -166,7 +192,8 @@ export interface VerificationResult {
 const sameResults = (a: PackageResults, b: PackageResults) => canonicalJson(a) === canonicalJson(b);
 
 /** Compare the factors stored in a package with a current factor set. */
-export function diffFactors(before: EmissionFactor[], after: EmissionFactor[]): FactorDiff[] {
+type DiffableFactor = Pick<EmissionFactor, 'id' | 'tco2ePerUnit' | 'unit' | 'source'> & { status: string };
+export function diffFactors(before: DiffableFactor[], after: DiffableFactor[]): FactorDiff[] {
   const now = new Map(after.map((f) => [f.id, f]));
   const out: FactorDiff[] = [];
   for (const b of before) {
@@ -186,7 +213,7 @@ export function diffFactors(before: EmissionFactor[], after: EmissionFactor[]): 
  */
 export async function verifyPackage(
   pkg: unknown,
-  current?: { factors: EmissionFactor[]; engineVersion: string; dataset: { id: string; version: string } },
+  current?: { factors: EmissionFactor[]; engineVersion: string; dataset: { id: string; version: string }; scope3Factors?: Scope3Factor[] },
 ): Promise<VerificationResult> {
   const errors: string[] = [];
   const p = pkg as Partial<VerificationPackage> | null;
@@ -194,22 +221,24 @@ export async function verifyPackage(
   if (!p || typeof p !== 'object' || p.schema !== PACKAGE_SCHEMA) return fail('schema');
   if (!p.calculation || !Array.isArray(p.calculation.inputs) || !Array.isArray(p.factors) || !p.results || !p.fingerprint) return fail('incomplete');
   const spec = p.calculation;
+  const s3f = Array.isArray(p.scope3Factors) ? p.scope3Factors : [];
   let resultsReproduced = false;
   try {
-    resultsReproduced = sameResults(summarise(computeEmissions(spec.inputs, p.factors), spec, p.factors), p.results);
+    resultsReproduced = sameResults(summarise(computeEmissions(spec.inputs, p.factors), spec, p.factors, s3f), p.results);
   } catch (e) { errors.push(`recompute: ${(e as Error).message}`); }
   let fingerprintIntact = false;
   try {
-    fingerprintIntact = (await computeFingerprint(spec, p.factors)).hex === p.fingerprint.hex;
+    fingerprintIntact = (await computeFingerprint(spec, p.factors, s3f)).hex === p.fingerprint.hex;
   } catch (e) { errors.push(`fingerprint: ${(e as Error).message}`); }
   const out: VerificationResult = { ok: resultsReproduced && fingerprintIntact && !errors.length, resultsReproduced, fingerprintIntact, factorDiffs: [], errors };
   if (current) {
-    out.factorDiffs = diffFactors(p.factors, current.factors);
+    const cur3 = current.scope3Factors ?? [];
+    out.factorDiffs = [...diffFactors(p.factors, current.factors), ...diffFactors(s3f, cur3).map((d) => ({ ...d, scope3: true }))];
     const nowSpec = { ...spec, engineVersion: current.engineVersion, dataset: current.dataset };
     let results: PackageResults | null = null;
-    try { results = summarise(computeEmissions(spec.inputs, current.factors), spec, current.factors); } catch (e) { errors.push(`current: ${(e as Error).message}`); }
+    try { results = summarise(computeEmissions(spec.inputs, current.factors), spec, current.factors, cur3); } catch (e) { errors.push(`current: ${(e as Error).message}`); }
     let fp = '';
-    try { fp = (await computeFingerprint(nowSpec, current.factors)).hex; } catch { fp = ''; }
+    try { fp = (await computeFingerprint(nowSpec, current.factors, cur3)).hex; } catch { fp = ''; }
     out.current = {
       resultsMatch: results !== null && sameResults(results, p.results),
       fingerprintMatch: fp === p.fingerprint.hex,

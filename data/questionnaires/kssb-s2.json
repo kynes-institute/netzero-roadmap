@@ -50,7 +50,24 @@
       "name": "스코프 3 온실가스 배출량",
       "nameEn": "Scope 3 GHG emissions",
       "ref": "문단 29⑴㈎③, 29⑴㈔",
-      "unit": "tCO2e"
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated)."
+    },
+    {
+      "id": "29⑴㈔①",
+      "name": "스코프 3 배출량 측정에 포함된 카테고리",
+      "nameEn": "Scope 3 categories included in the measurement",
+      "ref": "문단 29⑴㈔①, B32~B33",
+      "key": "scope3.categories"
+    },
+    {
+      "id": "29⑴㈔ / B38~B40",
+      "name": "스코프 3 측정접근법·투입변수·가정",
+      "nameEn": "Scope 3 measurement approach, inputs and assumptions",
+      "ref": "문단 29⑴㈔, B38~B40 (스코프 3 측정체계)",
+      "key": "scope3.method"
     },
     {
       "id": "29⑴㈏",

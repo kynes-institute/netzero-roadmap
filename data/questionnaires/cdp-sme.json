@@ -60,7 +60,10 @@
       "name": "Scope 3 배출량",
       "nameEn": "Gross global Scope 3 emissions",
       "ref": "Bite-Sized Guidance 2026, KPI table (Scope 3 emissions: Full 7.8, SME 20.7)",
-      "unit": "tCO2e"
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다. 20.7의 범주별 열 구성은 질의서 원문과 대조하지 못했습니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated). The per-category column layout of 20.7 was not checked against the question bank."
     },
     {
       "id": "20.8",

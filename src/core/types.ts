@@ -89,6 +89,8 @@ export interface Measure {
   /** "sourced" when values come from a cited reference, "user" when entered by the user. */
   origin: 'sourced' | 'user';
   source?: SourceRef;
+  /** Emissions the measure reduces. Default "1-2". Scope 3 measures count only in the all-scope long-term view. */
+  scope?: '1-2' | '3';
 }
 
 export interface PathwayPoint {

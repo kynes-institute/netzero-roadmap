@@ -125,6 +125,23 @@
       "key": "intensityEUR",
       "note": "매출액과 EUR 환율을 사용자가 입력한 경우에만 산정합니다.",
       "noteEn": "Calculated only when turnover and a EUR exchange rate are entered by the user."
+    },
+    {
+      "id": "C-50~53",
+      "name": "Scope 3 배출량 (유의적 범주, 선택 공시)",
+      "nameEn": "Scope 3 GHG emissions (significant categories, optional)",
+      "ref": "VSME 문단 50~53 (Comprehensive Module, B3 관련 고려사항), 문단 214",
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated)."
+    },
+    {
+      "id": "C-52",
+      "name": "Scope 3 포함 범주",
+      "nameEn": "Scope 3 categories included",
+      "ref": "VSME 문단 52 (GHG 프로토콜 15개 범주 참조, 유의적 범주 포함)",
+      "key": "scope3.categories"
     }
   ]
 }
