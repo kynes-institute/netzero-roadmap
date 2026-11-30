@@ -128,4 +128,4 @@ All sums use 12 significant digits to remove floating-point noise. The formula i
 - ENCORE ratings describe potential dependencies and impacts of an activity, not of a site.
 - No financial effects are estimated (C7.x are user entries). No state-of-nature metrics are calculated (C5.x).
 - Draft wording needs review before publication.
-- Japanese and Chinese interfaces show the Nature workspace in English until translations are reviewed.
+- Japanese and Chinese interface strings of the Nature workspace were translated by KYNES Institute (round 11) and have not been reviewed by native speakers. Bundled data labels (TNFD categories, ENCORE service names, metric names, ISIC names, dataset notes) exist in Korean and English only and are shown in English, marked `lang="en"`. TNFD phase names (Locate, Evaluate, Assess, Prepare) are kept in English with a plain gloss because no official Japanese or Chinese TNFD translation was checked.
