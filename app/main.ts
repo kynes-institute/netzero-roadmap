@@ -814,7 +814,17 @@ let renderQueued = false;
 function renderAfterFocusMove() {
   if (renderQueued) return;
   renderQueued = true;
-  setTimeout(() => { renderQueued = false; render(); }, 0);
+  setTimeout(function run() {
+    // A number field holding a partial entry such as "-" reports an empty value, so re-rendering now would drop what
+    // was typed. Wait until the entry is a number or focus leaves the field.
+    const a = document.activeElement;
+    if (a instanceof HTMLInputElement && a.type === 'number' && a.validity.badInput) {
+      const again = () => { a.removeEventListener('input', again); a.removeEventListener('blur', again); setTimeout(run, 0); };
+      a.addEventListener('input', again); a.addEventListener('blur', again);
+      return;
+    }
+    renderQueued = false; render();
+  }, 0);
 }
 
 /**
@@ -982,7 +992,7 @@ document.getElementById('encore-input')?.addEventListener('change', async (e) =>
   await natureEncoreFile(f); input.value = '';
 });
 document.getElementById('home')?.addEventListener('click', () => { setTrack('roadmap'); S.step = 0; save(); render(); });
-onNatureUpdate(() => render());
+onNatureUpdate(() => renderAfterFocusMove());
 setClimateBridge({
   country: () => S.country,
   ghg: ghgInput,

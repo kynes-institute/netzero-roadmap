@@ -176,3 +176,18 @@ test('measures: start year is base year + 1 or later; older work files, earlier 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kynes-roadmap-v1')!));
   expect(saved.measures.map((m: { startYear: number }) => m.startYear)).toEqual([2026, 2026, 2029]);
 });
+
+test('keyboard: a re-render while a number field holds a partial entry ("-") waits, so a negative coordinate typed by keyboard is kept', async ({ page }) => {
+  await fresh(page, 'en');
+  await page.locator('[data-home-nature="open"]').click();
+  await page.locator('[data-nact="add-site"]').click();
+  await page.locator('#ns-0-lon').click();
+  await page.keyboard.type('-');
+  // Another field changes (as after Tab from the previous field, or when boundary data finish loading).
+  await page.evaluate(() => { const lat = document.getElementById('ns-0-lat') as HTMLInputElement; lat.value = '53.48'; lat.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForTimeout(50);
+  await page.keyboard.type('2.24');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#ns-0-lon')).toHaveValue('-2.24');
+  await expect(page.locator('#ns-0-lat')).toHaveValue('53.48');
+});
