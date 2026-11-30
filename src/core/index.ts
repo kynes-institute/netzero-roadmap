@@ -9,3 +9,7 @@ export { buildLedger, formulaText, plainNumber, toCsv } from './ledger.ts';
 export type { LedgerRow, LedgerMeta } from './ledger.ts';
 export { canonicalJson, sha256Hex, computeFingerprint, fingerprintPayload, normaliseInputs, usedFactors, buildVerificationPackage, verifyPackage, diffFactors, FINGERPRINT_SCHEMA, PACKAGE_SCHEMA } from './fingerprint.ts';
 export type { CalculationSpec, Fingerprint, VerificationPackage, VerificationResult, FactorDiff, PackageResults } from './fingerprint.ts';
+export { fillQuestionnaire, buildFacts, energyTotals } from './questionnaire.ts';
+export type { QuestionnaireDef, QuestionnaireField, QuestionnaireRow, Facts, Fact, FactsInput, RowStatus } from './questionnaire.ts';
+export { precheckSbtiSme, minimumAmbitionPct } from './sbti.ts';
+export type { SbtiCriteriaSet, SbtiCriterion, SbtiPrecheckInput, PrecheckItem, PrecheckStatus } from './sbti.ts';

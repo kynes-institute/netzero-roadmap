@@ -1,0 +1,25 @@
+{
+  "id": "vsme-b3",
+  "title": "EFRAG VSME 기본 모듈 B3 (에너지·온실가스)",
+  "titleEn": "EFRAG VSME Basic Module B3 (energy and GHG emissions)",
+  "sheet": "VSME B3",
+  "sheetEn": "VSME B3",
+  "source": {
+    "title": "EFRAG Voluntary Sustainability Reporting Standard for non-listed SMEs (VSME), Basic Module, B3 – Energy and greenhouse gas emissions",
+    "url": "https://www.efrag.org/sites/default/files/sites/webpublishing/SiteAssets/VSME%20Standard.pdf",
+    "version": "December 2024"
+  },
+  "fields": [
+    { "id": "B3-29 Electricity · Renewable", "name": "전력 (고지서 기준) · 재생", "nameEn": "Electricity (as reflected in utility billings) · Renewable", "ref": "VSME B3 para 29", "unit": "MWh", "note": "재생에너지 구매·자가발전 내역을 입력받지 않으므로 산정하지 않습니다.", "noteEn": "Not calculated: renewable purchases and on-site generation are not entered." },
+    { "id": "B3-29 Electricity · Non-renewable", "name": "전력 (고지서 기준) · 비재생", "nameEn": "Electricity (as reflected in utility billings) · Non-renewable", "ref": "VSME B3 para 29", "unit": "MWh" },
+    { "id": "B3-29 Electricity · Total", "name": "전력 (고지서 기준) · 합계", "nameEn": "Electricity (as reflected in utility billings) · Total", "ref": "VSME B3 para 29", "unit": "MWh", "key": "energy.electricityMWh" },
+    { "id": "B3-29 Fuels · Renewable", "name": "연료 · 재생", "nameEn": "Fuels · Renewable", "ref": "VSME B3 para 29", "unit": "MWh" },
+    { "id": "B3-29 Fuels · Non-renewable", "name": "연료 · 비재생", "nameEn": "Fuels · Non-renewable", "ref": "VSME B3 para 29", "unit": "MWh" },
+    { "id": "B3-29 Fuels · Total", "name": "연료 · 합계", "nameEn": "Fuels · Total", "ref": "VSME B3 para 29", "unit": "MWh", "key": "energy.fuelsMWh", "note": "연료 계수가 에너지 단위(MWh)일 때만 산정합니다. 부피·질량 단위 연료가 있으면 발열량 환산이 필요하므로 미산정으로 둡니다.", "noteEn": "Calculated only when every fuel factor is per MWh; fuels entered by volume or mass would need a calorific-value conversion and are left blank." },
+    { "id": "B3-29 Total", "name": "총 에너지 소비량", "nameEn": "Total energy consumption", "ref": "VSME B3 para 29", "unit": "MWh", "key": "energy.totalMWh" },
+    { "id": "B3-30(a)", "name": "Scope 1 온실가스 배출량", "nameEn": "Scope 1 GHG emissions", "ref": "VSME B3 para 30(a)", "unit": "tCO2eq", "key": "scope1" },
+    { "id": "B3-30(b)", "name": "위치 기반 Scope 2 배출량", "nameEn": "Location-based Scope 2 emissions", "ref": "VSME B3 para 30(b)", "unit": "tCO2eq", "key": "scope2Location" },
+    { "id": "B3-30", "name": "총 온실가스 배출량 (Scope 1 + 위치 기반 Scope 2)", "nameEn": "Gross GHG emissions (Scope 1 + location-based Scope 2)", "ref": "VSME B3 para 30", "unit": "tCO2eq", "key": "total" },
+    { "id": "B3-31", "name": "온실가스 집약도 (총배출량 ÷ 매출액(EUR))", "nameEn": "GHG intensity (gross GHG emissions ÷ turnover in EUR)", "ref": "VSME B3 para 31; B1 para 24(e)(iv)", "unit": "tCO2eq/EUR", "key": "intensityEUR", "note": "매출액과 EUR 환율을 사용자가 입력한 경우에만 산정합니다.", "noteEn": "Calculated only when turnover and a EUR exchange rate are entered by the user." }
+  ]
+}
