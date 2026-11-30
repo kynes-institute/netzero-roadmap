@@ -102,3 +102,24 @@ code.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;b
 #s3-activities select{max-width:300px}#s3-activities .num-input{width:110px}#s3-activities tr.s3-src td{border-top:0;padding-top:0}
 #s3-spend select{max-width:150px}#s3-spend .num-input{width:96px}#s3-spend .txt-input{width:150px}#s3-spend .txt-input.sm{width:56px}#s3-spend .num-input.sm{width:72px}
 .s3 .icon-btn{white-space:nowrap}#s3-spend select{max-width:130px}#s3-spend .txt-input{width:130px}#s3-spend .num-input{width:88px}#s3-spend td,#s3-spend th{padding-left:6px;padding-right:6px}
+
+/* v0.4 round 5: Nature (TNFD LEAP Locate) track */
+.tracks{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.tracks button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border:0;background:#fff;color:var(--sub);cursor:pointer}.tracks button[aria-pressed="true"]{background:var(--blue);color:#fff}.tracks button:focus-visible{outline:3px solid var(--blue3);outline-offset:-3px}
+.layout--single{grid-template-columns:minmax(0,1fr)}
+.nsites h2,.nsec h2{font-size:17px}.nsite{padding:14px 20px 12px;margin:0 0 14px}.nsite legend{font-weight:700;color:var(--ink);padding:0 6px}.nsite .form{margin:4px 0}.nsite__actions{display:flex;justify-content:flex-end}
+.nsite .form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.nsec{padding:18px 20px;margin-top:18px}.nsec h3{font-size:15px}
+ul.plain{list-style:none;margin:0;padding:0}ul.plain li{margin:2px 0}
+#locate-table th[scope="row"]{text-align:left;font-weight:600;color:var(--ink);background:#fff}#locate-table td,#locate-table th{vertical-align:top}
+.nmaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 14px}
+.nmap{margin:0}.nmap__svg{width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.m-bg{fill:#F4F7FB}.m-adm{fill:none;stroke:#5B6B82;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.m-pa{fill:#2E7D4F;fill-opacity:.28;fill-rule:evenodd;stroke:#1F6B3F;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.m-ring{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.m-site{fill:#B42318;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.m-scale line{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}.m-scale text{font-size:.7px;fill:var(--ink)}
+.lgd::before{content:"";display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-2px;border-radius:2px}
+.lgd--site::before{background:#B42318;border-radius:50%}.lgd--pa::before{background:rgba(46,125,79,.28);border:1px solid #1F6B3F}.lgd--adm::before{border:1px solid #5B6B82}.lgd--ring::before{border:1px dashed var(--blue);border-radius:50%}
+.table--chk td,.table--chk th{padding:4px 8px;font-size:13px;font-weight:400;text-align:left}.table--chk select{font-size:13px;padding:4px 6px}
+.nchk h4,.encore-res h4{font-size:14px;margin:12px 0 6px;color:var(--ink)}
+.foot{padding-top:0;padding-bottom:40px;font-size:13px;color:var(--sub)}.foot__attr summary{cursor:pointer;color:var(--blue);font-weight:600}.foot__attr h2{font-size:14px;margin:12px 0 4px}.foot__attr ul{margin:0;padding-left:18px}.foot__attr li{margin:4px 0}
+@media (max-width:640px){.tracks button{padding:4px 8px;font-size:12px}}

@@ -16,6 +16,8 @@ import { hbar, lines, columns, esc } from './charts.ts';
 import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet, instrumentSheet, energySheet, scope3Sheet } from './export.ts';
 import { DICT, detectLang, type Lang } from './i18n.ts';
 import { COUNTRIES, countryList, type Country } from './countries.ts';
+import { natureNav, natureView, natureClick, natureChange, natureEncoreFile, natureFooter, natureStepsLabel, onNatureUpdate } from './nature.ts';
+import { NDICT } from './i18n.nature.ts';
 
 export interface UIMeasure { id: string; name: string; startYear: number; reductionT: number; capex: number; saving: number; scope?: '1-2' | '3' }
 export interface UIScope3 {
@@ -46,6 +48,9 @@ export interface State {
 }
 
 const KEY = 'kynes-roadmap-v1';
+const TRACK_KEY = 'kynes-track';
+let track: 'roadmap' | 'nature' = localStorage.getItem(TRACK_KEY) === 'nature' ? 'nature' : 'roadmap';
+const setTrack = (t: 'roadmap' | 'nature') => { track = t; localStorage.setItem(TRACK_KEY, t); };
 const rules = rulesData as (TargetRule & { labelEn?: string; noteEn?: string; labelJa?: string; noteJa?: string; labelZh?: string; noteZh?: string })[];
 const QUESTIONNAIRES = [qGeneric, qVsme, qKssb, qCdp] as QuestionnaireDef[];
 const sbtiSet = sbtiData as SbtiCriteriaSet;
@@ -646,10 +651,30 @@ function chrome() {
   const set = (id: string, html: string) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   set('brand-name', T.appName); set('brand-sub', T.appSub); set('pill-local', T.pillLocal); set('sample-pill', T.sample); set('oss-link', T.oss);
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
+  const ND = NDICT[L];
+  document.querySelector('.tracks')?.setAttribute('aria-label', ND.track.group);
+  document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((b) => { b.textContent = ND.track[b.dataset.track as 'roadmap' | 'nature']; b.setAttribute('aria-pressed', String(b.dataset.track === track)); if (L === 'ja' || L === 'zh') b.lang = 'en'; else b.removeAttribute('lang'); });
+  const foot = document.getElementById('foot');
+  if (foot) { const open = foot.querySelector('details')?.open; foot.innerHTML = natureFooter(L, roadmapAttribution()); if (open) foot.querySelector('details')!.open = true; }
+}
+
+/** Bundled net-zero datasets for the footer (full licence text in NOTICE). */
+function roadmapAttribution() {
+  const packs = countryList().map((c) => ({ title: `${loc(c, 'name')}: ${c.dataset}` }));
+  const s3 = Object.values(S3DATA.sources).map((x) => ({ title: `Scope 3: ${x.title} (${x.version ?? ''})`, url: x.url, licence: (x as any).license }));
+  return [...packs, ...s3];
 }
 
 function render() {
   chrome();
+  if (track === 'nature') {
+    document.getElementById('sample-pill')!.hidden = true;
+    const nav = document.getElementById('stepper')!; nav.hidden = false; nav.setAttribute('aria-label', natureStepsLabel(L));
+    nav.innerHTML = natureNav(L);
+    const app = document.getElementById('app')!; app.className = 'container layout layout--single';
+    app.innerHTML = natureView(L);
+    return;
+  }
   document.getElementById('sample-pill')!.hidden = !S.isSample || S.step === 0;
   const app = document.getElementById('app')!;
   const nav = document.getElementById('stepper')!;
@@ -692,6 +717,8 @@ document.addEventListener('click', (e) => {
   const t = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null; if (!t) return;
   const act = t.dataset.act;
   if (t.dataset.lang) { L = t.dataset.lang as Lang; T = DICT[L]; localStorage.setItem('kynes-roadmap-lang', L); render(); return; }
+  if (t.dataset.track) { setTrack(t.dataset.track === 'nature' ? 'nature' : 'roadmap'); render(); window.scrollTo({ top: 0 }); return; }
+  if (track === 'nature') { if (natureClick(t)) { render(); if (t.dataset.ngo || t.dataset.ngoRel) window.scrollTo({ top: 0 }); } return; }
   if (act === 'sample') S = sampleState();
   else if (act === 'new') S = blankState();
   else if (act === 'resume') S = load() ?? S;
@@ -723,6 +750,8 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement | HTMLSelectElement;
+  if (el.id === 'encore-input') return;
+  if (track === 'nature') { if (natureChange(el)) render(); return; }
   if (el.dataset.bind) setPath(el.dataset.bind, (el as HTMLInputElement).type === 'checkbox' ? String((el as HTMLInputElement).checked) : el.value);
   else if (el.dataset.actInput) { const v = el.value === '' ? 0 : Math.max(0, Number(el.value)); if (v) S.activity[el.dataset.actInput] = v; else delete S.activity[el.dataset.actInput]; }
   else if (el.dataset.ins !== undefined) {
@@ -767,6 +796,11 @@ document.getElementById('verify-input')?.addEventListener('change', async (e) =>
   await checkPackage(await f.text());
   (e.target as HTMLInputElement).value = '';
 });
-document.getElementById('home')?.addEventListener('click', () => { S.step = 0; save(); render(); });
+document.getElementById('encore-input')?.addEventListener('change', async (e) => {
+  const input = e.target as HTMLInputElement; const f = input.files?.[0]; if (!f) return;
+  await natureEncoreFile(f); input.value = '';
+});
+document.getElementById('home')?.addEventListener('click', () => { setTrack('roadmap'); S.step = 0; save(); render(); });
+onNatureUpdate(() => render());
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
