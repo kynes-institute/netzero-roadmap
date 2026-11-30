@@ -1,5 +1,6 @@
 {
   "_note": "감축수단 템플릿입니다. 출처가 확인된 기본값이 없으므로 수치는 비워 두고, 사용자가 현장 진단·견적 값을 입력합니다. 출처 있는 기본값을 추가할 때는 source를 반드시 함께 기록합니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Contains no numeric values.",
   "templates": [
     {
       "id": "compressor-vsd",
@@ -9,7 +10,11 @@
         "electricity"
       ],
       "nameEn": "Compressed air: variable-speed drive and leak management",
-      "categoryEn": "Electricity efficiency"
+      "nameJa": "エアコンプレッサーのインバーター化・漏れ管理",
+      "nameZh": "空压机变频改造与泄漏管理",
+      "categoryEn": "Electricity efficiency",
+      "categoryJa": "電力効率",
+      "categoryZh": "电力能效"
     },
     {
       "id": "led-lighting",
@@ -19,7 +24,11 @@
         "electricity"
       ],
       "nameEn": "LED lighting and lighting controls",
-      "categoryEn": "Electricity efficiency"
+      "nameJa": "LED照明・照明制御",
+      "nameZh": "LED照明与照明控制",
+      "categoryEn": "Electricity efficiency",
+      "categoryJa": "電力効率",
+      "categoryZh": "电力能效"
     },
     {
       "id": "motor-ie3",
@@ -29,7 +38,11 @@
         "electricity"
       ],
       "nameEn": "High-efficiency motors, VSD pumps and fans",
-      "categoryEn": "Electricity efficiency"
+      "nameJa": "高効率モーター・インバーターポンプ・ファン",
+      "nameZh": "高效电机、变频水泵和风机",
+      "categoryEn": "Electricity efficiency",
+      "categoryJa": "電力効率",
+      "categoryZh": "电力能效"
     },
     {
       "id": "injection-electric",
@@ -39,7 +52,11 @@
         "electricity"
       ],
       "nameEn": "All-electric injection moulding, heater insulation",
-      "categoryEn": "Process efficiency"
+      "nameJa": "射出成形機の電動化・ヒーター断熱",
+      "nameZh": "注塑机电动化与加热器保温",
+      "categoryEn": "Process efficiency",
+      "categoryJa": "プロセス効率",
+      "categoryZh": "工艺能效"
     },
     {
       "id": "waste-heat",
@@ -49,7 +66,11 @@
         "city-gas"
       ],
       "nameEn": "Boiler and process waste-heat recovery",
-      "categoryEn": "Heat efficiency"
+      "nameJa": "ボイラー・プロセス排熱回収",
+      "nameZh": "锅炉与工艺余热回收",
+      "categoryEn": "Heat efficiency",
+      "categoryJa": "熱効率",
+      "categoryZh": "热能效率"
     },
     {
       "id": "boiler-upgrade",
@@ -59,7 +80,11 @@
         "city-gas"
       ],
       "nameEn": "High-efficiency boiler, steam-trap management",
-      "categoryEn": "Heat efficiency"
+      "nameJa": "高効率ボイラー・スチームトラップ管理",
+      "nameZh": "高效锅炉与疏水阀管理",
+      "categoryEn": "Heat efficiency",
+      "categoryJa": "熱効率",
+      "categoryZh": "热能效率"
     },
     {
       "id": "heat-pump",
@@ -70,7 +95,11 @@
         "electricity"
       ],
       "nameEn": "Switch to industrial heat pumps",
-      "categoryEn": "Fuel switching"
+      "nameJa": "産業用ヒートポンプへの転換",
+      "nameZh": "改用工业热泵",
+      "categoryEn": "Fuel switching",
+      "categoryJa": "燃料転換",
+      "categoryZh": "燃料转换"
     },
     {
       "id": "forklift-electric",
@@ -81,7 +110,11 @@
         "electricity"
       ],
       "nameEn": "Electric forklifts and company vehicles",
-      "categoryEn": "Fuel switching"
+      "nameJa": "フォークリフト・社用車の電動化",
+      "nameZh": "叉车和公务车辆电动化",
+      "categoryEn": "Fuel switching",
+      "categoryJa": "燃料転換",
+      "categoryZh": "燃料转换"
     },
     {
       "id": "rooftop-solar",
@@ -91,7 +124,11 @@
         "electricity"
       ],
       "nameEn": "Rooftop solar for self-consumption",
-      "categoryEn": "Renewables"
+      "nameJa": "屋根置き太陽光の自家消費",
+      "nameZh": "屋顶光伏自发自用",
+      "categoryEn": "Renewables",
+      "categoryJa": "再生可能エネルギー",
+      "categoryZh": "可再生能源"
     },
     {
       "id": "re-procurement",
@@ -102,7 +139,11 @@
       ],
       "caveat": "인정 방식은 목표 기준(SBTi, 원청 요구)과 시장 기반 산정 여부에 따라 다릅니다.",
       "nameEn": "Renewable electricity purchase (green tariffs, certificates, PPA)",
+      "nameJa": "再生可能エネルギー電力の調達（グリーンプレミアム・REC・PPA）",
+      "nameZh": "购买可再生能源电力（绿色溢价、REC、PPA）",
       "categoryEn": "Renewables",
+      "categoryJa": "再生可能エネルギー",
+      "categoryZh": "可再生能源",
       "caveatEn": "How purchases count depends on the target framework (SBTi, customer requirements) and on market-based accounting."
     },
     {
@@ -113,7 +154,11 @@
         "refrigerant"
       ],
       "nameEn": "Refrigerant leak checks and management",
-      "categoryEn": "Refrigerants"
+      "nameJa": "冷媒漏えい点検・管理",
+      "nameZh": "制冷剂泄漏检查与管理",
+      "categoryEn": "Refrigerants",
+      "categoryJa": "冷媒",
+      "categoryZh": "制冷剂"
     },
     {
       "id": "ems",
@@ -124,7 +169,11 @@
         "city-gas"
       ],
       "nameEn": "Energy management system and operational optimisation",
-      "categoryEn": "Operations"
+      "nameJa": "エネルギー管理システム（FEMS）・運転最適化",
+      "nameZh": "能源管理系统（FEMS）与运行优化",
+      "categoryEn": "Operations",
+      "categoryJa": "運用",
+      "categoryZh": "运营"
     }
   ]
 }

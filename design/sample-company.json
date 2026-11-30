@@ -7,7 +7,11 @@
     "revenue_krw_100m": 120,
     "site": "경기 반월산단 공장 1곳",
     "nameEn": "Example Precision Co. (fictional)",
-    "sectorEn": "Tier-2 automotive parts supplier"
+    "nameJa": "例示精密株式会社（架空）",
+    "nameZh": "示例精密有限公司（虚构）",
+    "sectorEn": "Tier-2 automotive parts supplier",
+    "sectorJa": "自動車部品の二次サプライヤー",
+    "sectorZh": "汽车零部件二级供应商"
   },
   "baseYear": 2025,
   "activity": {
@@ -24,10 +28,11 @@
     "total": 2039
   },
   "target": {
-    "rule": "SBTi 중소기업 트랙 현행 감축률 예시",
-    "reductionPct": 42,
+    "rule": "SBTi 중소기업 단기 목표 최소 감축률 (검증 체크리스트 v4.1 표 1, 기준연도 2025 → 목표연도 2030)",
+    "reductionPct": 21,
     "targetYear": 2030,
-    "target_tCO2e": 1183
+    "target_tCO2e": 1611,
+    "_note": "기본 선택지가 체크리스트 v4.1 표 1로 바뀌어 42%(1,183 t)에서 21%(약 1,611 t)로 갱신했습니다(2026-11-30). 앱은 산정된 배출량으로 다시 계산합니다."
   },
   "measures": [
     {
@@ -36,7 +41,9 @@
       "reduction_t": 10,
       "capex_10k_krw": 500,
       "saving_10k_krw_per_yr": 0,
-      "nameEn": "Refrigerant leak checks and management"
+      "nameEn": "Refrigerant leak checks and management",
+      "nameJa": "冷媒漏えい点検・管理",
+      "nameZh": "制冷剂泄漏检查与管理"
     },
     {
       "name": "공기압축기 인버터·누설 관리",
@@ -44,7 +51,9 @@
       "reduction_t": 173,
       "capex_10k_krw": 12000,
       "saving_10k_krw_per_yr": 6460,
-      "nameEn": "Compressed air: variable-speed drive and leak management"
+      "nameEn": "Compressed air: variable-speed drive and leak management",
+      "nameJa": "エアコンプレッサーのインバーター化・漏れ管理",
+      "nameZh": "空压机变频改造与泄漏管理"
     },
     {
       "name": "LED 조명·조명 제어",
@@ -52,7 +61,9 @@
       "reduction_t": 54,
       "capex_10k_krw": 3000,
       "saving_10k_krw_per_yr": 2040,
-      "nameEn": "LED lighting and lighting controls"
+      "nameEn": "LED lighting and lighting controls",
+      "nameJa": "LED照明・照明制御",
+      "nameZh": "LED照明与照明控制"
     },
     {
       "name": "보일러 폐열 회수",
@@ -60,7 +71,9 @@
       "reduction_t": 91,
       "capex_10k_krw": 8000,
       "saving_10k_krw_per_yr": 4200,
-      "nameEn": "Boiler waste-heat recovery"
+      "nameEn": "Boiler waste-heat recovery",
+      "nameJa": "ボイラー排熱回収",
+      "nameZh": "锅炉余热回收"
     },
     {
       "name": "사출기 전동화·히터 단열",
@@ -68,7 +81,9 @@
       "reduction_t": 114,
       "capex_10k_krw": 20000,
       "saving_10k_krw_per_yr": 4250,
-      "nameEn": "All-electric injection moulding, heater insulation"
+      "nameEn": "All-electric injection moulding, heater insulation",
+      "nameJa": "射出成形機の電動化・ヒーター断熱",
+      "nameZh": "注塑机电动化与加热器保温"
     },
     {
       "name": "지붕 태양광 500kW 자가소비",
@@ -76,7 +91,9 @@
       "reduction_t": 295,
       "capex_10k_krw": 55000,
       "saving_10k_krw_per_yr": 11050,
-      "nameEn": "Rooftop solar 500 kW for self-consumption"
+      "nameEn": "Rooftop solar 500 kW for self-consumption",
+      "nameJa": "屋根置き太陽光500kWの自家消費",
+      "nameZh": "屋顶光伏500kW自发自用"
     },
     {
       "name": "지게차 전동화",
@@ -84,7 +101,9 @@
       "reduction_t": 26,
       "capex_10k_krw": 15000,
       "saving_10k_krw_per_yr": 1980,
-      "nameEn": "Electric forklifts"
+      "nameEn": "Electric forklifts",
+      "nameJa": "フォークリフトの電動化",
+      "nameZh": "叉车电动化"
     }
   ],
   "renewablePurchase2030_MWh": 207,

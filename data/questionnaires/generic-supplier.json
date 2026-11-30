@@ -1,0 +1,222 @@
+{
+  "id": "generic-supplier",
+  "title": "원청 공통 양식 (Scope 1·2)",
+  "titleEn": "Generic supplier template (Scope 1·2)",
+  "sheet": "원청 공통 양식",
+  "sheetEn": "Supplier template",
+  "sheetJa": "発注元共通様式",
+  "sheetZh": "采购方通用模板",
+  "_note": "특정 원청의 공식 양식이 아니라, 원청 질의서에 반복해서 나오는 항목을 GHG Protocol 용어로 정리한 이 프로젝트의 공통 양식입니다. 항목 정의는 아래 출처를 따릅니다.",
+  "_licence": "Template structure compiled by KYNES Institute; distributed with this repository under Apache-2.0. Item numbers and labels refer to the source in \"source\"; that document remains subject to its own terms.",
+  "source": {
+    "title": "GHG Protocol Corporate Accounting and Reporting Standard (revised edition) and GHG Protocol Scope 2 Guidance",
+    "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",
+    "version": "2004 revised edition (chapter numbers checked against the PDF table of contents and chapter 9 lists, 2026-11-30); Scope 2 Guidance 2015"
+  },
+  "fields": [
+    {
+      "id": "G01",
+      "name": "회사명",
+      "nameEn": "Company name",
+      "nameJa": "会社名",
+      "nameZh": "公司名称",
+      "ref": "—",
+      "key": "company.name"
+    },
+    {
+      "id": "G02",
+      "name": "보고기간",
+      "nameEn": "Reporting period",
+      "nameJa": "報告期間",
+      "nameZh": "报告期",
+      "ref": "Corporate Standard ch. 9 (required information: reporting period covered)",
+      "key": "period"
+    },
+    {
+      "id": "G03",
+      "name": "조직경계 설정 방법",
+      "nameEn": "Organisational boundary approach",
+      "nameJa": "組織境界の設定方法",
+      "nameZh": "组织边界设定方法",
+      "ref": "Corporate Standard ch. 3; ch. 9 (required information: consolidation approach)",
+      "key": "boundary"
+    },
+    {
+      "id": "G04",
+      "name": "Scope 1 배출량",
+      "nameEn": "Scope 1 emissions",
+      "nameJa": "Scope 1排出量",
+      "nameZh": "Scope 1排放量",
+      "ref": "Corporate Standard ch. 4 (scope 1); ch. 9 (emissions data separately for each scope)",
+      "unit": "tCO2e",
+      "key": "scope1"
+    },
+    {
+      "id": "G05",
+      "name": "Scope 2 배출량 (위치 기반)",
+      "nameEn": "Scope 2 emissions (location-based)",
+      "nameJa": "Scope 2排出量（ロケーション基準）",
+      "nameZh": "Scope 2排放量（基于位置）",
+      "ref": "Scope 2 Guidance section 7.1 (dual reporting, location-based)",
+      "unit": "tCO2e",
+      "key": "scope2Location"
+    },
+    {
+      "id": "G06",
+      "name": "Scope 2 배출량 (시장 기반)",
+      "nameEn": "Scope 2 emissions (market-based)",
+      "nameJa": "Scope 2排出量（マーケット基準）",
+      "nameZh": "Scope 2排放量（基于市场）",
+      "ref": "Scope 2 Guidance section 7.1, Table 7.1 (market-based, Scope 2 Quality Criteria)",
+      "unit": "tCO2e",
+      "key": "scope2Market"
+    },
+    {
+      "id": "G07",
+      "name": "Scope 1·2 합계 (위치 기반)",
+      "nameEn": "Scope 1·2 total (location-based)",
+      "nameJa": "Scope 1·2合計（ロケーション基準）",
+      "nameZh": "Scope 1·2合计（基于位置）",
+      "ref": "Corporate Standard ch. 9 (total scope 1 and 2 emissions)",
+      "unit": "tCO2e",
+      "key": "total"
+    },
+    {
+      "id": "G07m",
+      "name": "Scope 1·2 합계 (시장 기반)",
+      "nameEn": "Scope 1·2 total (market-based)",
+      "nameJa": "Scope 1·2合計（マーケット基準）",
+      "nameZh": "Scope 1·2合计（基于市场）",
+      "ref": "Scope 2 Guidance section 7.1 (inventory totals for each Scope 2 method)",
+      "unit": "tCO2e",
+      "key": "totalMarket"
+    },
+    {
+      "id": "G06a",
+      "name": "시장 기반 산정 방법과 계약 수단",
+      "nameEn": "Market-based method and contractual instruments",
+      "nameJa": "マーケット基準の算定方法と契約手段",
+      "nameZh": "基于市场的核算方法与合同工具",
+      "ref": "Scope 2 Guidance section 7.1 (methodology disclosure; residual mix absence)",
+      "key": "scope2.marketMethod"
+    },
+    {
+      "id": "G08",
+      "name": "매출액 대비 배출 집약도",
+      "nameEn": "Emissions intensity per revenue",
+      "nameJa": "売上高当たり排出原単位",
+      "nameZh": "单位营业收入排放强度",
+      "ref": "Corporate Standard ch. 9 (optional information: ratio performance indicators)",
+      "unit": "tCO2e/백만 {currency}",
+      "unitEn": "tCO2e per million {currency}",
+      "unitJa": "tCO2e/百万 {currency}",
+      "unitZh": "tCO2e/百万 {currency}",
+      "key": "intensityRevenue"
+    },
+    {
+      "id": "G09",
+      "name": "기준연도",
+      "nameEn": "Base year",
+      "nameJa": "基準年",
+      "nameZh": "基准年",
+      "ref": "Corporate Standard ch. 5; ch. 9 (required information: base year)",
+      "key": "baseYear"
+    },
+    {
+      "id": "G10",
+      "name": "감축목표",
+      "nameEn": "Reduction target",
+      "nameJa": "削減目標",
+      "nameZh": "减排目标",
+      "ref": "Corporate Standard ch. 11 (setting GHG targets)",
+      "key": "target.text"
+    },
+    {
+      "id": "G11",
+      "name": "목표연도 배출량",
+      "nameEn": "Target-year emissions",
+      "nameJa": "目標年の排出量",
+      "nameZh": "目标年排放量",
+      "ref": "Corporate Standard ch. 11",
+      "unit": "tCO2e",
+      "key": "target.emissions"
+    },
+    {
+      "id": "G12",
+      "name": "배출계수 기준",
+      "nameEn": "Emission factor basis",
+      "nameJa": "排出係数の基準",
+      "nameZh": "排放因子依据",
+      "ref": "Corporate Standard ch. 9 (required information: methodologies used, reference to calculation tools)",
+      "key": "factorBasis"
+    },
+    {
+      "id": "G13",
+      "name": "지구온난화지수(GWP) 기준",
+      "nameEn": "GWP basis",
+      "nameJa": "地球温暖化係数（GWP）の基準",
+      "nameZh": "全球变暖潜势（GWP）依据",
+      "ref": "Corporate Standard ch. 6 (conversion to CO2 equivalent by GWP); ch. 9 (emissions in tonnes of CO2 equivalent); Glossary (GWP)",
+      "key": "gwp"
+    },
+    {
+      "id": "G14",
+      "name": "재현 확인 코드 (SHA-256 앞 12자리)",
+      "nameEn": "Reproducibility code (first 12 hex of SHA-256)",
+      "nameJa": "再現確認コード（SHA-256の先頭12桁）",
+      "nameZh": "复现校验码（SHA-256前12位）",
+      "ref": "Corporate Standard ch. 1 (transparency principle)",
+      "key": "fingerprint"
+    },
+    {
+      "id": "G15",
+      "name": "산정 도구",
+      "nameEn": "Calculation tool",
+      "nameJa": "算定ツール",
+      "nameZh": "核算工具",
+      "ref": "—",
+      "key": "tool"
+    },
+    {
+      "id": "G16",
+      "name": "Scope 3 배출량 (산정한 범주 합계)",
+      "nameEn": "Scope 3 emissions (sum of calculated categories)",
+      "nameJa": "Scope 3排出量（算定したカテゴリの合計）",
+      "nameZh": "Scope 3排放量（已核算类别合计）",
+      "ref": "Scope 3 Standard ch. 11.1 (total Scope 3 emissions reported separately by category)",
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated).",
+      "noteJa": "本ツールで算定したScope 3カテゴリのみを合計した値です。算定対象としたカテゴリと算定していないカテゴリは、Scope 3スクリーニング表をあわせて提出して示します。",
+      "noteZh": "该值仅为本工具已核算Scope 3类别的合计。已纳入及未核算的类别通过随附提交的Scope 3筛选表说明。"
+    },
+    {
+      "id": "G17",
+      "name": "Scope 3 범주별 배출량",
+      "nameEn": "Scope 3 emissions by category",
+      "nameJa": "Scope 3カテゴリ別排出量",
+      "nameZh": "按类别划分的Scope 3排放量",
+      "ref": "Scope 3 Standard ch. 11.1 (for each category, total emissions in tCO2e; categories included)",
+      "key": "scope3.categories"
+    },
+    {
+      "id": "G18",
+      "name": "Scope 3 범주 선별 결과 (포함·제외와 사유)",
+      "nameEn": "Scope 3 screening (categories included and excluded, with reasons)",
+      "nameJa": "Scope 3カテゴリのスクリーニング結果（算定対象・除外と理由）",
+      "nameZh": "Scope 3类别筛选结果（纳入、排除及理由）",
+      "ref": "Scope 3 Standard ch. 6.3 and Table 6.1; ch. 11.1 (categories excluded, with justification)",
+      "key": "scope3.screening"
+    },
+    {
+      "id": "G19",
+      "name": "Scope 3 산정 방법·배출계수·GWP",
+      "nameEn": "Scope 3 methods, emission factors and GWP values",
+      "nameJa": "Scope 3の算定方法・排出係数・GWP",
+      "nameZh": "Scope 3核算方法、排放因子和GWP",
+      "ref": "Scope 3 Standard ch. 11.1 (data types and sources, emission factors and GWP values; methodologies)",
+      "key": "scope3.method"
+    }
+  ]
+}

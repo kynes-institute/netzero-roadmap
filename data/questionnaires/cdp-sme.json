@@ -1,0 +1,164 @@
+{
+  "id": "cdp-sme",
+  "title": "CDP SME 질의서 2026, 모듈 20 기후변화 (이 도구가 산정하는 항목)",
+  "titleEn": "CDP SME questionnaire 2026, Module 20 climate change (fields this tool computes)",
+  "sheet": "CDP SME",
+  "sheetEn": "CDP SME",
+  "sheetJa": "CDP SME",
+  "sheetZh": "CDP SME",
+  "_note": "문항 번호는 CDP Disclosure 2026: Bite-Sized Guidance의 KPI 표(SME 열)와 CDP SME 채점 소개(2026)에서 확인한 것만 적었습니다. 산정 방법, 제외 항목, 사업 활동별 배출은 이 두 문서에 번호가 없어 주제명으로 표시합니다(idVerified=false). Scope 2 위치·시장 기반 값이 20.5 안의 어느 열에 들어가는지는 질의서 원문(question bank)과 대조하지 못했습니다.",
+  "_licence": "Template structure compiled by KYNES Institute; distributed with this repository under Apache-2.0. Item numbers and labels refer to the source in \"source\"; that document remains subject to its own terms.",
+  "source": {
+    "title": "CDP Disclosure 2026: Bite-Sized Guidance (KPI tables, SME question numbers); CDP SME Questionnaire Overview 2026; CDP SME Scoring Introduction 2026",
+    "url": "https://cdn.cdp.net/cdp-production/cms/guidance_docs/pdfs/000/006/099/original/CDP_Bite-Sized_Questionnaire_Guidance_2026.pdf",
+    "version": "2026 cycle; Overview v2.0 and Scoring Introduction v1.2 (2026-06-10)",
+    "accessed": "2026-11-30"
+  },
+  "fields": [
+    {
+      "id": "M20 · Emissions methodology",
+      "idVerified": false,
+      "name": "배출량 산정 방법",
+      "nameEn": "Emissions methodology",
+      "nameJa": "排出量の算定方法",
+      "nameZh": "排放量核算方法",
+      "ref": "Overview 2026, climate change module topics",
+      "key": "method"
+    },
+    {
+      "id": "M20 · Exclusions",
+      "idVerified": false,
+      "name": "산정 제외 항목",
+      "nameEn": "Exclusions",
+      "nameJa": "算定除外項目",
+      "nameZh": "核算排除项",
+      "ref": "Overview 2026, climate change module topics"
+    },
+    {
+      "id": "20.4",
+      "name": "Scope 1 배출량 (총량, tCO2e)",
+      "nameEn": "Gross global Scope 1 emissions",
+      "nameJa": "Scope 1排出量（総量、tCO2e）",
+      "nameZh": "Scope 1排放量（总量，tCO2e）",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Scope 1 emissions: Full 7.6, SME 20.4)",
+      "unit": "tCO2e",
+      "key": "scope1"
+    },
+    {
+      "id": "20.5 · location-based",
+      "name": "Scope 2 배출량 (위치 기반)",
+      "nameEn": "Gross global Scope 2 emissions (location-based)",
+      "nameJa": "Scope 2排出量（ロケーション基準）",
+      "nameZh": "Scope 2排放量（基于位置）",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Scope 2 emissions: Full 7.7, SME 20.5)",
+      "unit": "tCO2e",
+      "key": "scope2Location",
+      "note": "20.5 안의 위치·시장 기반 열 구분은 질의서 원문과 대조하지 못했습니다.",
+      "noteEn": "The location/market column layout within 20.5 was not checked against the question bank.",
+      "noteJa": "20.5におけるロケーション基準・マーケット基準の列区分は、質問書原文と照合していません。",
+      "noteZh": "20.5中基于位置与基于市场的列划分尚未与问卷原文核对。"
+    },
+    {
+      "id": "20.5 · market-based",
+      "name": "Scope 2 배출량 (시장 기반)",
+      "nameEn": "Gross global Scope 2 emissions (market-based)",
+      "nameJa": "Scope 2排出量（マーケット基準）",
+      "nameZh": "Scope 2排放量（基于市场）",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Scope 2 emissions: Full 7.7, SME 20.5)",
+      "unit": "tCO2e",
+      "key": "scope2Market",
+      "note": "20.5 안의 위치·시장 기반 열 구분은 질의서 원문과 대조하지 못했습니다.",
+      "noteEn": "The location/market column layout within 20.5 was not checked against the question bank.",
+      "noteJa": "20.5におけるロケーション基準・マーケット基準の列区分は、質問書原文と照合していません。",
+      "noteZh": "20.5中基于位置与基于市场的列划分尚未与问卷原文核对。"
+    },
+    {
+      "id": "20.7",
+      "name": "Scope 3 배출량",
+      "nameEn": "Gross global Scope 3 emissions",
+      "nameJa": "Scope 3排出量",
+      "nameZh": "Scope 3排放量",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Scope 3 emissions: Full 7.8, SME 20.7)",
+      "unit": "tCO2e",
+      "key": "scope3.total",
+      "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다. 20.7의 범주별 열 구성은 질의서 원문과 대조하지 못했습니다.",
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated). The per-category column layout of 20.7 was not checked against the question bank.",
+      "noteJa": "本ツールで算定したScope 3カテゴリのみを合計した値です。算定対象としたカテゴリと算定していないカテゴリは、Scope 3スクリーニング表をあわせて提出して示します。20.7のカテゴリ別の列構成は、質問書原文と照合していません。",
+      "noteZh": "该值仅为本工具已核算Scope 3类别的合计。已纳入及未核算的类别通过随附提交的Scope 3筛选表说明。20.7中按类别的列结构尚未与问卷原文核对。"
+    },
+    {
+      "id": "20.8",
+      "name": "배출량 검증·보증 현황",
+      "nameEn": "Verification/assurance status of reported emissions",
+      "nameJa": "排出量の検証・保証の状況",
+      "nameZh": "排放量核查与鉴证情况",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Emissions verification: Full 7.9, SME 20.8)"
+    },
+    {
+      "id": "20.12",
+      "name": "요청 고객사별 배출량 배분",
+      "nameEn": "Allocation of emissions to requesting customers",
+      "nameJa": "要請元顧客別の排出量配分",
+      "nameZh": "按提出要求的客户分配排放量",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.26, SME 20.12)"
+    },
+    {
+      "id": "M20 · Breakdown by business activity",
+      "idVerified": false,
+      "name": "사업 활동별 배출량",
+      "nameEn": "Breakdown of emissions by business activity",
+      "nameJa": "事業活動別排出量",
+      "nameZh": "按业务活动划分的排放量",
+      "ref": "Overview 2026, climate change module topics"
+    },
+    {
+      "id": "20.15 / 20.15.1 / 20.15.2",
+      "name": "구매·취득 전력 소비량",
+      "nameEn": "Consumption of purchased or acquired electricity",
+      "nameJa": "購入・取得した電力の消費量",
+      "nameZh": "外购或获取电力的消耗量",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.30, 7.30.1; SME 20.15, 20.15.1, 20.15.2)",
+      "unit": "MWh",
+      "key": "energy.electricityMWh",
+      "note": "가이드는 세 문항을 함께 묶어 제시하며, 국가별 내역과 전력 소비량 합계 중 어느 번호가 어느 항목인지는 구분하지 않습니다. 값에는 자가발전 재생에너지 소비량이 포함됩니다.",
+      "noteEn": "The guidance lists the three numbers together and does not say which one is the country breakdown and which the total. The value includes on-site renewable generation consumed.",
+      "noteJa": "ガイダンスは3つの設問をまとめて示しており、国別内訳と電力消費量合計のどちらがどの番号に当たるかを区別していません。値には自家発電による再生可能エネルギーの消費量が含まれます。",
+      "noteZh": "指南将三个问题合并列出，未区分哪个编号对应国别明细、哪个对应电力消耗总量。该值包含自发自用的可再生能源电量。"
+    },
+    {
+      "id": "20.16",
+      "name": "보고연도에 유효한 배출 감축목표 여부",
+      "nameEn": "Emissions target active in the reporting year",
+      "nameJa": "報告対象年度に有効な排出削減目標の有無",
+      "nameZh": "报告年度内是否有有效的减排目标",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.53, SME 20.16)",
+      "key": "target.text"
+    },
+    {
+      "id": "20.16.1",
+      "name": "절대량 감축목표 (Scope 1·2)",
+      "nameEn": "Absolute emissions reduction target (Scope 1·2)",
+      "nameJa": "総量削減目標（Scope 1·2）",
+      "nameZh": "绝对量减排目标（Scope 1·2）",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.53.1, SME 20.16.1); Scoring Introduction 2026",
+      "key": "target.text"
+    },
+    {
+      "id": "20.16.2",
+      "name": "집약도 감축목표",
+      "nameEn": "Intensity emissions reduction target",
+      "nameJa": "原単位削減目標",
+      "nameZh": "强度减排目标",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.53.2, SME 20.16.2); Scoring Introduction 2026"
+    },
+    {
+      "id": "20.17 / 20.17.1",
+      "name": "감축 활동",
+      "nameEn": "Emissions reduction initiatives",
+      "nameJa": "削減活動",
+      "nameZh": "减排举措",
+      "ref": "Bite-Sized Guidance 2026, KPI table (Full 7.55, 7.55.2; SME 20.17, 20.17.1)",
+      "key": "initiatives"
+    }
+  ]
+}

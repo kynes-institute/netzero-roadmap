@@ -14,6 +14,9 @@ export interface EmissionFactor {
   label: string;
   /** English label (optional). */
   labelEn?: string;
+  /** Japanese and Simplified Chinese labels (optional; UI falls back to English). */
+  labelJa?: string;
+  labelZh?: string;
   /** Activity unit, e.g. "MWh", "thousand Nm3", "kL", "tCO2e". */
   unit: string;
   scope: Scope;
@@ -53,8 +56,13 @@ export interface TargetRule {
   id: string;
   label: string;
   targetYear: number;
-  /** Required absolute reduction (%) by base year. Missing years are not supported by the rule. */
+  /** Required absolute reduction (%) by base year for `targetYear`. Missing years are not supported by the rule. */
   reductionPctByBaseYear: Record<string, number>;
+  /**
+   * Optional two-way table: reduction (%) by base year, then by target year (e.g. SBTi SME Checklist v4.1 Table 1).
+   * When present, `computeTarget` can use any target year listed in the table.
+   */
+  reductionPctTable?: Record<string, Record<string, number>>;
   /** Base years whose percentage could not be confirmed against the primary source. */
   unconfirmedBaseYears?: string[];
   source: SourceRef;
@@ -84,6 +92,8 @@ export interface Measure {
   /** "sourced" when values come from a cited reference, "user" when entered by the user. */
   origin: 'sourced' | 'user';
   source?: SourceRef;
+  /** Emissions the measure reduces. Default "1-2". Scope 3 measures count only in the all-scope long-term view. */
+  scope?: '1-2' | '3';
 }
 
 export interface PathwayPoint {

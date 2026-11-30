@@ -53,7 +53,7 @@ input,select{font:inherit;font-weight:400;color:var(--ink);border:1px solid var(
 .store{padding:14px 16px}.store h3{font-size:14px;display:flex;align-items:center;gap:8px}.store p{font-size:13px;color:var(--sub);margin:0 0 12px}.dot{width:9px;height:9px;background:var(--blue);border-radius:2px;display:inline-block}
 .btn--sm{padding:6px 12px;font-size:13px}
 .view>.kpis:first-child,.view .kpis{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1100px){.layout{grid-template-columns:1fr;padding-left:20px;padding-right:20px}.side{position:static}.topbar{padding:12px 20px 0}}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);padding-left:20px;padding-right:20px}.side{position:static}.topbar{padding:12px 20px 0}}
 @media (max-width:900px){.view .kpis{grid-template-columns:repeat(2,1fr)}}
 
 @media (max-width:640px){.topbar{padding:10px 16px 0}.topbar__right{gap:10px}.topbar .pill{display:none}.brand img{height:22px}.layout{padding-left:16px;padding-right:16px}.step-title{font-size:22px}.report{padding:20px}.table{font-size:13px}}
@@ -69,3 +69,100 @@ input,select{font:inherit;font-weight:400;color:var(--ink);border:1px solid var(
 .countries{margin-top:14px;font-size:13.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.countries .pill{display:inline-block}
 .kpis--3{grid-template-columns:repeat(3,1fr)}
 .sum__head{gap:12px}.sum__head span+span{text-align:right}
+
+/* v0.4 audit trail */
+.st--bad{background:#FBE7E7;color:#9B1C1C}.st--unverified{background:#FBE7E7;color:#9B1C1C}
+.report-actions{flex-wrap:wrap}
+.extra,.precheck,.verify{padding:18px 20px;margin-top:18px}.extra h2,.precheck h2{font-size:17px}.verify h3{font-size:16px}.verify h4{font-size:14px;margin:12px 0 6px}
+.precheck .form--inline label{min-width:200px}.precheck ul.sub{list-style:none;padding:0;margin:6px 0 0;font-size:13px}.precheck ul.sub li{margin:2px 0}
+code.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--tint);color:var(--ink);border-radius:4px;padding:1px 6px;letter-spacing:.02em}
+.fp-line{font-size:13px;color:var(--sub);margin:4px 0 0}
+.table--ledger td.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:nowrap}
+.vlist{display:grid;grid-template-columns:minmax(220px,auto) 1fr;gap:6px 14px;margin:10px 0;font-size:14px}.vlist dt{color:var(--sub)}.vlist dd{margin:0}
+@media print{.table--ledger{font-size:9.5px}.table--ledger td.formula{white-space:normal;font-size:9.5px}}
+.st{white-space:nowrap;display:inline-block}.table--ledger td.formula{white-space:normal;min-width:260px}
+
+/* v0.4 round 2: Scope 2 register, energy table, quick links */
+.register,.energy,.qsec,.vsec{padding:18px 20px;margin-top:18px}.register h2,.energy h2,.qsec h2,.vsec h2{font-size:17px}
+.register .txt-input{width:160px}.table td.c{text-align:center}.na{color:var(--mute);font-size:12.5px}
+.s2-summary{margin-top:12px}.s2-summary .vlist strong{color:var(--ink)}
+.table tr.s2m td{color:var(--sub)}
+.jump{padding:14px 16px}.jump h3{font-size:14px;margin-bottom:6px}.jump ul{list-style:none;margin:0;padding:0}.jump li{margin:2px 0}
+.linkbtn{font:inherit;font-size:13.5px;color:var(--blue);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.report-nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;margin:0 0 14px}.report-nav span{color:var(--sub);font-weight:700}
+.report h3{font-size:15px;margin-top:18px}
+@media print{.report .table td,.report .table th{padding:5px 6px;word-break:keep-all}.report .table td.r,.report .table th.r,.report .table td.tab:not(.formula){white-space:nowrap}
+.report .table td.src,.report .table .cell-help{overflow-wrap:anywhere;word-break:normal}.report .src{font-size:9.5px}.report .table--ledger td:nth-child(2){white-space:nowrap}
+.s2-summary .vlist{grid-template-columns:auto 1fr;font-size:11.5px}#instrument-table{font-size:9.5px}#instrument-table td:nth-child(4){overflow-wrap:anywhere;word-break:normal}}
+@media print{.report h3{break-after:avoid}.report .table-wrap:has(#energy-table),.report .table-wrap:has(#instrument-table),.report .table-wrap:has(#market-ledger),.report .table-wrap:has(#energy-ledger),.s2-summary .vlist{break-inside:avoid}}
+.s3{padding:18px 20px;margin-top:18px}.s3 h2{font-size:17px}.s3 .txt-input{width:180px}.s3 .txt-input.sm{width:70px}.table--s3 td.small{max-width:320px;line-height:1.45}
+.criteria{margin:0 0 12px}.criteria summary{cursor:pointer;font-size:13.5px;color:var(--blue)}.criteria ul{margin:6px 0 4px;padding-left:20px}
+#s3-summary strong{color:var(--ink)}
+@media print{#s3-screening{font-size:9.5px}#s3-screening td.small{max-width:none}.report .table-wrap:has(#s3-ledger){break-inside:avoid}#s3-ledger td:nth-child(2){white-space:nowrap}}
+#s3-activities select{max-width:300px}#s3-activities .num-input{width:110px}#s3-activities tr.s3-src td{border-top:0;padding-top:0}
+#s3-spend select{max-width:150px}#s3-spend .num-input{width:96px}#s3-spend .txt-input{width:150px}#s3-spend .txt-input.sm{width:56px}#s3-spend .num-input.sm{width:72px}
+.s3 .icon-btn{white-space:nowrap}#s3-spend select{max-width:130px}#s3-spend .txt-input{width:130px}#s3-spend .num-input{width:88px}#s3-spend td,#s3-spend th{padding-left:6px;padding-right:6px}
+
+/* v0.4 round 5: Nature (TNFD LEAP Locate) track */
+.tracks{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.tracks button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border:0;background:#fff;color:var(--sub);cursor:pointer}.tracks button[aria-pressed="true"]{background:var(--blue);color:#fff}.tracks button:focus-visible{outline:3px solid var(--blue3);outline-offset:-3px}
+.layout--single{grid-template-columns:minmax(0,1fr)}
+.nsites h2,.nsec h2{font-size:17px}.nsite{padding:14px 20px 12px;margin:0 0 14px}.nsite legend{font-weight:700;color:var(--ink);padding:0 6px}.nsite .form{margin:4px 0}.nsite__actions{display:flex;justify-content:flex-end}
+.nsite .form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.nsec{padding:18px 20px;margin-top:18px}.nsec h3{font-size:15px}
+ul.plain{list-style:none;margin:0;padding:0}ul.plain li{margin:2px 0}
+#locate-table th[scope="row"]{text-align:left;font-weight:600;color:var(--ink);background:#fff}#locate-table td,#locate-table th{vertical-align:top}
+.nmaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 14px}
+.nmap{margin:0}.nmap__svg{width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.m-bg{fill:#F4F7FB}.m-adm{fill:none;stroke:#5B6B82;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.m-pa{fill:#2E7D4F;fill-opacity:.28;fill-rule:evenodd;stroke:#1F6B3F;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.m-ring{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.m-site{fill:#B42318;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.m-scale line{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}.m-scale text{font-size:.7px;fill:var(--ink)}
+.lgd::before{content:"";display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-2px;border-radius:2px}
+.lgd--site::before{background:#B42318;border-radius:50%}.lgd--pa::before{background:rgba(46,125,79,.28);border:1px solid #1F6B3F}.lgd--adm::before{border:1px solid #5B6B82}.lgd--ring::before{border:1px dashed var(--blue);border-radius:50%}
+.table--chk td,.table--chk th{padding:4px 8px;font-size:13px;font-weight:400;text-align:left}.table--chk select{font-size:13px;padding:4px 6px}
+.nchk h4,.encore-res h4{font-size:14px;margin:12px 0 6px;color:var(--ink)}
+.foot{padding-top:0;padding-bottom:40px;font-size:13px;color:var(--sub)}.foot__attr summary{cursor:pointer;color:var(--blue);font-weight:600}.foot__attr h2{font-size:14px;margin:12px 0 4px}.foot__attr ul{margin:0;padding-left:18px}.foot__attr li{margin:4px 0}
+@media (max-width:640px){.tracks button{padding:4px 8px;font-size:12px}}
+
+/* v0.4 round 6: Nature Evaluate, Assess, metrics, disclosures, report */
+.nsec textarea,.nro textarea,.ndisc textarea,.nmet textarea{font:inherit;font-size:13.5px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;box-sizing:border-box;resize:vertical;line-height:1.5;color:var(--ink)}
+label.wide{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink);margin:10px 0}
+label.wide input[type="text"]{font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.check-inline{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400;margin:4px 14px 4px 0;color:var(--ink)}
+.nro{padding:14px 20px 12px;margin:0 0 14px}.nro legend{font-weight:700;color:var(--ink);padding:0 6px}.nro .form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.nro__sites{border:0;padding:0;margin:6px 0}.nro__sites legend{font-size:13.5px;font-weight:600;padding:0;margin-bottom:4px;color:var(--ink)}
+.nro[data-ro-type="opportunity"]{border-left:4px solid #2E7D4F}.nro[data-ro-type="risk"]{border-left:4px solid #B42318}
+.defs{margin:6px 0 10px}.defs dt{font-weight:700;font-size:13.5px;color:var(--ink);margin-top:8px}.defs dd{margin:2px 0 0 0;font-size:13px;line-height:1.5}
+.quote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--line);font-size:13px;color:var(--sub)}
+.ndisc{padding:14px 18px;margin:10px 0}.ndisc h3{font-size:15px;display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.nmet{margin:8px 0 0}.nmet .form{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.nmet .form input{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.table--metrics td,.table--metrics th{vertical-align:top}.table--metrics th[scope="row"]{text-align:left;font-weight:700;color:var(--ink);background:#fff}.table--metrics td.formula,.table--metrics .formula{white-space:normal}
+#water-sites .num-input{width:130px}
+td.pre,.pre{white-space:pre-line}
+.report h2.part{font-size:20px;margin-top:28px;padding-top:10px;border-top:2px solid var(--ink)}
+.nmaps--report{grid-template-columns:repeat(2,minmax(0,1fr))}.nmap--report{margin:8px 0}.nmap--report .nmap__svg{max-width:300px}
+@media print{.report--nature .table{font-size:9.5px}.report--nature h2{break-after:avoid}.nmaps--report{break-inside:avoid}.report--nature .nmap__svg{max-width:62mm}#disclosure-table td.pre{font-size:9px}.climate-part{break-after:page}}
+
+/* v1.0 round 7: start screen for both tracks, small screens */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.home-hero{padding:28px 0 8px;max-width:860px}.home-hero h1{margin-bottom:.3em}
+.home-tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.track-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column}
+.track-card--nature{border-top-color:#2E7D4F}.track-card h3{font-size:20px}.track-card ul{margin:0;padding-left:20px;flex:1}.track-card li{margin:4px 0}.track-card .actions{flex-wrap:wrap;margin:16px 0 0}
+.home-info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0}
+.home-col{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}.home-col h2{font-size:16px}.home-col ul{margin:0;padding-left:18px;font-size:14px}.home-col li{margin:4px 0}
+.home-col--privacy{background:var(--tint);border-color:#CFE0F3}
+@media (max-width:900px){.home-tracks,.home-info{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .container{padding:16px 16px 48px}h1{font-size:28px}.lead{font-size:15.5px}
+  .topbar__right{flex-wrap:wrap;row-gap:8px}.topbar .brand small{display:none}
+  .actions{flex-wrap:wrap}.actions .btn{flex:1 1 auto}
+  .pager{gap:8px}.pager .btn{white-space:normal;text-align:left}
+  .report-actions .btn{flex:1 1 auto}
+  .view .kpis,.kpis,.kpis--3{grid-template-columns:1fr 1fr}.kpi__value{font-size:21px}
+  .vlist{grid-template-columns:1fr}
+  .txt-input{width:100%}.num-input{width:100px}
+  .nmaps,.nmaps--report{grid-template-columns:1fr}
+  .form--inline label,.form--inline select,.view select{max-width:100%}
+  .report{padding:16px}
+}

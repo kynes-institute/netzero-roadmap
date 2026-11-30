@@ -1,0 +1,24 @@
+{
+  "_note": "Example input with Scope 3: the sample company plus inbound freight (category 4) and business travel (category 6). UK DESNZ factors are used as explicit proxies for Korea (status 'proxy'). Amounts are in the factor unit.",
+  "country": "KR",
+  "profile": "kr-ets4-sar",
+  "baseYear": 2025,
+  "activity": [
+    { "factorId": "electricity", "amount": 3200 },
+    { "factorId": "city-gas", "amount": 210 },
+    { "factorId": "diesel-mobile", "amount": 40 },
+    { "factorId": "refrigerant-r-410a", "amount": 14.5 }
+  ],
+  "scope3": {
+    "screening": [
+      { "category": 4, "relevance": "relevant", "reason": "inbound freight paid by the company" },
+      { "category": 6, "relevance": "relevant", "reason": "overseas customer visits" },
+      { "category": 15, "relevance": "not-relevant", "reason": "no investments" }
+    ],
+    "activities": [
+      { "category": 4, "factorId": "uk-freight-hgv-avg", "amount": 12000 },
+      { "category": 6, "factorId": "uk-hotel-korea", "amount": 10 }
+    ],
+    "spend": []
+  }
+}

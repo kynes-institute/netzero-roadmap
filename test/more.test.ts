@@ -62,7 +62,7 @@ test('data: rules, programs and templates are well-formed and cited', () => {
 });
 
 test('country packs: every input has a factor with a source; units and statuses valid', () => {
-  for (const c of ['kr', 'uk', 'us']) {
+  for (const c of ['kr', 'uk', 'us', 'jp', 'cn']) {
     const pack = read(`../data/countries/${c}.json`);
     const F = read(`../data/${pack.factorFile}`);
     const fs: EmissionFactor[] = F.profiles[pack.defaultProfile].factors;
@@ -71,7 +71,7 @@ test('country packs: every input has a factor with a source; units and statuses 
       assert.ok(f, `${c}: ${i.factorId}`);
       assert.ok(f!.source.url.startsWith('https://'), `${c}: ${i.factorId} url`);
       assert.ok(['verified', 'partial', 'derived'].includes(f!.status));
-      assert.ok(i.toFactor > 0 && i.ko.length === 2 && i.en.length === 2);
+      assert.ok(i.toFactor > 0 && i.ko.length === 2 && i.en.length === 2 && i.ja?.length === 2 && i.zh?.length === 2, `${c}: ${i.factorId} labels`);
     }
     for (const h of pack.helper) assert.ok(pack.inputs.some((i: { factorId: string }) => i.factorId === h), `${c} helper ${h}`);
   }

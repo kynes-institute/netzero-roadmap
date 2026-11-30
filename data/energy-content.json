@@ -1,0 +1,60 @@
+{
+  "dataset": "energy-content",
+  "version": "0.1.0",
+  "updated": "2026-11-30",
+  "_note": "연료 사용량을 에너지(MWh)로 환산하는 발열량. 값은 아래 원문에서 그대로 옮겼습니다. 출처가 발열량을 직접 주지 않는 연료는 넣지 않았으며, 그 연료의 에너지는 '미산정'으로 남습니다.",
+  "sources": {
+    "KR_ENERGY_ACT": {
+      "title": "에너지법 시행규칙 [별표] 에너지열량 환산기준(제5조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=156772313&bylClsCd=110201",
+      "version": "별표 개정 2022-11-21; 시행규칙 [시행 2025-10-01] 기후에너지환경부령 제1호",
+      "accessed": "2026-11-30",
+      "license": "대한민국 법령: 저작권법 제7조에 따라 보호받지 못하는 저작물"
+    },
+    "US_EPA_HUB": {
+      "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub) 2025, Table 1 Stationary Combustion, Heat Content (HHV)",
+      "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+      "version": "Last Modified 2025-01-15",
+      "accessed": "2026-11-30",
+      "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+    },
+    "NIST_SP811": {
+      "title": "NIST Special Publication 811, Guide for the Use of the International System of Units, Appendix B.8 (British thermal unit_IT = 1.055 056 E+03 J; kilowatt hour = 3.6 E+06 J)",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "version": "2008 edition (web appendix)",
+      "accessed": "2026-11-30",
+      "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+    }
+  },
+  "joulesPerUnit": {
+    "_note": "에너지 단위의 줄(J) 환산. MJ·kWh·MWh는 SI 정의, mmBtu는 NIST SP 811 B.8의 Btu_IT 값(1.055056 kJ) × 10^6입니다.",
+    "J": 1,
+    "MJ": 1000000,
+    "GJ": 1000000000,
+    "kWh": 3600000,
+    "MWh": 3600000000,
+    "mmBtu": { "value": 1055056000, "source": "NIST_SP811" }
+  },
+  "fuels": {
+    "KR": [
+      { "factorId": "city-gas", "fuel": "도시가스(LNG)", "basis": "NCV", "energyPerBaseUnit": 38.5, "energyUnit": "MJ", "baseUnit": "Nm3", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "diesel-stationary", "fuel": "경유", "basis": "NCV", "energyPerBaseUnit": 35.3, "energyUnit": "MJ", "baseUnit": "L", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "diesel-mobile", "fuel": "경유", "basis": "NCV", "energyPerBaseUnit": 35.3, "energyUnit": "MJ", "baseUnit": "L", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "gasoline-mobile", "fuel": "휘발유", "basis": "NCV", "energyPerBaseUnit": 30.1, "energyUnit": "MJ", "baseUnit": "L", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "kerosene-stationary", "fuel": "등유", "basis": "NCV", "energyPerBaseUnit": 34.1, "energyUnit": "MJ", "baseUnit": "L", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "bunker-c-stationary", "fuel": "B-C유", "basis": "NCV", "energyPerBaseUnit": 39.3, "energyUnit": "MJ", "baseUnit": "L", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" },
+      { "factorId": "lpg-propane-stationary", "fuel": "프로판(LPG1호)", "basis": "NCV", "energyPerBaseUnit": 46.2, "energyUnit": "MJ", "baseUnit": "kg", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "KR_ENERGY_ACT" }
+    ],
+    "US": [
+      { "factorId": "diesel-stationary", "fuel": "Distillate Fuel Oil No. 2", "basis": "HHV", "energyPerBaseUnit": 0.138, "energyUnit": "mmBtu", "baseUnit": "gal", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "US_EPA_HUB" },
+      { "factorId": "diesel-mobile", "fuel": "Distillate Fuel Oil No. 2 (Table 1 heat content applied to diesel fuel)", "basis": "HHV", "energyPerBaseUnit": 0.138, "energyUnit": "mmBtu", "baseUnit": "gal", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "US_EPA_HUB", "note": "Table 2 (mobile CO2) gives no heat content; the Table 1 value for Distillate Fuel Oil No. 2 is used, which has the same CO2 factor (10.21 kg/gal)." },
+      { "factorId": "gasoline-mobile", "fuel": "Motor Gasoline", "basis": "HHV", "energyPerBaseUnit": 0.125, "energyUnit": "mmBtu", "baseUnit": "gal", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "US_EPA_HUB" },
+      { "factorId": "propane", "fuel": "Propane", "basis": "HHV", "energyPerBaseUnit": 0.091, "energyUnit": "mmBtu", "baseUnit": "gal", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "US_EPA_HUB" },
+      { "factorId": "kerosene-stationary", "fuel": "Kerosene", "basis": "HHV", "energyPerBaseUnit": 0.135, "energyUnit": "mmBtu", "baseUnit": "gal", "baseUnitsPerFactorUnit": 1000, "renewable": false, "source": "US_EPA_HUB" },
+      { "factorId": "natural-gas", "fuel": "Natural Gas", "basis": "HHV", "energyPerBaseUnit": 1, "energyUnit": "mmBtu", "baseUnit": "mmBtu", "baseUnitsPerFactorUnit": 1, "renewable": false, "source": "US_EPA_HUB", "note": "The factor unit is already energy (mmBtu, HHV basis)." }
+    ],
+    "UK": [
+      { "factorId": "natural-gas", "fuel": "Natural gas", "basis": "GCV", "energyPerBaseUnit": 1, "energyUnit": "MWh", "baseUnit": "MWh", "baseUnitsPerFactorUnit": 1, "renewable": false, "source": "", "note": "The factor unit is already energy (MWh, gross CV as on supplier bills). The DESNZ 2026 flat file gives no calorific values for liquid fuels, so their energy stays not calculated." }
+    ]
+  }
+}

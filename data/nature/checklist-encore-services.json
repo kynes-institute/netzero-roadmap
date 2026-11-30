@@ -1,0 +1,44 @@
+{
+  "_note": "ENCORE 생태계서비스 25개의 이름 목록(등급 없음). 이 파일만 CC BY-SA 4.0으로 배포합니다. 사용자가 사업장별 의존 관련성을 직접 표시하는 점검표에 씁니다.",
+  "licence": "CC BY-SA 4.0",
+  "provenance": {
+    "source": "ENCORE Partners (Global Canopy, UNEP FI, UNEP-WCMC). Ecosystem service names as listed in ENCORE Insights Country Dashboard Methodology v3.0, Appendix 8.1, Table 6 (from the ENCORE 2024 methodology)",
+    "url": "https://countries.encorenature.org/data/ENCORE_Insights_Country_Dashboard_Methodology_v3.0.pdf",
+    "version": "ENCORE knowledge base 2024 update; Country Dashboard Methodology v3.0 (October 2026)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "ENCORE Partners (Global Canopy, UNEP FI, and UNEP-WCMC) (2024). ENCORE: Exploring Natural Capital Opportunities, Risks and Exposure. https://encorenature.org. Licensed CC BY-SA 4.0. Changes: names only (no definitions or ratings); grouping by SEEA EA category; Korean translation added by KYNES Institute.",
+    "accessed": "2026-11-30",
+    "note": "Terms: https://www.encorenature.org/en/legal. This file is ShareAlike and is kept separate from the Apache-2.0 code and CC BY data."
+  },
+  "groups": [
+    { "id": "provisioning", "name": "공급 서비스", "nameEn": "Provisioning services", "services": [
+      { "id": "biomass", "name": "바이오매스 공급", "nameEn": "Biomass provisioning" },
+      { "id": "genetic", "name": "유전 물질", "nameEn": "Genetic material" },
+      { "id": "water-supply", "name": "물 공급", "nameEn": "Water supply" },
+      { "id": "animal-energy", "name": "기타 공급 서비스: 동물 기반 에너지", "nameEn": "Other provisioning services - Animal-based energy" } ] },
+    { "id": "regulating", "name": "조절·유지 서비스", "nameEn": "Regulating and maintenance services", "services": [
+      { "id": "global-climate", "name": "지구 기후 조절", "nameEn": "Global climate regulation" },
+      { "id": "rainfall", "name": "강수 패턴 조절", "nameEn": "Rainfall pattern regulation" },
+      { "id": "local-climate", "name": "국지(미기후·중규모) 기후 조절", "nameEn": "Local (micro and meso) climate regulation" },
+      { "id": "air-filtration", "name": "대기 정화", "nameEn": "Air filtration" },
+      { "id": "soil-quality", "name": "토양 질 조절", "nameEn": "Soil quality regulation" },
+      { "id": "soil-retention", "name": "토양·퇴적물 유지", "nameEn": "Soil and sediment retention" },
+      { "id": "solid-waste-remediation", "name": "고형 폐기물 정화", "nameEn": "Solid waste remediation" },
+      { "id": "water-purification", "name": "수질 정화", "nameEn": "Water purification" },
+      { "id": "water-flow", "name": "물 흐름 조절", "nameEn": "Water flow regulation" },
+      { "id": "flood", "name": "홍수 완화", "nameEn": "Flood mitigation" },
+      { "id": "storm", "name": "폭풍 완화", "nameEn": "Storm mitigation" },
+      { "id": "noise", "name": "소음 저감", "nameEn": "Noise attenuation" },
+      { "id": "pollination", "name": "수분(꽃가루받이)", "nameEn": "Pollination" },
+      { "id": "biological-control", "name": "생물학적 방제", "nameEn": "Biological control" },
+      { "id": "nursery", "name": "개체군 양육·서식지 유지", "nameEn": "Nursery population and habitat maintenance" },
+      { "id": "dilution", "name": "기타 조절·유지 서비스: 대기·생태계에 의한 희석", "nameEn": "Other regulating and maintenance service - Dilution by atmosphere and ecosystems" },
+      { "id": "sensory", "name": "기타 조절·유지 서비스: 감각 영향(소음 외) 완화", "nameEn": "Other regulating and maintenance service - Mediation of sensory impacts (other than noise)" } ] },
+    { "id": "cultural", "name": "문화 서비스", "nameEn": "Cultural services", "services": [
+      { "id": "recreation", "name": "휴양 관련 서비스", "nameEn": "Recreation-related services" },
+      { "id": "visual-amenity", "name": "경관 쾌적성", "nameEn": "Visual amenity services" },
+      { "id": "education", "name": "교육·과학·연구 서비스", "nameEn": "Education, scientific and research services" },
+      { "id": "spiritual", "name": "정신·예술·상징 서비스", "nameEn": "Spiritual, artistic and symbolic services" } ] }
+  ]
+}

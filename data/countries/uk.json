@@ -1,13 +1,18 @@
 {
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Numeric fields are unit conversions (metric prefixes; US therm = 0.1 mmBtu by definition of the therm as 100,000 Btu) and display multipliers, not emission factors; factors and their sources are in the factor file.",
   "id": "UK",
   "name": "영국",
   "nameEn": "United Kingdom",
+  "nameJa": "英国",
+  "nameZh": "英国",
   "currency": "GBP",
   "locale": "en-GB",
   "money": {
     "mult": 1,
     "ko": "£",
-    "en": "£"
+    "en": "£",
+    "ja": "£",
+    "zh": "£"
   },
   "factorFile": "factors.uk.json",
   "defaultProfile": "uk-desnz-2026",
@@ -24,6 +29,14 @@
       "en": [
         "Electricity",
         "Sum of 12 months of kWh on electricity bills."
+      ],
+      "ja": [
+        "電力使用量",
+        "電気料金請求書の使用量（kWh）を12か月分合算します。"
+      ],
+      "zh": [
+        "用电量",
+        "将电费账单上的用电量（kWh）按12个月合计。"
       ]
     },
     {
@@ -37,6 +50,14 @@
       "en": [
         "Natural gas",
         "Sum of 12 months of kWh on gas bills (gross CV)."
+      ],
+      "ja": [
+        "天然ガス使用量",
+        "ガス料金請求書のkWh（総発熱量基準）を12か月分合算します。"
+      ],
+      "zh": [
+        "天然气用量",
+        "将燃气账单上的kWh（按高位发热量计）按12个月合计。"
       ]
     },
     {
@@ -50,6 +71,14 @@
       "en": [
         "Gas oil (equipment)",
         "Gas oil (red diesel) bought for stationary equipment."
+      ],
+      "ja": [
+        "ガスオイル（設備）",
+        "設備用ガスオイル（レッドディーゼル）の購入量です。"
+      ],
+      "zh": [
+        "瓦斯油（设备）",
+        "设备用瓦斯油（红色柴油）的采购量。"
       ]
     },
     {
@@ -63,6 +92,14 @@
       "en": [
         "Diesel (vehicles)",
         "Diesel litres from fuel-card statements."
+      ],
+      "ja": [
+        "軽油（車両）",
+        "給油カードの利用明細に記載の軽油給油量です。"
+      ],
+      "zh": [
+        "柴油（车辆）",
+        "加油卡明细中的柴油加注量。"
       ]
     },
     {
@@ -76,6 +113,14 @@
       "en": [
         "Petrol (vehicles)",
         "Petrol for company vehicles."
+      ],
+      "ja": [
+        "ガソリン（車両）",
+        "業務用車両のガソリン給油量です。"
+      ],
+      "zh": [
+        "汽油（车辆）",
+        "公务车辆的汽油加注量。"
       ]
     },
     {
@@ -89,6 +134,14 @@
       "en": [
         "LPG",
         "Delivered LPG from supplier invoices."
+      ],
+      "ja": [
+        "LPG",
+        "供給業者の請求書に記載のLPG供給量です。"
+      ],
+      "zh": [
+        "LPG",
+        "供应商发票上的LPG供应量。"
       ]
     },
     {
@@ -102,6 +155,14 @@
       "en": [
         "Burning oil (kerosene)",
         "Heating oil purchased."
+      ],
+      "ja": [
+        "灯油",
+        "暖房用バーニングオイル（灯油）の購入量です。"
+      ],
+      "zh": [
+        "煤油",
+        "供暖用燃烧油（煤油）的采购量。"
       ]
     },
     {
@@ -115,6 +176,14 @@
       "en": [
         "Refrigerant R-410A top-up",
         "Refrigerant recharged, from service records."
+      ],
+      "ja": [
+        "冷媒R-410A補充量",
+        "点検記録に記載の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-410A补充量",
+        "维保记录中的制冷剂充注量。"
       ]
     },
     {
@@ -128,6 +197,14 @@
       "en": [
         "Refrigerant R-134a top-up",
         "Refrigerant recharged in refrigeration equipment."
+      ],
+      "ja": [
+        "冷媒R-134a補充量",
+        "冷凍設備の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-134a补充量",
+        "冷冻设备的制冷剂充注量。"
       ]
     }
   ],

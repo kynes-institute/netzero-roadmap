@@ -1,0 +1,171 @@
+{
+  "id": "sbti-sme-precheck",
+  "_note": "SBTi 중소기업 검증 경로 사전점검 기준. 수치와 문구는 아래 세 문서에서 옮겼습니다(2026-11-30 PDF 원문 대조). 이 점검은 SBTi 검증을 대체하지 않습니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Thresholds and clause references are facts taken from the SBTi documents listed in \"sources\" (see _thresholdRefs); no SBTi text is reproduced beyond short criterion names. The SBTi documents remain subject to their own terms.",
+  "sources": {
+    "FAQ": {
+      "title": "SBTi Services, Small and Medium-sized Enterprises (SMEs) FAQs",
+      "url": "https://docs.sbtiservices.com/resources/FAQsforSMEs.pdf",
+      "version": "Version 6.2, July 2026"
+    },
+    "CHECKLIST": {
+      "title": "SBTi Services, Target Validation Application Checklist for SMEs",
+      "url": "https://docs.sbtiservices.com/resources/TargetValidationApplicationChecklistforSMEs.pdf",
+      "version": "Version 4.1, July 2026"
+    },
+    "INDICATORS": {
+      "title": "SBTi Services, SME Criteria Assessment Indicators",
+      "url": "https://docs.sbtiservices.com/resources/SMECriteriaAssessmentIndicators.pdf?v=1.2",
+      "version": "Version 1.2, July 2026"
+    }
+  },
+  "thresholds": {
+    "emissionsMaxT": 10000,
+    "employeesMax": 250,
+    "turnoverEurMax": 50000000,
+    "assetsEurMax": 25000000,
+    "sizeCriteriaMin": 3,
+    "earliestBaseYear": 2015,
+    "minAnnualReductionPct": 4.2,
+    "nearTermYearsMin": 5,
+    "nearTermYearsMax": 10,
+    "recommendedTargetYear": 2030,
+    "maxExclusionPct": 5,
+    "scope3RecalcSharePct": 40
+  },
+  "_thresholdRefs": {
+    "scope3RecalcSharePct": "FAQ v6.2 Q43 (NT C27): target recalculation is triggered by Scope 3 emissions becoming 40% or more of total Scope 1, 2 and 3 emissions. It is not a requirement to set a Scope 3 target on the SME route (FAQ Q2, Q46)."
+  },
+  "criteria": [
+    {
+      "id": "elig-emissions",
+      "group": "eligibility",
+      "source": "FAQ",
+      "ref": "FAQ Q6, Q13, Q24",
+      "label": "Scope 1 + 위치 기반 Scope 2 배출량 10,000 tCO2e 미만 (관계 법인 포함)",
+      "labelEn": "Less than 10,000 tCO2e across Scope 1 and location-based Scope 2 (including related entities)",
+      "labelJa": "Scope 1 + ロケーション基準Scope 2排出量が10,000 tCO2e未満（関係法人を含む）",
+      "labelZh": "Scope 1 + 基于位置的Scope 2排放量低于10,000 tCO2e（含关联实体）"
+    },
+    {
+      "id": "elig-fi-og",
+      "group": "eligibility",
+      "source": "FAQ",
+      "ref": "FAQ Q6, Q15",
+      "label": "금융기관(FI)·석유가스(O&G) 부문이 아님",
+      "labelEn": "Not classified in the Financial Institutions or Oil & Gas sectors",
+      "labelJa": "金融機関（FI）・石油ガス（O&G）セクターに該当しない",
+      "labelZh": "不属于金融机构（FI）或石油天然气（O&G）行业"
+    },
+    {
+      "id": "elig-sector",
+      "group": "eligibility",
+      "source": "FAQ",
+      "ref": "FAQ Q6",
+      "label": "부문별 기준(SDA 등)으로 목표를 설정해야 하는 기업이 아님",
+      "labelEn": "Not required to set targets using sector-specific criteria (such as SDA)",
+      "labelJa": "セクター別基準（SDA等）で目標を設定する必要がある企業に該当しない",
+      "labelZh": "不属于须按行业专属标准（如SDA）设定目标的企业"
+    },
+    {
+      "id": "elig-subsidiary",
+      "group": "eligibility",
+      "source": "FAQ",
+      "ref": "FAQ Q6, Q11, Q16",
+      "label": "기업 검증 경로 대상인 모회사의 자회사가 아님",
+      "labelEn": "Not a subsidiary of a parent company whose combined businesses fall into the corporate validation route",
+      "labelJa": "企業向け検証ルートの対象となる親会社の子会社に該当しない",
+      "labelZh": "不属于适用企业验证路径的母公司的子公司"
+    },
+    {
+      "id": "elig-size",
+      "group": "eligibility",
+      "source": "FAQ",
+      "ref": "FAQ Q6, Q14",
+      "label": "다음 4개 중 3개 이상 충족: 종업원 250명 미만, 매출액 5천만 유로 미만, 총자산 2천5백만 유로 미만, 의무 FLAG 부문이 아님",
+      "labelEn": "Three or more of: <250 employees, turnover <€50 million, total assets <€25 million, not in a mandatory FLAG sector",
+      "labelJa": "次の4項目のうち3項目以上を満たす：従業員250人未満、売上高5,000万ユーロ未満、総資産2,500万ユーロ未満、義務的FLAGセクターに該当しない",
+      "labelZh": "满足以下4项中的3项及以上：员工少于250人、营业额低于5,000万欧元、总资产低于2,500万欧元、不属于强制FLAG行业"
+    },
+    {
+      "id": "base-year",
+      "group": "base-year",
+      "source": "CHECKLIST",
+      "ref": "Checklist 2.1.1; Indicators NT C13; FAQ Q3, Q32",
+      "label": "기준연도가 2015년 이후",
+      "labelEn": "Base year no earlier than 2015",
+      "labelJa": "基準年が2015年以降",
+      "labelZh": "基准年为2015年或之后"
+    },
+    {
+      "id": "base-year-full",
+      "group": "base-year",
+      "source": "FAQ",
+      "ref": "FAQ Q34, Q37; Indicators NT C13 (13.2)",
+      "label": "기준연도가 완전한 1개 역년 또는 회계연도 (다년 평균 불가)",
+      "labelEn": "Base year covers a complete calendar or financial year (no multi-year average)",
+      "labelJa": "基準年が1暦年または1会計年度の全期間（複数年平均は不可）",
+      "labelZh": "基准年为一个完整的日历年或财年（不得采用多年平均）"
+    },
+    {
+      "id": "s2-location",
+      "group": "inventory",
+      "source": "CHECKLIST",
+      "ref": "Checklist 3 (Scope 2 emissions inventory); Indicators NT C8 (8.1); FAQ Q24",
+      "label": "기준연도 위치 기반 Scope 2 배출량 산정",
+      "labelEn": "Location-based Scope 2 emissions calculated for the base year",
+      "labelJa": "基準年のロケーション基準Scope 2排出量の算定",
+      "labelZh": "核算基准年基于位置的Scope 2排放量"
+    },
+    {
+      "id": "boundary",
+      "group": "inventory",
+      "source": "CHECKLIST",
+      "ref": "Checklist 3 (NT C1); Indicators NT C1",
+      "label": "조직경계 접근법 선택 (운영통제·재무통제·지분율 중 하나)",
+      "labelEn": "Consolidation approach selected (operational control, financial control or equity share)",
+      "labelJa": "組織境界の設定方法の選択（経営支配力・財務支配力・出資比率のいずれか）",
+      "labelZh": "选定组织边界方法（运营控制权、财务控制权或股权比例之一）"
+    },
+    {
+      "id": "exclusions",
+      "group": "inventory",
+      "source": "CHECKLIST",
+      "ref": "Checklist 3 (NT C2, NT C5); Indicators NT C5 (5.1); FAQ Q45",
+      "label": "Scope 1·2 제외 배출량 5% 이하, 7대 온실가스 포함 여부 확인",
+      "labelEn": "No more than 5% of Scope 1·2 emissions excluded; seven GHGs covered or exclusions explained",
+      "labelJa": "Scope 1·2の除外排出量が5%以下、7種類の温室効果ガスの算定対象の確認",
+      "labelZh": "Scope 1·2排除的排放量不超过5%，并确认是否涵盖七种温室气体"
+    },
+    {
+      "id": "target-year",
+      "group": "target",
+      "source": "CHECKLIST",
+      "ref": "Checklist 2.1.1 (NT C13, NT R7); Indicators NT C13 (13.1); FAQ Q5, Q38",
+      "label": "단기 목표연도: 제출일로부터 5~10년, 또는 권장 목표연도 2030",
+      "labelEn": "Near-term target year 5–10 years from submission, or the recommended 2030",
+      "labelJa": "短期目標年：提出日から5〜10年後、または推奨目標年2030年",
+      "labelZh": "近期目标年：提交之日起5~10年，或建议目标年2030年"
+    },
+    {
+      "id": "ambition",
+      "group": "target",
+      "source": "CHECKLIST",
+      "ref": "Checklist 2.1.1 Table 1 (NT C16); Indicators NT C16 (16.1); FAQ Q41",
+      "label": "Scope 1·2 절대 감축률이 최소값(4.2% × (목표연도 − 기준연도)) 이상",
+      "labelEn": "Absolute Scope 1·2 reduction at least 4.2% × (target year − base year)",
+      "labelJa": "Scope 1·2の総量削減率が最低値（4.2% × (目標年 − 基準年)）以上",
+      "labelZh": "Scope 1·2绝对减排率不低于最低值（4.2% × (目标年 − 基准年)）"
+    },
+    {
+      "id": "scope3",
+      "group": "target",
+      "source": "FAQ",
+      "ref": "FAQ Q2, Q25, Q43, Q46, Q51; Checklist 2.1.1 target template",
+      "label": "Scope 3 배출량 측정·감축 약속 (중소기업 단기 목표에는 Scope 3 목표가 요구되지 않음)",
+      "labelEn": "Commitment to measure and reduce Scope 3 emissions (no near-term Scope 3 target required for SMEs)",
+      "labelJa": "Scope 3排出量の測定・削減のコミットメント（中小企業の短期目標ではScope 3目標は求められない）",
+      "labelZh": "承诺测量并减少Scope 3排放（中小企业近期目标不要求设定Scope 3目标）"
+    }
+  ]
+}

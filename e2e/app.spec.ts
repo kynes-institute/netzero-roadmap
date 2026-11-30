@@ -13,7 +13,7 @@ test('privacy: the app makes no request to any other origin', async ({ page }) =
   page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== 'http://localhost:4176' && !u.protocol.startsWith('data') && !u.protocol.startsWith('blob')) external.push(r.url()); });
   await fresh(page, 'ko');
   await page.getByRole('button', { name: '예시 기업 보기' }).click();
-  for (const step of [4, 5, 6, 7, 8]) await page.locator(`[data-go="${step}"]`).click();
+  for (const step of [5, 6, 7, 8, 9]) await page.locator(`[data-go="${step}"]`).click();
   expect(external).toEqual([]);
 });
 
@@ -21,9 +21,9 @@ test('ko sample: emissions, target and roadmap', async ({ page }) => {
   await fresh(page, 'ko');
   await page.getByRole('button', { name: '예시 기업 보기' }).click();
   await expect(page.locator('.kpi').first()).toContainText('2,040');
-  await page.locator('[data-go="6"]').click();
+  await page.locator('[data-go="7"]').click();
   await expect(page.locator('.kpi').nth(1)).toContainText('0');
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
   await expect(page.locator('.report h1')).toHaveText('예시정밀(주)');
 });
 
@@ -37,9 +37,9 @@ test('en: UK company end to end', async ({ page }) => {
   for (const [k, v] of [['electricity', '850000'], ['natural-gas', '1200000'], ['diesel-mobile', '18000'], ['refrigerant-r-410a', '6']]) {
     const f = page.locator(`[data-act-input="${k}"]`); await f.fill(v); await f.press('Tab');
   }
-  await page.locator('[data-go="3"]').click();
+  await page.locator('[data-go="4"]').click();
   await expect(page.locator('.kpi').first()).toContainText('388');
-  await page.locator('[data-go="7"]').click();
+  await page.locator('[data-go="8"]').click();
   await expect(page.locator('.view')).toContainText('No curated support programmes');
 });
 
@@ -57,7 +57,7 @@ test('v1 work data is migrated', async ({ page }) => {
   await expect(page.locator('[data-m="0"][data-k="capex"]')).toHaveValue('300');
 });
 
-for (const [name, step] of [['start', 0], ['energy', 2], ['roadmap', 6], ['report', 8]] as const) {
+for (const [name, step] of [['start', 0], ['energy', 2], ['roadmap', 7], ['report', 9]] as const) {
   test(`accessibility: no serious violations on ${name}`, async ({ page }) => {
     await fresh(page, 'en');
     await page.getByRole('button', { name: 'See an example' }).click();

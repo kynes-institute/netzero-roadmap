@@ -1,0 +1,1540 @@
+{
+  "_note": "WRI Aqueduct 4.0 baseline water stress (bws), weighted by total gross water withdrawal (Tot), for the five countries of the tool. Province rows are GADM 3.6 units linked to bundled ADM1 units by name crosswalk.",
+  "provenance": {
+    "source": "WRI Aqueduct 4.0 country and provincial rankings (province_baseline, country_baseline)",
+    "url": "https://files.wri.org/aqueduct/aqueduct-4-0-country-rankings.zip",
+    "version": "Aqueduct 4.0 (Y2023M07D05); baseline 1979-2019",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Source: WRI Aqueduct, accessed on 2026-11-30. Kuzma, S. et al. (2023) Aqueduct 4.0: Updated decision-relevant global water risk indicators. Technical Note. Washington, DC: World Resources Institute. doi.org/10.46830/writn.23.00061",
+    "accessed": "2026-11-30",
+    "note": "Rows filtered to indicator_name = bws and weight = Tot; scores rounded to 4 decimals. Province units follow GADM 3.6 (geometry not bundled)."
+  },
+  "indicator": "bws",
+  "weight": "Tot",
+  "categories": [
+    {
+      "cat": 0,
+      "label": "Low (<10%)",
+      "range": "<10%"
+    },
+    {
+      "cat": 1,
+      "label": "Low - Medium (10-20%)",
+      "range": "10-20%"
+    },
+    {
+      "cat": 2,
+      "label": "Medium - High (20-40%)",
+      "range": "20-40%"
+    },
+    {
+      "cat": 3,
+      "label": "High (40-80%)",
+      "range": "40-80%"
+    },
+    {
+      "cat": 4,
+      "label": "Extremely High (>80%)",
+      "range": ">80%"
+    }
+  ],
+  "waterScarceCategories": [
+    3,
+    4
+  ],
+  "waterScarceRule": {
+    "text": "TNFD 핵심 지표 C3.0의 \"물 부족 지역\"은 이 도구에서 Aqueduct 기준 물 스트레스 범주 \"높음(40-80%)\" 또는 \"매우 높음(>80%)\"으로 판정합니다. TNFD 권고안 용어집의 물 스트레스 정의(UN-Water 25%·60%·75%)와 기준이 다르므로, 판정 기준을 보고서에 함께 적습니다.",
+    "textEn": "For TNFD core global metric C3.0, this tool treats a location as a \"water-scarce area\" when its Aqueduct baseline water stress category is High (40-80%) or Extremely High (>80%). The TNFD Recommendations glossary defines water stress with UN-Water thresholds (25%, 60%, 75%), which differ; the rule used is stated in the report.",
+    "refs": [
+      "WRI Aqueduct 4.0 rankings: category labels in the source files (Low <10%, Low-Medium 10-20%, Medium-High 20-40%, High 40-80%, Extremely High >80%)",
+      "TNFD Recommendations (October 2026), Annex 1 core global metric C3.0 (p. 101)",
+      "TNFD LEAP v2.0 (October 2026), Table 6: water physical risk, example indicator \"Location flagged as high water scarcity\"; reference dataset WRI Aqueduct",
+      "TNFD Recommendations (October 2026), Glossary: \"Water stress (areas of)\""
+    ]
+  },
+  "countries": {
+    "KR": {
+      "country": {
+        "gid": "KOR",
+        "name": "South Korea",
+        "score": 2.3812,
+        "cat": 2,
+        "label": "Medium - High (20-40%)"
+      },
+      "provinces": [
+        {
+          "gid": "KOR.1_1",
+          "name": "Busan",
+          "score": 2.0472,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-26",
+          "match": "normalised",
+          "nameKo": "부산광역시"
+        },
+        {
+          "gid": "KOR.2_1",
+          "name": "Chungcheongbuk-do",
+          "score": 2.7711,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-43",
+          "match": "normalised",
+          "nameKo": "충청북도"
+        },
+        {
+          "gid": "KOR.3_1",
+          "name": "Chungcheongnam-do",
+          "score": 2.4482,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-44",
+          "match": "normalised",
+          "nameKo": "충청남도"
+        },
+        {
+          "gid": "KOR.4_1",
+          "name": "Daegu",
+          "score": 2.4481,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-27",
+          "match": "normalised",
+          "nameKo": "대구광역시"
+        },
+        {
+          "gid": "KOR.5_1",
+          "name": "Daejeon",
+          "score": 3.038,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "KR-30",
+          "match": "normalised",
+          "nameKo": "대전광역시"
+        },
+        {
+          "gid": "KOR.6_1",
+          "name": "Gangwon-do",
+          "score": 2.2045,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-42",
+          "match": "normalised",
+          "nameKo": "강원특별자치도"
+        },
+        {
+          "gid": "KOR.7_1",
+          "name": "Gwangju",
+          "score": 2.9052,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-29",
+          "match": "normalised",
+          "nameKo": "광주광역시"
+        },
+        {
+          "gid": "KOR.8_1",
+          "name": "Gyeonggi-do",
+          "score": 2.0488,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-41",
+          "match": "normalised",
+          "nameKo": "경기도"
+        },
+        {
+          "gid": "KOR.9_1",
+          "name": "Gyeongsangbuk-do",
+          "score": 2.41,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-47",
+          "match": "normalised",
+          "nameKo": "경상북도"
+        },
+        {
+          "gid": "KOR.10_1",
+          "name": "Gyeongsangnam-do",
+          "score": 1.6555,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "KR-48",
+          "match": "normalised",
+          "nameKo": "경상남도"
+        },
+        {
+          "gid": "KOR.11_1",
+          "name": "Incheon",
+          "score": 2.1892,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-28",
+          "match": "normalised",
+          "nameKo": "인천광역시"
+        },
+        {
+          "gid": "KOR.12_1",
+          "name": "Jeju",
+          "score": 0.8089,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "KR-49",
+          "match": "normalised",
+          "nameKo": "제주특별자치도"
+        },
+        {
+          "gid": "KOR.13_1",
+          "name": "Jeollabuk-do",
+          "score": 3.1969,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "KR-45",
+          "match": "normalised",
+          "nameKo": "전북특별자치도"
+        },
+        {
+          "gid": "KOR.14_1",
+          "name": "Jeollanam-do",
+          "score": 2.9152,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-46",
+          "match": "normalised",
+          "nameKo": "전라남도"
+        },
+        {
+          "gid": "KOR.15_1",
+          "name": "Sejong",
+          "score": 3.038,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "KR-50",
+          "match": "normalised",
+          "nameKo": "세종특별자치시"
+        },
+        {
+          "gid": "KOR.16_1",
+          "name": "Seoul",
+          "score": 2.2292,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-11",
+          "match": "normalised",
+          "nameKo": "서울특별시"
+        },
+        {
+          "gid": "KOR.17_1",
+          "name": "Ulsan",
+          "score": 2.2338,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "KR-31",
+          "match": "normalised",
+          "nameKo": "울산광역시"
+        }
+      ],
+      "unmatchedAqueduct": [],
+      "unmatchedAdm1": []
+    },
+    "JP": {
+      "country": {
+        "gid": "JPN",
+        "name": "Japan",
+        "score": 1.9677,
+        "cat": 1,
+        "label": "Low - Medium (10-20%)"
+      },
+      "provinces": [
+        {
+          "gid": "JPN.1_1",
+          "name": "Aichi",
+          "score": 2.5035,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-23",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.2_1",
+          "name": "Akita",
+          "score": 1.954,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-05",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.3_1",
+          "name": "Aomori",
+          "score": 1.9539,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-02",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.4_1",
+          "name": "Chiba",
+          "score": 2.7144,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-12",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.5_1",
+          "name": "Ehime",
+          "score": 1.3613,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-38",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.6_1",
+          "name": "Fukui",
+          "score": 1.9981,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-18",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.7_1",
+          "name": "Fukuoka",
+          "score": 1.6927,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-40",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.8_1",
+          "name": "Fukushima",
+          "score": 1.7946,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-07",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.9_1",
+          "name": "Gifu",
+          "score": 1.2482,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-21",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.10_1",
+          "name": "Gunma",
+          "score": 2.9784,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-10",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.11_1",
+          "name": "Hiroshima",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-34",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.12_1",
+          "name": "Hokkaido",
+          "score": 0.8314,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "JP-01",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.13_1",
+          "name": "HyÅgo",
+          "score": 2.1101,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-28",
+          "match": "manual",
+          "matchNote": "Aqueduct name is mis-encoded (UTF-8 \"ō\" read as Latin-1); matched by GADM gid",
+          "nameDisplay": "Hyōgo"
+        },
+        {
+          "gid": "JPN.14_1",
+          "name": "Ibaraki",
+          "score": 2.5447,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-08",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.15_1",
+          "name": "Ishikawa",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-17",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.16_1",
+          "name": "Iwate",
+          "score": 2.1338,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-03",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.17_1",
+          "name": "Kagawa",
+          "score": 1.3554,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-37",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.18_1",
+          "name": "Kagoshima",
+          "score": 0.5201,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "JP-46",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.19_1",
+          "name": "Kanagawa",
+          "score": 2.5862,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-14",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.20_1",
+          "name": "Kochi",
+          "score": 1.3547,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-39",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.21_1",
+          "name": "Kumamoto",
+          "score": 1.0184,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-43",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.22_1",
+          "name": "Kyoto",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-26",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.23_1",
+          "name": "Mie",
+          "score": 1.6014,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-24",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.24_1",
+          "name": "Miyagi",
+          "score": 1.8926,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-04",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.25_1",
+          "name": "Miyazaki",
+          "score": 1.1322,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-45",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.26_1",
+          "name": "Nagano",
+          "score": 1.7979,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-20",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.27_1",
+          "name": "Naoasaki",
+          "score": 1.7505,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-42",
+          "match": "manual",
+          "matchNote": "Aqueduct name is misspelt (Nagasaki)",
+          "nameDisplay": "Nagasaki"
+        },
+        {
+          "gid": "JPN.28_1",
+          "name": "Nara",
+          "score": 1.992,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-29",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.29_1",
+          "name": "Niigata",
+          "score": 1.8423,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-15",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.30_1",
+          "name": "Oita",
+          "score": 1.7788,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-44",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.31_1",
+          "name": "Okayama",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-33",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.32_1",
+          "name": "Okinawa",
+          "score": 0,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "JP-47",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.33_1",
+          "name": "Osaka",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-27",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.34_1",
+          "name": "Saga",
+          "score": 1.7188,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-41",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.35_1",
+          "name": "Saitama",
+          "score": 2.6639,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-11",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.36_1",
+          "name": "Shiga",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-25",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.37_1",
+          "name": "Shimane",
+          "score": 1.9724,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-32",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.38_1",
+          "name": "Shizuoka",
+          "score": 2.584,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-22",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.39_1",
+          "name": "Tochigi",
+          "score": 2.6068,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-09",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.40_1",
+          "name": "Tokushima",
+          "score": 1.3547,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-36",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.41_1",
+          "name": "Tokyo",
+          "score": 2.5862,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-13",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.42_1",
+          "name": "Tottori",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-31",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.43_1",
+          "name": "Toyama",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-16",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.44_1",
+          "name": "Wakayama",
+          "score": 1.9821,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-30",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.45_1",
+          "name": "Yamagata",
+          "score": 1.9539,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-06",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.46_1",
+          "name": "Yamaguchi",
+          "score": 1.9988,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "JP-35",
+          "match": "normalised"
+        },
+        {
+          "gid": "JPN.47_1",
+          "name": "Yamanashi",
+          "score": 2.5862,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "JP-19",
+          "match": "normalised"
+        }
+      ],
+      "unmatchedAqueduct": [],
+      "unmatchedAdm1": []
+    },
+    "CN": {
+      "country": {
+        "gid": "CHN",
+        "name": "China",
+        "score": 2.8003,
+        "cat": 2,
+        "label": "Medium - High (20-40%)"
+      },
+      "provinces": [
+        {
+          "gid": "CHN.1_1",
+          "name": "Anhui",
+          "score": 2.2264,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B75549295130005",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.2_1",
+          "name": "Beijing",
+          "score": 4.4374,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B17418114845297",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.3_1",
+          "name": "Chongqing",
+          "score": 1.2077,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B97743196909507",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.4_1",
+          "name": "Fujian",
+          "score": 2.2332,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B30737817496648",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.5_1",
+          "name": "Gansu",
+          "score": 3.3769,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B11053367304830",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.6_1",
+          "name": "Guangdong",
+          "score": 1.2133,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B38891657012300",
+          "match": "manual",
+          "matchNote": "geoBoundaries labels Guangdong Province as \"Guangzhou Province\""
+        },
+        {
+          "gid": "CHN.7_1",
+          "name": "Guangxi",
+          "score": 1.1896,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B59914390554750",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.8_1",
+          "name": "Guizhou",
+          "score": 1.3566,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B78583622565599",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.9_1",
+          "name": "Hainan",
+          "score": 2.636,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B67556328368055",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.10_1",
+          "name": "Hebei",
+          "score": 4.7386,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B58229551045164",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.11_1",
+          "name": "Heilongjiang",
+          "score": 1.9311,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B55920014778896",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.12_1",
+          "name": "Henan",
+          "score": 4.0901,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B96917371447908",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.13_1",
+          "name": "Hubei",
+          "score": 1.5327,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B41908353419915",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.14_1",
+          "name": "Hunan",
+          "score": 1.4587,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B64987462919315",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.15_1",
+          "name": "Jiangsu",
+          "score": 2.5569,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B64367354813847",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.16_1",
+          "name": "Jiangxi",
+          "score": 1.8064,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B87813050901813",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.17_1",
+          "name": "Jilin",
+          "score": 2.829,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B3982601277390",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.18_1",
+          "name": "Liaoning",
+          "score": 3.7151,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B26929678147954",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.19_1",
+          "name": "Nei Mongol",
+          "score": 4.6205,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B95381459098578",
+          "match": "manual",
+          "matchNote": "romanisation (Nei Mongol = Inner Mongolia)"
+        },
+        {
+          "gid": "CHN.20_1",
+          "name": "Ningxia Hui",
+          "score": 3.6977,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B64666899633249",
+          "match": "manual",
+          "matchNote": "geoBoundaries name repeats \"Ningxia\""
+        },
+        {
+          "gid": "CHN.21_1",
+          "name": "Qinghai",
+          "score": 1.6226,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B46172434476792",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.22_1",
+          "name": "Shaanxi",
+          "score": 2.896,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B62959128536432",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.23_1",
+          "name": "Shandong",
+          "score": 4.4892,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B58995436924100",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.24_1",
+          "name": "Shanghai",
+          "score": 3.451,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B32591653033375",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.25_1",
+          "name": "Shanxi",
+          "score": 3.8265,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B34303967365755",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.26_1",
+          "name": "Sichuan",
+          "score": 3.0047,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "43563684B14397599951889",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.27_1",
+          "name": "Tianjin",
+          "score": 4.1414,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B84701301190484",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.28_1",
+          "name": "Xinjiang Uygur",
+          "score": 4.4075,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "43563684B50492231896073",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.29_1",
+          "name": "Xizang",
+          "score": 0.39,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "43563684B19802372559419",
+          "match": "manual",
+          "matchNote": "romanisation (Xizang = Tibet)"
+        },
+        {
+          "gid": "CHN.30_1",
+          "name": "Yunnan",
+          "score": 1.6313,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "43563684B84540832148656",
+          "match": "normalised"
+        },
+        {
+          "gid": "CHN.31_1",
+          "name": "Zhejiang",
+          "score": 2.7825,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "43563684B73528730180553",
+          "match": "normalised"
+        }
+      ],
+      "unmatchedAqueduct": [],
+      "unmatchedAdm1": [
+        {
+          "iso": "43563684B32372453033755",
+          "name": "Taiwan Province",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "43563684B69230098435171",
+          "name": "Hong Kong Special Administrative Region",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "43563684B97104103456250",
+          "name": "Macau Special Administrative Region",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        }
+      ]
+    },
+    "UK": {
+      "country": {
+        "gid": "GBR",
+        "name": "United Kingdom",
+        "score": 1.298,
+        "cat": 1,
+        "label": "Low - Medium (10-20%)"
+      },
+      "provinces": [
+        {
+          "gid": "GBR.1_1",
+          "name": "England",
+          "score": 1.6092,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "GB-ENG",
+          "match": "normalised"
+        },
+        {
+          "gid": "GBR.2_1",
+          "name": "Northern Ireland",
+          "score": 0.6825,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "GB-NIR",
+          "match": "normalised"
+        },
+        {
+          "gid": "GBR.3_1",
+          "name": "Scotland",
+          "score": 0.0927,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "GB-SCT",
+          "match": "normalised"
+        },
+        {
+          "gid": "GBR.4_1",
+          "name": "Wales",
+          "score": 0.151,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "GB-WLS",
+          "match": "normalised"
+        }
+      ],
+      "unmatchedAqueduct": [],
+      "unmatchedAdm1": []
+    },
+    "US": {
+      "country": {
+        "gid": "USA",
+        "name": "United States",
+        "score": 2.6044,
+        "cat": 2,
+        "label": "Medium - High (20-40%)"
+      },
+      "provinces": [
+        {
+          "gid": "USA.1_1",
+          "name": "Alabama",
+          "score": 1.4691,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-AL",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.2_1",
+          "name": "Alaska",
+          "score": 1.4861,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-AK",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.3_1",
+          "name": "Arizona",
+          "score": 4.3921,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-AZ",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.4_1",
+          "name": "Arkansas",
+          "score": 2.6186,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-AR",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.5_1",
+          "name": "California",
+          "score": 4.0256,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-CA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.6_1",
+          "name": "Colorado",
+          "score": 4.2812,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-CO",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.7_1",
+          "name": "Connecticut",
+          "score": 0.9082,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "US-CT",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.8_1",
+          "name": "Delaware",
+          "score": 3.3463,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-DE",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.9_1",
+          "name": "District of Columbia",
+          "score": 0.7011,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "US-DC",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.10_1",
+          "name": "Florida",
+          "score": 3.0982,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-FL",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.11_1",
+          "name": "Georgia",
+          "score": 2.2197,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-GA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.12_1",
+          "name": "Hawaii",
+          "score": -9999,
+          "cat": -9999,
+          "label": "NoData",
+          "iso": "US-HI",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.13_1",
+          "name": "Idaho",
+          "score": 4.0089,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-ID",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.14_1",
+          "name": "Illinois",
+          "score": 2.4029,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-IL",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.15_1",
+          "name": "Indiana",
+          "score": 2.0009,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-IN",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.16_1",
+          "name": "Iowa",
+          "score": 1.0824,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-IA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.17_1",
+          "name": "Kansas",
+          "score": 3.6251,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-KS",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.18_1",
+          "name": "Kentucky",
+          "score": 1.3258,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-KY",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.19_1",
+          "name": "Louisiana",
+          "score": 1.4447,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-LA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.20_1",
+          "name": "Maine",
+          "score": 0.2097,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "US-ME",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.21_1",
+          "name": "Maryland",
+          "score": 1.576,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-MD",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.22_1",
+          "name": "Massachusetts",
+          "score": 1.8867,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-MA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.23_1",
+          "name": "Michigan",
+          "score": 1.1293,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-MI",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.24_1",
+          "name": "Minnesota",
+          "score": 2.2657,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-MN",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.25_1",
+          "name": "Mississippi",
+          "score": 1.1164,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-MS",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.26_1",
+          "name": "Missouri",
+          "score": 1.4326,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-MO",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.27_1",
+          "name": "Montana",
+          "score": 2.6992,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-MT",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.28_1",
+          "name": "Nebraska",
+          "score": 4.1587,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-NE",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.29_1",
+          "name": "Nevada",
+          "score": 3.5696,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-NV",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.30_1",
+          "name": "New Hampshire",
+          "score": 1.3736,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-NH",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.31_1",
+          "name": "New Jersey",
+          "score": 2.4752,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-NJ",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.32_1",
+          "name": "New Mexico",
+          "score": 4.3249,
+          "cat": 4,
+          "label": "Extremely High (>80%)",
+          "iso": "US-NM",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.33_1",
+          "name": "New York",
+          "score": 1.2242,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-NY",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.34_1",
+          "name": "North Carolina",
+          "score": 3.1907,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-NC",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.35_1",
+          "name": "North Dakota",
+          "score": 1.2685,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-ND",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.36_1",
+          "name": "Ohio",
+          "score": 1.5619,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-OH",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.37_1",
+          "name": "Oklahoma",
+          "score": 1.789,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-OK",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.38_1",
+          "name": "Oregon",
+          "score": 1.6034,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-OR",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.39_1",
+          "name": "Pennsylvania",
+          "score": 1.6472,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-PA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.40_1",
+          "name": "Rhode Island",
+          "score": 2.1884,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-RI",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.41_1",
+          "name": "South Carolina",
+          "score": 2.7144,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-SC",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.42_1",
+          "name": "South Dakota",
+          "score": 1.5626,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-SD",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.43_1",
+          "name": "Tennessee",
+          "score": 1.4229,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-TN",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.44_1",
+          "name": "Texas",
+          "score": 3.3297,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-TX",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.45_1",
+          "name": "Utah",
+          "score": 3.1659,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-UT",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.46_1",
+          "name": "Vermont",
+          "score": 0.4554,
+          "cat": 0,
+          "label": "Low (<10%)",
+          "iso": "US-VT",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.47_1",
+          "name": "Virginia",
+          "score": 2.5624,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-VA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.48_1",
+          "name": "Washington",
+          "score": 1.2032,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-WA",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.49_1",
+          "name": "West Virginia",
+          "score": 1.4675,
+          "cat": 1,
+          "label": "Low - Medium (10-20%)",
+          "iso": "US-WV",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.50_1",
+          "name": "Wisconsin",
+          "score": 2.6928,
+          "cat": 2,
+          "label": "Medium - High (20-40%)",
+          "iso": "US-WI",
+          "match": "normalised"
+        },
+        {
+          "gid": "USA.51_1",
+          "name": "Wyoming",
+          "score": 3.7654,
+          "cat": 3,
+          "label": "High (40-80%)",
+          "iso": "US-WY",
+          "match": "normalised"
+        }
+      ],
+      "unmatchedAqueduct": [],
+      "unmatchedAdm1": [
+        {
+          "iso": "US-AS",
+          "name": "American Samoa",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "US-GU",
+          "name": "Guam",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "US-MP",
+          "name": "Commonwealth of the Northern Mariana Islands",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "US-PR",
+          "name": "Puerto Rico",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        },
+        {
+          "iso": "US-VI",
+          "name": "United States Virgin Islands",
+          "reason": "no Aqueduct 4.0 province row (GADM 3.6 treats it as a separate country or does not list it); country value is not substituted automatically"
+        }
+      ]
+    }
+  }
+}

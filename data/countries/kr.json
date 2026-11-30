@@ -1,13 +1,18 @@
 {
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Numeric fields are unit conversions (metric prefixes; US therm = 0.1 mmBtu by definition of the therm as 100,000 Btu) and display multipliers, not emission factors; factors and their sources are in the factor file.",
   "id": "KR",
   "name": "대한민국",
   "nameEn": "South Korea",
+  "nameJa": "韓国",
+  "nameZh": "韩国",
   "currency": "KRW",
   "locale": "ko-KR",
   "money": {
     "mult": 10000,
     "ko": "만원",
-    "en": "×10k KRW"
+    "en": "×10k KRW",
+    "ja": "万ウォン",
+    "zh": "万韩元"
   },
   "factorFile": "factors.kr.json",
   "defaultProfile": "kr-ets4-sar",
@@ -24,6 +29,14 @@
       "en": [
         "Electricity",
         "Sum of 12 months of metered consumption on KEPCO bills."
+      ],
+      "ja": [
+        "電力使用量",
+        "韓国電力公社（KEPCO）の電気料金請求書に記載の「使用電力量」を12か月分合算します。"
+      ],
+      "zh": [
+        "用电量",
+        "将韩国电力公社（KEPCO）电费账单上的“用电量”按12个月合计。"
       ]
     },
     {
@@ -37,6 +50,14 @@
       "en": [
         "City gas",
         "Sum of 12 months of volume (m³) on gas bills."
+      ],
+      "ja": [
+        "都市ガス使用量",
+        "都市ガス請求書に記載の「使用量（㎥）」を12か月分合算します。"
+      ],
+      "zh": [
+        "城市燃气用量",
+        "将城市燃气账单上的“用量（㎥）”按12个月合计。"
       ]
     },
     {
@@ -50,6 +71,14 @@
       "en": [
         "Diesel (boilers, generators)",
         "Fuel purchases used in stationary equipment."
+      ],
+      "ja": [
+        "軽油（ボイラー・発電機）",
+        "燃料購入記録のうち、設備の燃料として使用した量です。"
+      ],
+      "zh": [
+        "柴油（锅炉、发电机）",
+        "燃料采购记录中用作设备燃料的数量。"
       ]
     },
     {
@@ -63,6 +92,14 @@
       "en": [
         "Diesel (vehicles, forklifts)",
         "Diesel volumes from fuel-card statements."
+      ],
+      "ja": [
+        "軽油（車両・フォークリフト）",
+        "給油カード・法人カードの利用明細に記載の軽油給油量です。"
+      ],
+      "zh": [
+        "柴油（车辆、叉车）",
+        "加油卡及公司卡明细中的柴油加注量。"
       ]
     },
     {
@@ -76,6 +113,14 @@
       "en": [
         "Gasoline (vehicles)",
         "Gasoline for company vehicles."
+      ],
+      "ja": [
+        "ガソリン（車両）",
+        "業務用車両のガソリン給油量です。"
+      ],
+      "zh": [
+        "汽油（车辆）",
+        "公务车辆的汽油加注量。"
       ]
     },
     {
@@ -89,6 +134,14 @@
       "en": [
         "LPG propane (equipment)",
         "Delivered quantities on supplier invoices."
+      ],
+      "ja": [
+        "LPGプロパン（設備）",
+        "LPG供給業者の取引明細書に記載の充填量です。"
+      ],
+      "zh": [
+        "LPG丙烷（设备）",
+        "LPG供应商交易明细单上的充装量。"
       ]
     },
     {
@@ -102,6 +155,14 @@
       "en": [
         "Kerosene (equipment)",
         "Kerosene for heating or drying equipment."
+      ],
+      "ja": [
+        "灯油（設備）",
+        "暖房・乾燥設備用の灯油購入量です。"
+      ],
+      "zh": [
+        "煤油（设备）",
+        "供暖及烘干设备用煤油的采购量。"
       ]
     },
     {
@@ -115,6 +176,14 @@
       "en": [
         "Refrigerant R-410A top-up",
         "Refrigerant recharged, from service records."
+      ],
+      "ja": [
+        "冷媒R-410A補充量",
+        "空調機・冷凍機の点検業者が発行する作業確認書に記載の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-410A补充量",
+        "空调及制冷机维保单位作业确认单上的制冷剂充注量。"
       ]
     },
     {
@@ -128,6 +197,14 @@
       "en": [
         "Refrigerant R-134a top-up",
         "Refrigerant recharged in refrigeration equipment."
+      ],
+      "ja": [
+        "冷媒R-134a補充量",
+        "冷凍・冷蔵設備の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-134a补充量",
+        "冷冻冷藏设备的制冷剂充注量。"
       ]
     }
   ],

@@ -3,3 +3,101 @@ Copyright 2026 KYNES Institute (카인즈연구소)
 
 Emission factor data in data/factors.kr.json is from korea-ghg-factors (CC BY 4.0),
 compiled from Korean official publications listed in that dataset.
+
+Net calorific values in data/energy-content.json (Korea) are from 에너지법 시행규칙 [별표]
+에너지열량 환산기준 (Korean statute; not protected by copyright under Article 7 of the
+Korean Copyright Act). US heat contents are from the U.S. EPA GHG Emission Factors Hub 2025
+and the Btu conversion from NIST SP 811 (U.S. federal government works, public domain).
+
+UK factors in data/factors.uk.json: contains public sector information licensed under the
+Open Government Licence v3.0 (DESNZ GHG Conversion Factors 2026).
+
+Scope 3 data in data/scope3.json:
+- UK factors: contains public sector information licensed under the Open Government Licence
+  v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ, flat file v1.2,
+  and the 2026 methodology paper).
+- US factors: U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors
+  Hub) 2025, Tables 8-10 (U.S. federal government work, public domain).
+- Category descriptions are short summaries written for this project with reference to the
+  GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard (2011),
+  Tables 5.4 and 6.1; no text or tables of the GHG Protocol are reproduced.
+
+Japan factors in data/factors.jp.json: 出典：環境省「算定・報告・公表制度における算定方法・排出係数一覧」、
+環境省・経済産業省「電気事業者別排出係数一覧（令和8年提出用）」「ガス事業者別排出係数一覧（令和8年提出用）」
+(https://policies.env.go.jp/earth/ghg-santeikohyo/calc.html) を加工して作成 (KYNES Institute).
+Used under 公共データ利用規約（第1.0版）(Public Data License 1.0), which the Digital Agency states is
+compatible with CC BY 4.0 (https://www.digital.go.jp/resources/open_data/public_data_license_v1.0;
+Ministry of the Environment terms: https://www.env.go.jp/mail.html). Fuel factors are calculated
+by this project from Annex 1 and Annex 2 of that list; the R-410A value is calculated from the
+scheme's GWPs and the blend composition.
+
+China factors in data/factors.cn.json (status: partial): electricity factor from 生态环境部、国家统计局
+公告2025年第47号《关于发布2023年电力二氧化碳排放因子的公告》; fuel factors calculated by this project
+from 《工业其他行业企业温室气体排放核算方法与报告指南（试行）》附录二 表2.1 (国家发展改革委办公厅
+发改办气候〔2015〕1722号). No open-data licence was found for these publications; the Ministry of
+Ecology and Environment website statement (https://www.mee.gov.cn/home/wzsm/) restricts verbatim
+commercial reprinting of site content. Only individual numeric values are included, with
+attribution; the documents themselves are not redistributed.
+
+Japanese and Chinese interface text and data labels were translated for this project.
+
+Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for the full list):
+- WRI Aqueduct 4.0 country and provincial rankings, baseline water stress (bws, Tot):
+  "Source: WRI Aqueduct, accessed on 2026-11-30." Kuzma, S. et al. (2023) Aqueduct 4.0: Updated
+  decision-relevant global water risk indicators. World Resources Institute. doi.org/10.46830/writn.23.00061.
+  Licensed CC BY 4.0. Attribute rows only; filtered to five countries and rounded to 4 decimals.
+  Province units follow GADM 3.6; no GADM geometry is included.
+- geoBoundaries gbOpen (Runfola, D. et al. (2020) geoBoundaries: A global database of political
+  administrative boundaries. PLoS ONE 15(4): e0231866), simplified further by this project:
+  KOR ADM0/ADM1 (Natural Earth, public domain); JPN ADM0 (MLIT National Land Numerical Information,
+  CC BY 4.0); CHN ADM0/ADM1 (geoBoundaries, Wikimedia Commons, public domain); GBR ADM0/ADM1
+  (Eurostat, CC BY 4.0); USA ADM0/ADM1 (US Census Bureau, public domain). JPN ADM1 (OpenStreetMap,
+  ODbL 1.0) is not included.
+- data/nature/protected/kr-knps.json: 국립공원공단 국립공원 공원경계 (공공데이터포털 15017313, 이용허락범위 제한 없음). 출처: 국립공원공단.
+  Rings rebuilt and simplified by KYNES Institute. The source states that the data have no legal
+  effect on park boundaries and are for reference only.
+- data/nature/protected/gb-ne.json: Natural England open data (England only): Sites of Special Scientific
+  Interest, National Nature Reserves, Special Areas of Conservation, Special Protection Areas, National Parks
+  and Areas of Outstanding Natural Beauty. "© Natural England copyright. Contains Ordnance Survey data
+  © Crown copyright and database right 2024." Contains public sector information licensed under the Open
+  Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+  Merged by site code and simplified by KYNES Institute.
+- data/nature/protected/us-padus.json: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), Protected
+  Areas Database of the United States (PAD-US), web service "PAD-US Protection Status by GAP Status Code"
+  (data last edited 2025-06-10). Public domain (U.S. Government work). Subset (GAP Status 1–2, at least
+  1,000 acres) and simplified by KYNES Institute.
+- data/nature/protected/jp-a10.json: 出典：「国土数値情報（自然公園地域データ）」（国土交通省）
+  2015年度（平成27年度）版（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html）を加工して作成.
+  Source: National Land Numerical Information (Natural Park Areas, 2015 edition), Ministry of Land,
+  Infrastructure, Transport and Tourism, Japan, CC BY 4.0. Okayama Prefecture data are not included
+  (the 2015 edition licenses them for non-commercial use only). Merged by prefecture and zone type and
+  simplified by KYNES Institute.
+- test/fixtures/encore-synthetic: synthetic test files, not ENCORE data (ratings invented). The ecosystem
+  service names in the column headers are ENCORE material (CC BY-SA 4.0, ENCORE Partners).
+- ISIC Rev.4 section and division titles from Eurostat (2008) NACE Rev. 2, KS-RA-07-015-EN
+  (© European Communities, 2008; re-use authorised provided the source is acknowledged).
+  Korean titles translated by KYNES Institute.
+- TNFD LEAP v2.0 (October 2026) Table 7 impact-driver category names; TNFD sector guidance links.
+  Taskforce on Nature-related Financial Disclosures, CC BY 4.0.
+- data/nature/tnfd-framework.json and data/nature/tnfd-core-metrics.json: risk and opportunity category
+  definitions, the 14 recommended disclosures, Annex 1 core global metric text, and LEAP v2.0 section and
+  page references, quoted from TNFD, Recommendations of the Taskforce on Nature-related Financial
+  Disclosures (October 2026) and LEAP approach v2.0 (October 2026), CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Korean translation and adaptation by KYNES Institute
+  (not an official translation). design/sample-nature.json is a fictional example.
+- data/nature/checklist-encore-services.json is licensed CC BY-SA 4.0 (ShareAlike), separately from the
+  rest of this repository: ENCORE Partners (Global Canopy, UNEP FI, and UNEP-WCMC) (2024). ENCORE:
+  Exploring Natural Capital Opportunities, Risks and Exposure. https://encorenature.org. Changes:
+  ecosystem service names only; Korean translation added. Terms: https://www.encorenature.org/en/legal.
+- ENCORE rating files are not included. Users may load their own ENCORE download into the browser;
+  ratings are shown with the CC BY-SA 4.0 attribution and a note of the changes made.
+- Not included (external links only): WDPA/WD-OECM (Protected Planet), Key Biodiversity Areas,
+  IBAT/STAR, IUCN Red List, GADM, NHM Biodiversity Intactness Index v2.1.1.
+
+Project-compiled reference files (KYNES Institute, Apache-2.0 with this repository):
+data/sbti-sme-criteria.json, data/target-rules.json, data/programs.kr.json, data/measures.kr.json,
+data/questionnaires/*.json, data/countries/*.json and data/nature/external-checks.json are compiled by
+this project. Numeric thresholds, rates and item references in them are facts cited from the documents
+named in each file (SBTi, CDP, EFRAG, KSSB, government notices); those documents remain subject to
+their own terms and are not redistributed. Numbers in data/countries/*.json are unit conversions and
+display multipliers, not emission factors.

@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeEmissions, computeTarget, buildPathway, simplePayback, cashflow, breakEvenYear } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, buildPathway, buildMilestonePathway, firstMeasureYear, invalidMeasureStartYears, checkMeasureStartYears, clampMeasureStartYears, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from '../src/core/index.ts';
 import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
 
 const F = JSON.parse(readFileSync(new URL('../data/factors.kr.json', import.meta.url), 'utf8'));
 const factors: EmissionFactor[] = F.profiles['kr-ets4-sar'].factors;
 const rules: TargetRule[] = JSON.parse(readFileSync(new URL('../data/target-rules.json', import.meta.url), 'utf8'));
-const sbti = rules[0];
+const sbti = rules.find((r) => r.id === 'sbti-sme-near-term-v1')!; // legacy Corporate Manual v2.1 option
 
 test('emissions: electricity uses the ETS-4 fixed factor', () => {
   const r = computeEmissions([{ factorId: 'electricity', amount: 1000 }], factors);
@@ -25,7 +25,10 @@ test('emissions: scope split, zero lines skipped, partial factors warned', () =>
   ], factors);
   assert.equal(r.lines.length, 3);
   assert.equal(r.scope2, 1454.08);
-  assert.ok(r.scope1 > 500 && r.scope1 < 600);
+  // 210 천Nm3 × 2.161852 = 453.989; 40 kL × 2.661299 = 106.452 (each line rounded to 3 decimals, then summed).
+  assert.deepEqual(r.lines.map((l) => l.tco2e), [1454.08, 453.989, 106.452]);
+  assert.equal(r.scope1, 560.441);
+  assert.equal(r.total, 2014.521);
   assert.deepEqual(r.warnings, ['diesel-mobile']);
 });
 
@@ -71,6 +74,41 @@ test('finance: payback with and without subsidy; no saving → null', () => {
   assert.equal(simplePayback(100, 50), 2);
   assert.equal(simplePayback(100, 50, 50), 1);
   assert.equal(simplePayback(100, 0), null);
+  assert.throws(() => simplePayback(100, 50, 120), /between 0 and 100/);
+  assert.throws(() => simplePayback(100, 50, -5), /between 0 and 100/);
+  assert.throws(() => cashflow(measures, 2026, 2030, 101), /between 0 and 100/);
+});
+
+test('measures: start year must be after the base year; pathway rejects earlier starts; clamp moves them to base year + 1', () => {
+  assert.equal(firstMeasureYear(2025), 2026);
+  const ms: Measure[] = [
+    { id: 'a', name: 'A', startYear: 2025, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+    { id: 'b', name: 'B', startYear: 2026, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+    { id: 'c', name: 'C', startYear: 2020.5, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+  ];
+  assert.deepEqual(invalidMeasureStartYears(2025, ms).map((m) => m.id), ['a', 'c']);
+  assert.throws(() => checkMeasureStartYears(2025, ms), /must be 2026 or later \(after the base year 2025\): A \(2025\), C \(2020\.5\)/);
+  assert.doesNotThrow(() => checkMeasureStartYears(2025, [ms[1]]));
+  assert.throws(() => buildMilestonePathway(2025, 1000, [{ year: 2030, emissions: 580 }], ms), /must be 2026 or later/);
+  const { measures: fixed, adjusted } = clampMeasureStartYears(2025, ms);
+  assert.deepEqual(fixed.map((m) => m.startYear), [2026, 2026, 2026]);
+  assert.deepEqual(adjusted.map((m) => m.id), ['a', 'c']);
+  assert.equal(ms[0].startYear, 2025, 'input is not mutated');
+  const same = clampMeasureStartYears(2025, [ms[1]]);
+  assert.equal(same.adjusted.length, 0);
+  assert.equal(buildMilestonePathway(2025, 1000, [{ year: 2030, emissions: 580 }], fixed).totalMeasureReductionT, 3);
+});
+
+test('finance: a measure started in or before the base year keeps its investment in the cash flow', () => {
+  const early: Measure[] = [{ id: 'e', name: 'early', startYear: 2025, reductionT: 10, capex: 100, annualSaving: 40, origin: 'user' }];
+  assert.equal(cashflowStartYear(2025, early), 2025);
+  assert.equal(cashflowStartYear(2025, []), 2026);
+  assert.equal(cashflowStartYear(2025, [{ startYear: 2028 }]), 2026);
+  const cf = cashflow(early, cashflowStartYear(2025, early), 2030);
+  assert.deepEqual(cf.map((p) => p.cumulative), [-100, -60, -20, 20, 60, 100]);
+  assert.equal(breakEvenYear(cf), 2028);
+  // Starting the table after the base year would drop the investment and show no break-even at all.
+  assert.equal(breakEvenYear(cashflow(early, 2026, 2030)), null);
 });
 
 test('finance: cumulative cash flow and break-even year', () => {
