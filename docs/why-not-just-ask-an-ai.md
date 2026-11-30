@@ -1,6 +1,6 @@
 # Why not just ask ChatGPT or Claude?
 
-[한국어](why-not-just-ask-an-ai.ko.md)
+[한국어](why-not-just-ask-an-ai.ko.md) · [日本語](why-not-just-ask-an-ai.ja.md) · [中文](why-not-just-ask-an-ai.zh.md)
 
 General-purpose AI assistants are useful for explaining a standard, structuring a method note or drafting the text of a customer reply. They are not designed to produce emission numbers that a customer, verifier or disclosure standard can trace and reproduce. This tool is meant to be used alongside them: **use an AI for wording; take the numbers from a sourced, deterministic calculation.**
 
@@ -24,7 +24,7 @@ The evidence below was collected in November 2026. Vendor-authored benchmarks an
 
 ## Limits of this tool
 
-Scope 1·2 only. Scope 2 is reported location-based and market-based; the market-based figure counts only contractual instruments the user enters and confirms against the Scope 2 Quality Criteria. Fuel energy in MWh uses official calorific values for Korea (Energy Act enforcement rule annex) and the US (EPA Hub Table 1); UK liquid fuels stay not calculated. The SBTi SME pre-check is indicative and does not replace SBTi validation. CDP SME question numbers come from CDP's 2026 Bite-Sized Guidance; methodology, exclusions and breakdown by business activity have no number there and are shown as topic names.
+Scope 1·2 and selected Scope 3 categories (activity-based with sourced factors; spend-based only with a factor the user supplies). Scope 2 is reported location-based and market-based; the market-based figure counts only contractual instruments the user enters and confirms against the Scope 2 Quality Criteria. Fuel energy in MWh uses official calorific values for Korea (Energy Act enforcement rule annex) and the US (EPA Hub Table 1); UK liquid fuels, Japan and China stay not calculated. The SBTi SME pre-check is indicative and does not replace SBTi validation. CDP SME question numbers come from CDP's 2026 Bite-Sized Guidance; methodology, exclusions and breakdown by business activity have no number there and are shown as topic names.
 
 ## Sources
 

@@ -2,6 +2,24 @@
 
 ## 0.4.0-dev — unreleased
 
+### Round 4 (2026-11-30): Japan and China country packs; Japanese and Chinese interface
+- **Japan pack** (`data/countries/jp.json`, `data/factors.jp.json`, JPY). Sources downloaded and checked value by value:
+  - MOE 算定・報告・公表制度「算定方法・排出係数一覧」(ichiran_2025r): fuels calculated as Annex 1 heat value × Annex 2 carbon factor × 44/12 (diesel, gasoline, kerosene, heavy fuel oil A, LPG); CO2 only, status `partial`. Values agree with the list's rounded reference table.
+  - MOE/METI 電気事業者別排出係数一覧, FY2026 submissions (FY2024 results, updated 2026-08-03): location-based default = 代替値 0.000416 t-CO2/kWh; second profile with 全国平均係数 0.000423. Supplier- and menu-specific factors are market-based and not bundled.
+  - MOE/METI ガス事業者別排出係数一覧 (2026-06-30): city gas 代替値 2.05 t-CO2/thousand m³.
+  - Refrigerants with the scheme's GWPs (Cabinet Order Art. 4, AR5): HFC-32 677, HFC-134a 1,300; R-410A 1,923.5 derived from the blend composition.
+  - Licence: 公共データ利用規約 第1.0版 (PDL1.0), stated on env.go.jp; the Digital Agency states PDL1.0 is compatible with CC BY 4.0. Attribution in NOTICE and the data file.
+  - No support-programme list (none verified in this round).
+- **China pack** (`cn`, CNY), status **partial** and shown as such on the company and energy steps and in the report:
+  - Electricity: MEE/NBS Notice No. 47 of 2025, 2023 national average 0.5306 kgCO2/kWh (location-based). Regional and provincial factors are not bundled; the notice's factor excluding market-traded non-fossil electricity (0.6096) is described but not applied.
+  - Fuels: 工业其他行业企业温室气体排放核算方法与报告指南（试行）Appendix 2 Table 2.1 (NDRC 2015-1722): NCV × carbon content × oxidation × 44/12, CO2 only; inputs by mass. The table header says tC/GJ but the values are tC/TJ; 10⁻³ is applied and stated.
+  - No refrigerant factors. No open-data licence was found; numeric values only, with attribution.
+- Scope 3: UK DESNZ factors selectable as labelled proxies for JP and CN, as for KR; fuel-based Scope 3 uses each pack's mobile fuel factors.
+- **Japanese and Simplified Chinese interface** (`app/i18n.ja.ts`, `app/i18n.zh.ts`): every string translated; language switcher KO/EN/JA/ZH; the browser language is read locally on first visit (zh-* → Simplified Chinese). Report, Excel sheet names and headers, CSV and verification-package labels follow the interface language. Data labels gained `labelJa`/`labelZh` (and `nameJa`, `descriptionJa`, `sheetJa`… ) in Scope 3, target rules, measure templates, SBTi criteria, questionnaires, factor sets and country inputs; notes fall back to English.
+- Chart labels (aria) localised; currency units and chart scales per country and language.
+- README.ja.md, README.zh.md, docs/why-not-just-ask-an-ai in Japanese and Chinese; `docs/add-a-country.md` updated (sources, licence check, four-language labels, `packStatus`).
+- CLI accepts `JP` and `CN`.
+
 ### Round 3 (2026-11-30): Scope 3 screening and activity-based categories
 - New step 3 "Scope 3": relevance screening for all 15 categories of the GHG Protocol Corporate Value Chain (Scope 3) Standard (descriptions summarised from Table 5.4; criteria from Table 6.1), with relevant / not relevant / not screened and a reason per category. No numeric defaults.
 - Activity-based calculation (`data/scope3.json`, `src/core/scope3.ts`) with factors traced to the source row or table:

@@ -7,7 +7,7 @@
 [![ci](https://github.com/kynes-institute/netzero-roadmap/actions/workflows/ci.yml/badge.svg)](https://github.com/kynes-institute/netzero-roadmap/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**[Try it →](https://kynes.institute/tools/roadmap/)** · [한국어](README.ko.md) · [Methodology](docs/methodology.md) · [Roadmap](ROADMAP.md)
+**[Try it →](https://kynes.institute/tools/roadmap/)** · [한국어](README.ko.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [Methodology](docs/methodology.md) · [Roadmap](ROADMAP.md)
 
 <p align="center"><img src="docs/demo.gif" alt="Demo: sample company from emissions to roadmap and report" width="820"></p>
 
@@ -29,7 +29,7 @@ Large companies now ask their suppliers for emissions data and science-based tar
 - **Questionnaire exports**: one set of inputs fills a generic supplier template, EFRAG VSME B3, KSSB No. 2 GHG metrics and CDP SME climate fields; fields the tool does not compute are marked "not calculated"
 - **SBTi SME pre-check** against the SME FAQs v6.2 and Target Validation Checklist v4.1 (met / not met / to check, with clause references)
 - **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, calculation-basis CSV, verification package, JSON work file
-- **Korean and English** interface; works offline once loaded
+- **Korean, English, Japanese and Simplified Chinese** interface (browser language detected locally on first visit); exports follow the interface language; works offline once loaded
 
 ## Countries and data
 
@@ -38,6 +38,8 @@ Large companies now ask their suppliers for emissions data and science-based tar
 | 🇰🇷 South Korea | [korea-ghg-factors](https://github.com/kynes-institute/korea-ghg-factors): national grid factor (K-ETS phase 4), Energy Act net calorific values, K-ETS guideline factors | CC BY 4.0 (compiled from official notices) |
 | 🇬🇧 United Kingdom | DESNZ GHG conversion factors 2026 (v1.2) | Open Government Licence v3.0 |
 | 🇺🇸 United States | EPA GHG Emission Factors Hub 2025, eGRID2023 | Public domain (US federal work) |
+| 🇯🇵 Japan | MOE reporting scheme factor list (fuels: Annex 1 × Annex 2 × 44/12, CO2 only); MOE/METI electricity supplier list for FY2026 submissions (FY2024 results): default value 0.000416 t-CO2/kWh, national average 0.000423 as an alternative profile; city-gas default value 2.05 t-CO2/thousand m³; AR5 GWPs as in the scheme. Supplier- and menu-specific factors are market-based and not bundled | Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0) |
+| 🇨🇳 China (partial) | MEE/NBS Notice No. 47 of 2025: 2023 national average electricity factor 0.5306 kgCO2/kWh; fuels from the 2015 guideline for other industrial sectors, Appendix 2 Table 2.1 (CO2 only, inputs by mass); no refrigerant factors | No open-data licence found; numeric values only, with attribution; pack marked partial |
 
 Every factor carries its source URL, version and a status: **verified** (read from the primary source), **partial** (e.g. CO2 only) or **derived** (combined by this project from official components). The UI and the report show the status next to each number. **No unsourced defaults** are shipped — measure costs and savings are entered by the user.
 
