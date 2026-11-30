@@ -32,7 +32,7 @@ test('milestone pathway rejects bad inputs', () => {
 test('energy estimate: electricity saving with user price', () => {
   const e = estimateFromEnergy([{ factorId: 'electricity', delta: -380 }], factors, { electricity: 170_000 });
   assert.equal(e.reductionT, 172.672);
-  assert.equal(e.annualSavingKrw, 64_600_000);
+  assert.equal(e.annualSaving, 64_600_000);
   assert.deepEqual(e.missingPrices, []);
 });
 
@@ -40,7 +40,7 @@ test('energy estimate: fuel switch nets out added electricity; missing price →
   const e = estimateFromEnergy([{ factorId: 'city-gas', delta: -100 }, { factorId: 'electricity', delta: 300 }], factors, { electricity: 170_000 });
   const expected = 100 * factors.find((f) => f.id === 'city-gas')!.tco2ePerUnit - 300 * 0.4544;
   assert.ok(Math.abs(e.reductionT - expected) < 0.001);
-  assert.equal(e.annualSavingKrw, null);
+  assert.equal(e.annualSaving, null);
   assert.deepEqual(e.missingPrices, ['city-gas']);
 });
 
@@ -59,4 +59,30 @@ test('data: rules, programs and templates are well-formed and cited', () => {
   assert.equal(new Set(tpl.map((t) => t.id)).size, tpl.length);
   const known = new Set(factors.map((f) => f.id).concat(['refrigerant']));
   for (const t of tpl) for (const a of t.affects) assert.ok(known.has(a), `${t.id} → ${a}`);
+});
+
+test('country packs: every input has a factor with a source; units and statuses valid', () => {
+  for (const c of ['kr', 'uk', 'us']) {
+    const pack = read(`../data/countries/${c}.json`);
+    const F = read(`../data/${pack.factorFile}`);
+    const fs: EmissionFactor[] = F.profiles[pack.defaultProfile].factors;
+    for (const i of pack.inputs) {
+      const f = fs.find((x) => x.id === i.factorId);
+      assert.ok(f, `${c}: ${i.factorId}`);
+      assert.ok(f!.source.url.startsWith('https://'), `${c}: ${i.factorId} url`);
+      assert.ok(['verified', 'partial', 'derived'].includes(f!.status));
+      assert.ok(i.toFactor > 0 && i.ko.length === 2 && i.en.length === 2);
+    }
+    for (const h of pack.helper) assert.ok(pack.inputs.some((i: { factorId: string }) => i.factorId === h), `${c} helper ${h}`);
+  }
+});
+
+test('UK and US headline factors match the cited sources', () => {
+  const uk = read('../data/factors.uk.json').profiles['uk-desnz-2026'].factors as EmissionFactor[];
+  assert.equal(uk.find((f) => f.id === 'electricity')!.tco2ePerUnit, 0.13096);
+  assert.equal(uk.find((f) => f.id === 'natural-gas')!.tco2ePerUnit, 0.18231);
+  const us = read('../data/factors.us.json').profiles['us-epa-hub-2025'].factors as EmissionFactor[];
+  const e = (771.5 + 0.057 * 28 + 0.008 * 265) * 0.45359237 / 1000;
+  assert.ok(Math.abs(us.find((f) => f.id === 'electricity')!.tco2ePerUnit - e) < 1e-6);
+  assert.equal(us.find((f) => f.id === 'diesel-mobile')!.status, 'partial');
 });

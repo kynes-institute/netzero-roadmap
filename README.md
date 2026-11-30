@@ -1,90 +1,87 @@
-<p align="center"><img src="docs/social-preview.png" alt="KYNES 감축 로드맵" width="760"></p>
+<p align="center"><img src="docs/social-preview.png" alt="KYNES Net-Zero Roadmap" width="760"></p>
 
-# KYNES 감축 로드맵 (netzero-roadmap-kr)
+# KYNES Net-Zero Roadmap
 
-원청에서 감축목표와 배출량 자료를 요청받은 **중소·중견 협력사**를 위한 오픈소스 도구입니다. 전력·연료 고지서 수치로 Scope 1·2 배출량을 산정하고, SBTi 중소기업 트랙 기준의 감축목표와 연도별 이행 로드맵, 투자 회수기간, 활용 가능한 정부 지원사업을 한 번에 정리합니다.
+**Free, open-source tool for SME suppliers who are asked for emissions data and reduction targets.** Turn utility-bill figures into Scope 1·2 emissions, an SBTi SME target, a 2030/2050 roadmap with payback, and a report you can send to your customer — in the browser, with no login and no data leaving your device.
 
-[English](README.en.md) · [웹앱](https://kynes-institute.github.io/netzero-roadmap-kr/) · [계산 방법](docs/methodology.md) · [배출계수 데이터](https://github.com/kynes-institute/korea-ghg-factors)
+[![ci](https://github.com/kynes-institute/netzero-roadmap/actions/workflows/ci.yml/badge.svg)](https://github.com/kynes-institute/netzero-roadmap/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-## 특징
+**[Try it →](https://kynes.institute/tools/roadmap/)** · [한국어](README.ko.md) · [Methodology](docs/methodology.md) · [Roadmap](ROADMAP.md)
 
-- **로그인 없음, 서버 전송 없음.** 입력값은 브라우저 안에만 저장됩니다. 외부 분석·추적 코드를 쓰지 않습니다.
-- **출처가 붙은 계수.** 배출계수는 [korea-ghg-factors](https://github.com/kynes-institute/korea-ghg-factors)에서 가져오며, 화면과 보고서에 원 출처와 확인 상태를 표시합니다.
-- **출처 없는 기본값을 넣지 않음.** 감축수단의 감축량·투자비·절감액은 사용자가 현장 진단·견적 값으로 입력합니다.
-- **제출용 결과물.** A4 보고서(PDF 인쇄), 엑셀, 원청 제출용 CSV.
-- **2050 넷제로 경로.** 2030 단기 목표와 2050 장기 목표(SBTi 중소기업 넷제로 기준)를 한 그래프에서 비교합니다.
-- **계산 도우미.** 설비 진단에서 나온 에너지 절감량과 고지서 단가로 감축량과 절감액을 계산합니다.
-- **작업 파일.** 입력 내용을 JSON 파일로 저장하고 다른 PC에서 불러옵니다.
-- **계산 엔진 분리.** `src/core`는 의존성 없는 TypeScript 모듈이라 다른 도구에서도 가져다 쓸 수 있습니다(`npm run build:lib`).
+<p align="center"><img src="docs/demo.gif" alt="Demo: sample company from emissions to roadmap and report" width="820"></p>
 
-## 화면 흐름
+## Why
 
-회사·기준연도 → 에너지 사용량 → 배출 현황 → 목표 → 감축수단 → 로드맵(경로·현금흐름) → 지원사업 → 보고서
+Large companies now ask their suppliers for emissions data and science-based targets, but most small manufacturers have no carbon team. Commercial carbon platforms are priced for large firms, and spreadsheets hide where the numbers come from. This tool gives a supplier a credible first answer in an afternoon, with every factor traceable to an official source.
 
-| 배출 현황 | 이행 로드맵 |
-|---|---|
-| ![배출 현황](docs/screenshot-emissions.png) | ![이행 로드맵](docs/screenshot-roadmap.png) |
+## What it does
 
-화면 디자인은 Claude Design으로 작성했으며 원본은 [`design/claude-design-v1`](design/claude-design-v1)에 있습니다. 화면의 예시정밀(주)는 가상 기업이고 수치는 설명용 예시입니다.
+- **Scope 1·2 emissions** from bills (kWh, m³/therms, litres/gallons, kg of refrigerant)
+- **SBTi SME targets**: the near-term 2030 options (50% / 46% / 42% by base year) and the 2050 net-zero pathway (≥90%)
+- **Measures and payback**: plan measures by year; a helper converts energy savings and your tariffs into tCO2e and money saved
+- **Cumulative cash flow** with an optional subsidy rate
+- **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, JSON work file
+- **Korean and English** interface; works offline once loaded
 
-## 계산 엔진 사용
+## Countries and data
 
-```ts
-import { computeEmissions, computeTarget, buildPathway, cashflow } from './src/core/index.ts';
-import factors from './data/factors.kr.json' with { type: 'json' };
-import rules from './data/target-rules.json' with { type: 'json' };
+| Country | Factor set | Licence |
+|---|---|---|
+| 🇰🇷 South Korea | [korea-ghg-factors](https://github.com/kynes-institute/korea-ghg-factors): national grid factor (K-ETS phase 4), Energy Act net calorific values, K-ETS guideline factors | CC BY 4.0 (compiled from official notices) |
+| 🇬🇧 United Kingdom | DESNZ GHG conversion factors 2026 (v1.2) | Open Government Licence v3.0 |
+| 🇺🇸 United States | EPA GHG Emission Factors Hub 2025, eGRID2023 | Public domain (US federal work) |
 
-const f = factors.profiles['kr-ets4-sar'].factors;
-const base = computeEmissions([
-  { factorId: 'electricity', amount: 3200 },   // MWh
-  { factorId: 'city-gas', amount: 210 },       // 천Nm3
-], f);
-const target = computeTarget(rules[0], 2025, base.total); // SBTi 중소기업 트랙
-const path = buildPathway(target, measures);
-```
+Every factor carries its source URL, version and a status: **verified** (read from the primary source), **partial** (e.g. CO2 only) or **derived** (combined by this project from official components). The UI and the report show the status next to each number. **No unsourced defaults** are shipped — measure costs and savings are entered by the user.
 
-## 개발
+**Want your country?** A country pack is two JSON files. See [Add a country](docs/add-a-country.md) — it is the best first contribution.
+
+## Privacy by design
+
+There is no backend. Inputs stay in `localStorage` and in files you choose to save. An end-to-end test in CI fails if the app makes **any request to another origin**, so this stays true.
+
+## Run locally
 
 ```bash
 npm install
-npm test            # 계산 엔진 테스트 (node:test)
-npm run typecheck
-npm run dev         # 웹앱 개발 서버
-npm run build       # dist/ 정적 빌드
+npm run dev        # app on http://localhost:5173
+npm test           # engine and data tests (node:test)
+npm run e2e        # browser tests: flows, privacy, accessibility (axe)
+npm run build      # static build in dist/
 ```
 
-Node.js 23.6 이상(TypeScript 직접 실행)을 사용합니다.
+## Use the engine
 
-## 데이터
+The calculation core (`src/core`) is dependency-free TypeScript.
 
-| 파일 | 내용 |
-|---|---|
-| `data/factors.kr.json` | 배출계수 (korea-ghg-factors v0.1.0 사본) |
-| `data/target-rules.json` | 목표 규칙. SBTi 중소기업 트랙 2030 단기 목표(기준연도별 감축률, 출처 포함) |
-| `data/programs.kr.json` | 정부 지원사업 목록(링크, 마지막 확인일) |
-| `data/measures.kr.json` | 감축수단 템플릿(수치 기본값 없음) |
+```ts
+import { computeEmissions, computeTarget, buildMilestonePathway } from './src/core/index.ts';
+import uk from './data/factors.uk.json' with { type: 'json' };
+import rules from './data/target-rules.json' with { type: 'json' };
 
-## 한계
+const f = uk.profiles['uk-desnz-2026'].factors;
+const em = computeEmissions([{ factorId: 'electricity', amount: 850 }, { factorId: 'natural-gas', amount: 1200 }], f); // MWh
+const near = computeTarget(rules[0], 2024, em.total);   // SBTi SME 2030
+const long = computeTarget(rules[1], 2024, em.total);   // net-zero 2050
+const path = buildMilestonePathway(2024, em.total, [{ year: 2030, emissions: near.targetEmissions }, { year: 2050, emissions: long.targetEmissions }], []);
+```
 
-- Scope 1·2, 위치 기반 산정입니다. 시장 기반(재생에너지 구매 인정)과 Scope 3는 다루지 않습니다.
-- 감축수단 효과는 시작연도부터 전량 반영하는 단순 모형입니다.
-- SBTi 2023년 이후 기준연도 감축률(42%)은 원문 확인 전이라 화면에 "확인 필요"로 표시합니다. SBTi 기업 넷제로 표준 v2.0이 2028년부터 의무 적용될 예정입니다.
-- 결과는 참고용이며 제3자 검증이나 SBTi 승인을 대체하지 않습니다.
+## Limitations
 
-## 로드맵
+Scope 1·2, location-based. No Scope 3 or market-based Scope 2 yet. Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change (Corporate Net-Zero Standard v2.0 from 2028); the rule file records its source and marks unconfirmed base years.
 
-탄소중립 경로 분석(MACC·시나리오), Scope 3 간이 산정, 자연·생물다양성 모듈로 넓혀 갑니다. 자세한 내용은 [ROADMAP.md](ROADMAP.md)에 있습니다.
+## Roadmap
 
-## 기여
+Net-zero pathway analysis (marginal abatement cost curves, scenarios), Scope 3 screening, more countries, and a nature/biodiversity module (site sensitivity, TNFD LEAP). The engine and data will stay open source. See [ROADMAP.md](ROADMAP.md).
 
-이슈와 PR을 환영합니다. 수치 기본값을 추가할 때는 원 출처 URL과 판(版)이 필요합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 참고합니다.
+## Contributing
 
-## 라이선스
+Issues and pull requests are welcome — especially country packs, translations and support-programme lists. Every number needs a primary source. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[Apache-2.0](LICENSE). 배출계수 데이터는 [CC BY 4.0](https://github.com/kynes-institute/korea-ghg-factors/blob/main/LICENSE).
+## License and citation
+
+Code: [Apache-2.0](LICENSE). Factor data keeps the licence of its source (see table). Please cite via [CITATION.cff](CITATION.cff).
 
 ---
 
-운영: [KYNES Institute(카인즈연구소)](https://kynes.institute)
-
-협력사 감축목표 수립, 현장 진단, SBTi 신청, 정부 지원사업 연계 상담이 열려 있습니다. 범위와 일정은 상담을 통해 정합니다. 문의: j.park@kynes.institute
+Maintained by [KYNES Institute](https://kynes.institute) (카인즈연구소), Korea. Advisory support for supplier targets and roadmaps is available on request: j.park@kynes.institute

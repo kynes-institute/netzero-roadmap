@@ -1,25 +1,123 @@
 {
   "_note": "가상 기업 예시. 모든 수치는 설명용 가상 데이터이며 단가는 가정입니다.",
-  "company": {"name": "예시정밀(주)", "sector": "자동차 부품 2차 협력사", "employees": 85, "revenue_krw_100m": 120, "site": "경기 반월산단 공장 1곳"},
+  "company": {
+    "name": "예시정밀(주)",
+    "sector": "자동차 부품 2차 협력사",
+    "employees": 85,
+    "revenue_krw_100m": 120,
+    "site": "경기 반월산단 공장 1곳",
+    "nameEn": "Example Precision Co. (fictional)",
+    "sectorEn": "Tier-2 automotive parts supplier"
+  },
   "baseYear": 2025,
-  "activity": {"electricity_MWh": 3200, "cityGas_thousandNm3": 210, "diesel_kL": 40, "refrigerant_tCO2e": 25},
-  "emissions_tCO2e": {"electricity_scope2": 1453, "cityGas_scope1": 456, "diesel_scope1": 106, "refrigerant_scope1": 25, "total": 2039},
-  "target": {"rule": "SBTi 중소기업 트랙 현행 감축률 예시", "reductionPct": 42, "targetYear": 2030, "target_tCO2e": 1183},
+  "activity": {
+    "electricity_MWh": 3200,
+    "cityGas_thousandNm3": 210,
+    "diesel_kL": 40,
+    "refrigerant_tCO2e": 25
+  },
+  "emissions_tCO2e": {
+    "electricity_scope2": 1453,
+    "cityGas_scope1": 456,
+    "diesel_scope1": 106,
+    "refrigerant_scope1": 25,
+    "total": 2039
+  },
+  "target": {
+    "rule": "SBTi 중소기업 트랙 현행 감축률 예시",
+    "reductionPct": 42,
+    "targetYear": 2030,
+    "target_tCO2e": 1183
+  },
   "measures": [
-    {"name": "냉매 누출 점검·관리", "startYear": 2026, "reduction_t": 10, "capex_10k_krw": 500, "saving_10k_krw_per_yr": 0},
-    {"name": "공기압축기 인버터·누설 관리", "startYear": 2026, "reduction_t": 173, "capex_10k_krw": 12000, "saving_10k_krw_per_yr": 6460},
-    {"name": "LED 조명·조명 제어", "startYear": 2026, "reduction_t": 54, "capex_10k_krw": 3000, "saving_10k_krw_per_yr": 2040},
-    {"name": "보일러 폐열 회수", "startYear": 2027, "reduction_t": 91, "capex_10k_krw": 8000, "saving_10k_krw_per_yr": 4200},
-    {"name": "사출기 전동화·히터 단열", "startYear": 2028, "reduction_t": 114, "capex_10k_krw": 20000, "saving_10k_krw_per_yr": 4250},
-    {"name": "지붕 태양광 500kW 자가소비", "startYear": 2028, "reduction_t": 295, "capex_10k_krw": 55000, "saving_10k_krw_per_yr": 11050},
-    {"name": "지게차 전동화", "startYear": 2029, "reduction_t": 26, "capex_10k_krw": 15000, "saving_10k_krw_per_yr": 1980}
+    {
+      "name": "냉매 누출 점검·관리",
+      "startYear": 2026,
+      "reduction_t": 10,
+      "capex_10k_krw": 500,
+      "saving_10k_krw_per_yr": 0,
+      "nameEn": "Refrigerant leak checks and management"
+    },
+    {
+      "name": "공기압축기 인버터·누설 관리",
+      "startYear": 2026,
+      "reduction_t": 173,
+      "capex_10k_krw": 12000,
+      "saving_10k_krw_per_yr": 6460,
+      "nameEn": "Compressed air: variable-speed drive and leak management"
+    },
+    {
+      "name": "LED 조명·조명 제어",
+      "startYear": 2026,
+      "reduction_t": 54,
+      "capex_10k_krw": 3000,
+      "saving_10k_krw_per_yr": 2040,
+      "nameEn": "LED lighting and lighting controls"
+    },
+    {
+      "name": "보일러 폐열 회수",
+      "startYear": 2027,
+      "reduction_t": 91,
+      "capex_10k_krw": 8000,
+      "saving_10k_krw_per_yr": 4200,
+      "nameEn": "Boiler waste-heat recovery"
+    },
+    {
+      "name": "사출기 전동화·히터 단열",
+      "startYear": 2028,
+      "reduction_t": 114,
+      "capex_10k_krw": 20000,
+      "saving_10k_krw_per_yr": 4250,
+      "nameEn": "All-electric injection moulding, heater insulation"
+    },
+    {
+      "name": "지붕 태양광 500kW 자가소비",
+      "startYear": 2028,
+      "reduction_t": 295,
+      "capex_10k_krw": 55000,
+      "saving_10k_krw_per_yr": 11050,
+      "nameEn": "Rooftop solar 500 kW for self-consumption"
+    },
+    {
+      "name": "지게차 전동화",
+      "startYear": 2029,
+      "reduction_t": 26,
+      "capex_10k_krw": 15000,
+      "saving_10k_krw_per_yr": 1980,
+      "nameEn": "Electric forklifts"
+    }
   ],
   "renewablePurchase2030_MWh": 207,
-  "pathway_tCO2e": {"2025": 2039, "2026": 1802, "2027": 1711, "2028": 1303, "2029": 1277, "2030": 1183},
+  "pathway_tCO2e": {
+    "2025": 2039,
+    "2026": 1802,
+    "2027": 1711,
+    "2028": 1303,
+    "2029": 1277,
+    "2030": 1183
+  },
   "subsidyRatePct_assumed": 50,
   "programs": [
-    {"name": "중소기업 혁신바우처 (탄소중립 경영혁신)", "org": "중소벤처기업부·중소벤처기업진흥공단", "support": "정부지원 85~40%, 최대 5천만원", "url": "https://www.mssmiv.com/portal/intro/Carbon", "checked": "2026-11-29"},
-    {"name": "산업 공급망 탄소파트너십", "org": "산업통상부", "support": "감축설비 중소 최대 60%", "url": "https://www.motir.go.kr", "checked": "2026-11-29"},
-    {"name": "친환경경영(ESG) 컨설팅 지원", "org": "한국환경산업기술원", "support": "2천만원 규모 컨설팅", "url": "https://www.keiti.re.kr", "checked": "2026-11-29"}
+    {
+      "name": "중소기업 혁신바우처 (탄소중립 경영혁신)",
+      "org": "중소벤처기업부·중소벤처기업진흥공단",
+      "support": "정부지원 85~40%, 최대 5천만원",
+      "url": "https://www.mssmiv.com/portal/intro/Carbon",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "산업 공급망 탄소파트너십",
+      "org": "산업통상부",
+      "support": "감축설비 중소 최대 60%",
+      "url": "https://www.motir.go.kr",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "친환경경영(ESG) 컨설팅 지원",
+      "org": "한국환경산업기술원",
+      "support": "2천만원 규모 컨설팅",
+      "url": "https://www.keiti.re.kr",
+      "checked": "2026-11-29"
+    }
   ]
 }

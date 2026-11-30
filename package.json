@@ -1,14 +1,14 @@
 {
-  "name": "netzero-roadmap-kr",
-  "version": "0.2.0",
+  "name": "netzero-roadmap",
+  "version": "0.3.0",
   "description": "Open-source reduction target and roadmap toolkit for Korean SME suppliers (Scope 1·2, SBTi SME route, payback, subsidies).",
   "type": "module",
   "license": "Apache-2.0",
   "author": "KYNES Institute (카인즈연구소)",
-  "homepage": "https://github.com/kynes-institute/netzero-roadmap-kr",
+  "homepage": "https://github.com/kynes-institute/netzero-roadmap",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kynes-institute/netzero-roadmap-kr.git"
+    "url": "https://github.com/kynes-institute/netzero-roadmap.git"
   },
   "keywords": [
     "carbon",
@@ -38,9 +38,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "build:lib": "rm -rf lib && tsc -p tsconfig.lib.json"
+    "build:lib": "rm -rf lib && tsc -p tsconfig.lib.json",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.7",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"

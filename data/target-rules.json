@@ -24,7 +24,9 @@
       "version": "April 2023",
       "accessed": "2026-11-29"
     },
-    "note": "2018~2022년 기준연도의 감축률은 원문 표에서 확인했습니다. 2023년 이후 기준연도는 SBTi 검증 포털에서 연도별로 추가되며, 이 데이터셋은 같은 42%를 가정하고 '확인 필요'로 표시합니다. SBTi 기업 넷제로 표준 v2.0은 2028년부터 의무 적용 예정입니다."
+    "note": "2018~2022년 기준연도의 감축률은 원문 표에서 확인했습니다. 2023년 이후 기준연도는 SBTi 검증 포털에서 연도별로 추가되며, 이 데이터셋은 같은 42%를 가정하고 '확인 필요'로 표시합니다. SBTi 기업 넷제로 표준 v2.0은 2028년부터 의무 적용 예정입니다.",
+    "labelEn": "SBTi SME near-term target (absolute Scope 1·2, 2030)",
+    "noteEn": "Reduction rates for base years 2018–2022 are taken from the source table. Base years from 2023 are added year by year in the SBTi validation portal; this dataset assumes the same 42% and marks them \"to be confirmed\". The SBTi Corporate Net-Zero Standard v2.0 is scheduled to become mandatory from 2028."
   },
   {
     "id": "sbti-sme-net-zero-2050",
@@ -46,6 +48,8 @@
       "version": "June 2024",
       "accessed": "2026-11-29"
     },
-    "note": "SBTi 중소기업 넷제로 목표는 Scope 1·2·3 배출을 2050년까지 최소 90% 절대 감축하고 남은 배출을 영구 제거로 상쇄하는 구조입니다. 이 도구는 Scope 1·2만 계산하므로 Scope 3 목표는 별도로 설정해야 합니다. 장기 목표는 2030 단기 목표와 함께 설정합니다."
+    "note": "SBTi 중소기업 넷제로 목표는 Scope 1·2·3 배출을 2050년까지 최소 90% 절대 감축하고 남은 배출을 영구 제거로 상쇄하는 구조입니다. 이 도구는 Scope 1·2만 계산하므로 Scope 3 목표는 별도로 설정해야 합니다. 장기 목표는 2030 단기 목표와 함께 설정합니다.",
+    "labelEn": "SBTi SME long-term net-zero target (≥90% by 2050)",
+    "noteEn": "An SBTi SME net-zero target means cutting Scope 1, 2 and 3 emissions by at least 90% by 2050 and neutralising the remainder with permanent removals. This tool covers Scope 1·2 only, so a Scope 3 target must be set separately. Long-term targets are set together with a 2030 near-term target."
   }
 ]

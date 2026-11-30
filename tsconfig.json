@@ -5,5 +5,5 @@
     "resolveJsonModule": true, "verbatimModuleSyntax": true, "erasableSyntaxOnly": true,
     "skipLibCheck": true, "lib": ["ES2022", "DOM"]
   },
-  "include": ["src", "test", "app", "vite.config.ts"]
+  "include": ["src", "test", "app", "e2e", "vite.config.ts", "playwright.config.ts"]
 }

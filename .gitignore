@@ -3,3 +3,5 @@ dist/
 .DS_Store
 *.log
 lib/
+test-results/
+playwright-report/

@@ -1,0 +1,212 @@
+{
+  "dataset": "us-epa-hub-2025",
+  "version": "2025 (eGRID2023)",
+  "license": "Public domain (U.S. federal work)",
+  "country": "US",
+  "attribution": "U.S. EPA, Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 15 January 2025; eGRID2023.",
+  "profiles": {
+    "us-epa-hub-2025": {
+      "label": "미국 EPA 배출계수 허브 2025 (위치 기반)",
+      "labelEn": "US EPA Emission Factors Hub 2025 (location-based)",
+      "gwp": "AR5",
+      "factors": [
+        {
+          "id": "electricity",
+          "label": "전력 (미국 eGRID2023 전국 평균)",
+          "labelEn": "Electricity (eGRID2023 US average)",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.351632,
+          "status": "derived",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "CO2 771.5, CH4 0.057, N2O 0.008 lb/MWh (Hub Table 6) combined with AR5 GWPs (28, 265). eGRID subregion factors are more accurate when the location is known."
+        },
+        {
+          "id": "natural-gas",
+          "label": "천연가스",
+          "labelEn": "Natural gas",
+          "unit": "mmBtu",
+          "scope": 1,
+          "tco2ePerUnit": 0.0531145,
+          "status": "derived",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "53.06 kg CO2, 1.0 g CH4, 0.10 g N2O per mmBtu (Hub Table 1) combined with AR5 GWPs. 1 therm = 0.1 mmBtu."
+        },
+        {
+          "id": "diesel-stationary",
+          "label": "경유·2호 경질유 (설비)",
+          "labelEn": "Distillate fuel oil No. 2 / diesel (stationary)",
+          "unit": "kgal",
+          "scope": 1,
+          "tco2ePerUnit": 10.21,
+          "status": "partial",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "CO2 only (10.21 kg/gal, Hub Table 1); CH4 and N2O not included."
+        },
+        {
+          "id": "diesel-mobile",
+          "label": "경유 (차량)",
+          "labelEn": "Diesel (vehicles)",
+          "unit": "kgal",
+          "scope": 1,
+          "tco2ePerUnit": 10.21,
+          "status": "partial",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "CO2 only (10.21 kg/gal, Hub Table 2); vehicle CH4 and N2O are given per mile in the Hub."
+        },
+        {
+          "id": "gasoline-mobile",
+          "label": "휘발유 (차량)",
+          "labelEn": "Gasoline (vehicles)",
+          "unit": "kgal",
+          "scope": 1,
+          "tco2ePerUnit": 8.78,
+          "status": "partial",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "CO2 only (8.78 kg/gal, Hub Table 2); vehicle CH4 and N2O are given per mile in the Hub."
+        },
+        {
+          "id": "propane",
+          "label": "프로판",
+          "labelEn": "Propane",
+          "unit": "kgal",
+          "scope": 1,
+          "tco2ePerUnit": 5.74081,
+          "status": "derived",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "5.72 kg CO2, 0.27 g CH4, 0.05 g N2O per gallon (Hub Table 1) combined with AR5 GWPs."
+        },
+        {
+          "id": "kerosene-stationary",
+          "label": "등유",
+          "labelEn": "Kerosene",
+          "unit": "kgal",
+          "scope": 1,
+          "tco2ePerUnit": 10.15,
+          "status": "partial",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "CO2 only (10.15 kg/gal, Hub Table 1)."
+        },
+        {
+          "id": "refrigerant-r-410a",
+          "label": "냉매 R-410A 보충량",
+          "labelEn": "Refrigerant R-410A top-up",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.924,
+          "status": "verified",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "GWP 1924 (AR5, Hub Table 12)."
+        },
+        {
+          "id": "refrigerant-hfc-134a",
+          "label": "냉매 R-134a 보충량",
+          "labelEn": "Refrigerant R-134a top-up",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.3,
+          "status": "verified",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "GWP 1300 (AR5, Hub Table 11)."
+        },
+        {
+          "id": "refrigerant-hfc-32",
+          "label": "냉매 R-32 보충량",
+          "labelEn": "Refrigerant R-32 top-up",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 0.677,
+          "status": "verified",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "GWP 677 (AR5, Hub Table 11)."
+        },
+        {
+          "id": "refrigerant-r-404a",
+          "label": "냉매 R-404A 보충량",
+          "labelEn": "Refrigerant R-404A top-up",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 3.943,
+          "status": "verified",
+          "source": {
+            "id": "EPAHUB2025",
+            "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+            "version": "2025-01-15",
+            "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+          },
+          "note": "GWP 3943 (AR5, Hub Table 12)."
+        }
+      ]
+    }
+  },
+  "sources": {
+    "EPAHUB2025": {
+      "id": "EPAHUB2025",
+      "title": "U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), 2025; eGRID2023",
+      "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf",
+      "version": "2025-01-15",
+      "license": "U.S. federal government work (public domain, 17 U.S.C. §105)"
+    }
+  }
+}

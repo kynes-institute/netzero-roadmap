@@ -4,14 +4,14 @@ import { round } from './emissions.ts';
 /** A yearly change in one energy carrier, in the factor's unit. Negative = less use (a saving). */
 export interface EnergyChange { factorId: string; delta: number }
 
-/** User-entered unit prices in KRW per factor unit (e.g. per MWh, per 천Nm3, per kL). No defaults are shipped. */
+/** User-entered unit prices in the project currency per factor unit (e.g. per MWh, per 천Nm3, per kL). No defaults are shipped. */
 export type UnitPrices = Record<string, number | undefined>;
 
 export interface MeasureEstimate {
   /** Annual reduction, tCO2e/yr (positive = fewer emissions). */
   reductionT: number;
-  /** Annual cost saving, KRW/yr; null when a needed price is missing. */
-  annualSavingKrw: number | null;
+  /** Annual cost saving in the project currency per year; null when a needed price is missing. */
+  annualSaving: number | null;
   missingPrices: string[];
 }
 
@@ -34,7 +34,7 @@ export function estimateFromEnergy(changes: EnergyChange[], factors: EmissionFac
   }
   return {
     reductionT: round(-dEmissions, 3),
-    annualSavingKrw: missing.length ? null : Math.round(-dCost),
+    annualSaving: missing.length ? null : Math.round(-dCost),
     missingPrices: missing,
   };
 }

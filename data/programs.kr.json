@@ -1,9 +1,91 @@
 [
-  { "id": "innovation-voucher-carbon", "name": "중소기업 혁신바우처 (탄소중립 경영혁신)", "org": "중소벤처기업부·중소벤처기업진흥공단", "support": "제조 중소기업 대상, 정부지원 85~40%(매출 구간별), 최대 5천만원. 탄소 컨설팅 필수.", "url": "https://www.mssmiv.com/portal/intro/Carbon", "checked": "2026-11-29", "schedule": "2027년 수요기업 모집 2026년 12월~2027년 1월 예정(플랫폼 공지 2026-11-18)" },
-  { "id": "supply-chain-carbon-partnership", "name": "산업 공급망 탄소파트너십", "org": "산업통상부·한국생산기술연구원", "support": "협력기업 감축설비 최대 지원율 중소 60%, 중견 50%. 감축량 산정 컨설팅 기업당 2천만원, 제품 탄소발자국 산정 1천만원.", "url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/01aab3bccb2bf414812572553c9ae7c5/778bdbf5db9ced7c8fd52756c00bf0cd", "checked": "2026-11-29", "schedule": "2026년 공고 2026-01-26" },
-  { "id": "keiti-esg-consulting", "name": "친환경경영(ESG) 컨설팅 지원", "org": "기후에너지환경부·한국환경산업기술원", "support": "수출 제조 중소·중견기업 대상 2천만원 규모 컨설팅(온실가스 인벤토리, 공정 진단 등).", "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122758", "checked": "2026-11-29", "schedule": "2026년 3월·6월 모집" },
-  { "id": "high-carbon-supply-chain-esg", "name": "고탄소배출업종 공급망 ESG 지원", "org": "한국환경산업기술원·대·중소기업·농어업협력재단", "support": "고탄소 업종 대기업의 중소·중견 협력사, 협력사당 정부지원 1,500만원(인벤토리, 중장기 감축목표·로드맵 포함) + 상생기금 설비 지원.", "url": "https://www.keiti.re.kr/common/board/Download.do?bcIdx=40479&cbIdx=277&fileNo=2&streFileNm=0a6180b5-64a5-4ea4-ae6f-cbc8e4bf8b84", "checked": "2026-11-29", "schedule": "2026년 6월 재공고" },
-  { "id": "kosmes-carbon-facility", "name": "탄소중립 설비투자 지원", "org": "중소벤처기업진흥공단", "support": "수준진단, 실시설계(탄소중립 전략·감축설비 컨설팅), 감축설비 도입 패키지 지원.", "url": "https://esg.kosmes.or.kr/esgplatform/service/intro_carbon.do", "checked": "2026-11-29" },
-  { "id": "industrial-complex-facility", "name": "산단 친환경 설비 인프라 지원", "org": "산업통상부", "support": "산업단지 입주 중소·중견기업이 공동 활용하는 감축 설비·서비스, 보조율 60%.", "url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/7c8b4266438672463aadc", "checked": "2026-11-29", "schedule": "2026년 공고 2026-02-11" },
-  { "id": "korcham-re-consulting", "name": "중소·중견기업 재생에너지 사용 컨설팅", "org": "기후에너지환경부·대한상공회의소", "support": "재생에너지 사용여건 현장진단과 RE100 이행 로드맵 수립 컨설팅.", "url": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127696", "checked": "2026-11-29", "schedule": "상시 접수(2026년)" }
+  {
+    "id": "innovation-voucher-carbon",
+    "name": "중소기업 혁신바우처 (탄소중립 경영혁신)",
+    "org": "중소벤처기업부·중소벤처기업진흥공단",
+    "support": "제조 중소기업 대상, 정부지원 85~40%(매출 구간별), 최대 5천만원. 탄소 컨설팅 필수.",
+    "url": "https://www.mssmiv.com/portal/intro/Carbon",
+    "checked": "2026-11-29",
+    "schedule": "2027년 수요기업 모집 2026년 12월~2027년 1월 예정(플랫폼 공지 2026-11-18)",
+    "nameEn": "SME Innovation Voucher (carbon-neutral management)",
+    "orgEn": "Ministry of SMEs and Startups · KOSMES",
+    "supportEn": "For manufacturing SMEs: 85–40% government share by revenue band, up to KRW 50m. Carbon consulting is mandatory.",
+    "scheduleEn": "2027 applications expected Dec 2026–Jan 2027 (platform notice, 2026-11-18)"
+  },
+  {
+    "id": "supply-chain-carbon-partnership",
+    "name": "산업 공급망 탄소파트너십",
+    "org": "산업통상부·한국생산기술연구원",
+    "support": "협력기업 감축설비 최대 지원율 중소 60%, 중견 50%. 감축량 산정 컨설팅 기업당 2천만원, 제품 탄소발자국 산정 1천만원.",
+    "url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/01aab3bccb2bf414812572553c9ae7c5/778bdbf5db9ced7c8fd52756c00bf0cd",
+    "checked": "2026-11-29",
+    "schedule": "2026년 공고 2026-01-26",
+    "nameEn": "Industrial Supply-Chain Carbon Partnership",
+    "orgEn": "Ministry of Trade, Industry and Resources · KITECH",
+    "supportEn": "Up to 60% (SMEs) / 50% (mid-sized) of reduction equipment; reduction accounting consulting KRW 20m and product footprint KRW 10m per company.",
+    "scheduleEn": "2026 call published 2026-01-26"
+  },
+  {
+    "id": "keiti-esg-consulting",
+    "name": "친환경경영(ESG) 컨설팅 지원",
+    "org": "기후에너지환경부·한국환경산업기술원",
+    "support": "수출 제조 중소·중견기업 대상 2천만원 규모 컨설팅(온실가스 인벤토리, 공정 진단 등).",
+    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122758",
+    "checked": "2026-11-29",
+    "schedule": "2026년 3월·6월 모집",
+    "nameEn": "Eco-friendly Management (ESG) Consulting",
+    "orgEn": "Ministry of Climate, Energy and Environment · KEITI",
+    "supportEn": "Consulting worth about KRW 20m for export-oriented manufacturing SMEs and mid-sized firms (GHG inventory, process diagnosis).",
+    "scheduleEn": "2026 calls in March and June"
+  },
+  {
+    "id": "high-carbon-supply-chain-esg",
+    "name": "고탄소배출업종 공급망 ESG 지원",
+    "org": "한국환경산업기술원·대·중소기업·농어업협력재단",
+    "support": "고탄소 업종 대기업의 중소·중견 협력사, 협력사당 정부지원 1,500만원(인벤토리, 중장기 감축목표·로드맵 포함) + 상생기금 설비 지원.",
+    "url": "https://www.keiti.re.kr/common/board/Download.do?bcIdx=40479&cbIdx=277&fileNo=2&streFileNm=0a6180b5-64a5-4ea4-ae6f-cbc8e4bf8b84",
+    "checked": "2026-11-29",
+    "schedule": "2026년 6월 재공고",
+    "nameEn": "Supply-Chain ESG Support for High-Emitting Sectors",
+    "orgEn": "KEITI · Foundation for Cooperation",
+    "supportEn": "For SME/mid-sized suppliers of large high-emitting firms: KRW 15m government funding per supplier (inventory, mid/long-term targets and roadmap) plus equipment support from a co-operation fund.",
+    "scheduleEn": "2026 call re-issued in June"
+  },
+  {
+    "id": "kosmes-carbon-facility",
+    "name": "탄소중립 설비투자 지원",
+    "org": "중소벤처기업진흥공단",
+    "support": "수준진단, 실시설계(탄소중립 전략·감축설비 컨설팅), 감축설비 도입 패키지 지원.",
+    "url": "https://esg.kosmes.or.kr/esgplatform/service/intro_carbon.do",
+    "checked": "2026-11-29",
+    "nameEn": "Carbon-Neutral Facility Investment Support",
+    "orgEn": "KOSMES",
+    "supportEn": "Package of level diagnosis, implementation design (strategy and equipment consulting) and reduction equipment."
+  },
+  {
+    "id": "industrial-complex-facility",
+    "name": "산단 친환경 설비 인프라 지원",
+    "org": "산업통상부",
+    "support": "산업단지 입주 중소·중견기업이 공동 활용하는 감축 설비·서비스, 보조율 60%.",
+    "url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/7c8b4266438672463aadc",
+    "checked": "2026-11-29",
+    "schedule": "2026년 공고 2026-02-11",
+    "nameEn": "Industrial Complex Green Facility Infrastructure",
+    "orgEn": "Ministry of Trade, Industry and Resources",
+    "supportEn": "Shared reduction equipment or services for SMEs in industrial complexes; 60% subsidy.",
+    "scheduleEn": "2026 call published 2026-02-11"
+  },
+  {
+    "id": "korcham-re-consulting",
+    "name": "중소·중견기업 재생에너지 사용 컨설팅",
+    "org": "기후에너지환경부·대한상공회의소",
+    "support": "재생에너지 사용여건 현장진단과 RE100 이행 로드맵 수립 컨설팅.",
+    "url": "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127696",
+    "checked": "2026-11-29",
+    "schedule": "상시 접수(2026년)",
+    "nameEn": "Renewable Energy Use Consulting for SMEs",
+    "orgEn": "Ministry of Climate, Energy and Environment · KCCI",
+    "supportEn": "On-site diagnosis of renewable energy options and RE100 implementation roadmap consulting.",
+    "scheduleEn": "Rolling applications (2026)"
+  }
 ]

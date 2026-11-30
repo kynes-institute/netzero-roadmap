@@ -1,0 +1,139 @@
+{
+  "id": "UK",
+  "name": "영국",
+  "nameEn": "United Kingdom",
+  "currency": "GBP",
+  "locale": "en-GB",
+  "money": {
+    "mult": 1,
+    "ko": "£",
+    "en": "£"
+  },
+  "factorFile": "factors.uk.json",
+  "defaultProfile": "uk-desnz-2026",
+  "programsFile": null,
+  "inputs": [
+    {
+      "factorId": "electricity",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "전력 사용량",
+        "전기요금 청구서의 사용량(kWh)을 12개월 합산합니다."
+      ],
+      "en": [
+        "Electricity",
+        "Sum of 12 months of kWh on electricity bills."
+      ]
+    },
+    {
+      "factorId": "natural-gas",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "천연가스 사용량",
+        "가스요금 청구서의 kWh(총발열량 기준)를 12개월 합산합니다."
+      ],
+      "en": [
+        "Natural gas",
+        "Sum of 12 months of kWh on gas bills (gross CV)."
+      ]
+    },
+    {
+      "factorId": "gas-oil-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "가스오일 (설비)",
+        "설비용 가스오일(레드 디젤) 구매량입니다."
+      ],
+      "en": [
+        "Gas oil (equipment)",
+        "Gas oil (red diesel) bought for stationary equipment."
+      ]
+    },
+    {
+      "factorId": "diesel-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (차량)",
+        "주유 카드 내역의 경유 주유량입니다."
+      ],
+      "en": [
+        "Diesel (vehicles)",
+        "Diesel litres from fuel-card statements."
+      ]
+    },
+    {
+      "factorId": "gasoline-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "휘발유 (차량)",
+        "업무용 차량 휘발유 주유량입니다."
+      ],
+      "en": [
+        "Petrol (vehicles)",
+        "Petrol for company vehicles."
+      ]
+    },
+    {
+      "factorId": "lpg",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "LPG",
+        "공급업체 송장의 LPG 공급량입니다."
+      ],
+      "en": [
+        "LPG",
+        "Delivered LPG from supplier invoices."
+      ]
+    },
+    {
+      "factorId": "kerosene-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "등유",
+        "난방용 버닝 오일 구매량입니다."
+      ],
+      "en": [
+        "Burning oil (kerosene)",
+        "Heating oil purchased."
+      ]
+    },
+    {
+      "factorId": "refrigerant-r-410a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-410A 보충량",
+        "점검 기록의 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-410A top-up",
+        "Refrigerant recharged, from service records."
+      ]
+    },
+    {
+      "factorId": "refrigerant-hfc-134a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-134a 보충량",
+        "냉동 설비 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-134a top-up",
+        "Refrigerant recharged in refrigeration equipment."
+      ]
+    }
+  ],
+  "helper": [
+    "electricity",
+    "natural-gas",
+    "diesel-mobile"
+  ]
+}

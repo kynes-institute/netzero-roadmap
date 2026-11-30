@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+- English interface (Korean/English toggle), English-first README and demo GIF
+- Country packs: United Kingdom (DESNZ 2026 v1.2, OGL v3.0) and United States (EPA GHG Emission Factors Hub 2025, eGRID2023), alongside South Korea
+- Currency-neutral engine (`capex`, `annualSaving`); work files from v0.2 are migrated automatically
+- End-to-end tests in CI: user flows, a no-third-party-request privacy check, and axe accessibility checks; contrast fixes
+- Offline support (service worker, web app manifest)
+- Guide: docs/add-a-country.md
+
 ## 0.2.0 — 2026-11-29
 - 2050 넷제로 장기 경로(SBTi 중소기업 넷제로 기준, Scope 1·2 부분) 추가, 다단계 목표 경로 엔진(`buildMilestonePathway`)
 - 계산 도우미: 에너지 절감량·연료 전환량과 사용자 입력 단가로 감축량·절감액 계산(`estimateFromEnergy`)

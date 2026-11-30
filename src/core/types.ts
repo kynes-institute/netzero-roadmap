@@ -12,6 +12,8 @@ export type Scope = 1 | 2;
 export interface EmissionFactor {
   id: string;
   label: string;
+  /** English label (optional). */
+  labelEn?: string;
   /** Activity unit, e.g. "MWh", "thousand Nm3", "kL", "tCO2e". */
   unit: string;
   scope: Scope;
@@ -75,10 +77,10 @@ export interface Measure {
   startYear: number;
   /** Annual reduction once implemented, tCO2e/yr. */
   reductionT: number;
-  /** Investment, KRW. */
-  capexKrw: number;
-  /** Annual cost saving, KRW/yr (0 if none). */
-  annualSavingKrw: number;
+  /** Investment, in the currency of the project (e.g. KRW, GBP, USD). */
+  capex: number;
+  /** Annual cost saving in the same currency per year (0 if none). */
+  annualSaving: number;
   /** "sourced" when values come from a cited reference, "user" when entered by the user. */
   origin: 'sourced' | 'user';
   source?: SourceRef;
@@ -99,8 +101,8 @@ export interface PathwayResult {
 
 export interface CashflowPoint {
   year: number;
-  investmentKrw: number;
-  savingKrw: number;
-  netKrw: number;
-  cumulativeKrw: number;
+  investment: number;
+  saving: number;
+  net: number;
+  cumulative: number;
 }

@@ -1,0 +1,139 @@
+{
+  "id": "KR",
+  "name": "대한민국",
+  "nameEn": "South Korea",
+  "currency": "KRW",
+  "locale": "ko-KR",
+  "money": {
+    "mult": 10000,
+    "ko": "만원",
+    "en": "×10k KRW"
+  },
+  "factorFile": "factors.kr.json",
+  "defaultProfile": "kr-ets4-sar",
+  "programsFile": "programs.kr.json",
+  "inputs": [
+    {
+      "factorId": "electricity",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "전력 사용량",
+        "한전 전기요금 청구서의 \"사용전력량\"을 12개월 합산합니다."
+      ],
+      "en": [
+        "Electricity",
+        "Sum of 12 months of metered consumption on KEPCO bills."
+      ]
+    },
+    {
+      "factorId": "city-gas",
+      "unit": "m³",
+      "toFactor": 0.001,
+      "ko": [
+        "도시가스 사용량",
+        "도시가스 고지서의 \"사용량(㎥)\"을 12개월 합산합니다."
+      ],
+      "en": [
+        "City gas",
+        "Sum of 12 months of volume (m³) on gas bills."
+      ]
+    },
+    {
+      "factorId": "diesel-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (보일러·발전기)",
+        "유류 구매 내역 중 설비 연료로 쓴 양입니다."
+      ],
+      "en": [
+        "Diesel (boilers, generators)",
+        "Fuel purchases used in stationary equipment."
+      ]
+    },
+    {
+      "factorId": "diesel-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (차량·지게차)",
+        "주유 카드·법인카드 내역의 경유 주유량입니다."
+      ],
+      "en": [
+        "Diesel (vehicles, forklifts)",
+        "Diesel volumes from fuel-card statements."
+      ]
+    },
+    {
+      "factorId": "gasoline-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "휘발유 (차량)",
+        "업무용 차량 휘발유 주유량입니다."
+      ],
+      "en": [
+        "Gasoline (vehicles)",
+        "Gasoline for company vehicles."
+      ]
+    },
+    {
+      "factorId": "lpg-propane-stationary",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "LPG 프로판 (설비)",
+        "LPG 공급업체 거래명세서의 충전량입니다."
+      ],
+      "en": [
+        "LPG propane (equipment)",
+        "Delivered quantities on supplier invoices."
+      ]
+    },
+    {
+      "factorId": "kerosene-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "등유 (설비)",
+        "난방·건조 설비 등유 구매량입니다."
+      ],
+      "en": [
+        "Kerosene (equipment)",
+        "Kerosene for heating or drying equipment."
+      ]
+    },
+    {
+      "factorId": "refrigerant-r-410a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-410A 보충량",
+        "에어컨·냉동기 점검 업체 작업 확인서의 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-410A top-up",
+        "Refrigerant recharged, from service records."
+      ]
+    },
+    {
+      "factorId": "refrigerant-hfc-134a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-134a 보충량",
+        "냉동·냉장 설비 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-134a top-up",
+        "Refrigerant recharged in refrigeration equipment."
+      ]
+    }
+  ],
+  "helper": [
+    "electricity",
+    "city-gas",
+    "diesel-mobile"
+  ]
+}

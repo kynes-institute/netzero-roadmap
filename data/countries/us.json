@@ -1,0 +1,139 @@
+{
+  "id": "US",
+  "name": "미국",
+  "nameEn": "United States",
+  "currency": "USD",
+  "locale": "en-US",
+  "money": {
+    "mult": 1,
+    "ko": "$",
+    "en": "$"
+  },
+  "factorFile": "factors.us.json",
+  "defaultProfile": "us-epa-hub-2025",
+  "programsFile": null,
+  "inputs": [
+    {
+      "factorId": "electricity",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "전력 사용량",
+        "전기요금 청구서의 사용량(kWh)을 12개월 합산합니다."
+      ],
+      "en": [
+        "Electricity",
+        "Sum of 12 months of kWh on utility bills."
+      ]
+    },
+    {
+      "factorId": "natural-gas",
+      "unit": "therm",
+      "toFactor": 0.1,
+      "ko": [
+        "천연가스 사용량",
+        "가스요금 청구서의 therm 사용량을 12개월 합산합니다."
+      ],
+      "en": [
+        "Natural gas",
+        "Sum of 12 months of therms on gas bills."
+      ]
+    },
+    {
+      "factorId": "diesel-stationary",
+      "unit": "gal",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (설비)",
+        "설비용 경유·난방유 구매량입니다."
+      ],
+      "en": [
+        "Diesel / fuel oil No. 2 (equipment)",
+        "Fuel bought for generators and boilers."
+      ]
+    },
+    {
+      "factorId": "diesel-mobile",
+      "unit": "gal",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (차량)",
+        "주유 카드 내역의 경유 주유량입니다."
+      ],
+      "en": [
+        "Diesel (vehicles)",
+        "Diesel gallons from fuel-card statements."
+      ]
+    },
+    {
+      "factorId": "gasoline-mobile",
+      "unit": "gal",
+      "toFactor": 0.001,
+      "ko": [
+        "휘발유 (차량)",
+        "업무용 차량 휘발유 주유량입니다."
+      ],
+      "en": [
+        "Gasoline (vehicles)",
+        "Gasoline for company vehicles."
+      ]
+    },
+    {
+      "factorId": "propane",
+      "unit": "gal",
+      "toFactor": 0.001,
+      "ko": [
+        "프로판",
+        "공급업체 송장의 프로판 공급량입니다."
+      ],
+      "en": [
+        "Propane",
+        "Delivered propane from supplier invoices."
+      ]
+    },
+    {
+      "factorId": "kerosene-stationary",
+      "unit": "gal",
+      "toFactor": 0.001,
+      "ko": [
+        "등유",
+        "등유 구매량입니다."
+      ],
+      "en": [
+        "Kerosene",
+        "Kerosene purchased."
+      ]
+    },
+    {
+      "factorId": "refrigerant-r-410a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-410A 보충량",
+        "점검 기록의 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-410A top-up",
+        "Refrigerant recharged, from service records."
+      ]
+    },
+    {
+      "factorId": "refrigerant-hfc-134a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-134a 보충량",
+        "냉동 설비 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-134a top-up",
+        "Refrigerant recharged in refrigeration equipment."
+      ]
+    }
+  ],
+  "helper": [
+    "electricity",
+    "natural-gas",
+    "diesel-mobile"
+  ]
+}

@@ -1,17 +1,130 @@
 {
   "_note": "감축수단 템플릿입니다. 출처가 확인된 기본값이 없으므로 수치는 비워 두고, 사용자가 현장 진단·견적 값을 입력합니다. 출처 있는 기본값을 추가할 때는 source를 반드시 함께 기록합니다.",
   "templates": [
-    { "id": "compressor-vsd", "name": "공기압축기 인버터·누설 관리", "category": "전력 효율", "affects": ["electricity"] },
-    { "id": "led-lighting", "name": "LED 조명·조명 제어", "category": "전력 효율", "affects": ["electricity"] },
-    { "id": "motor-ie3", "name": "고효율 전동기·인버터 펌프·팬", "category": "전력 효율", "affects": ["electricity"] },
-    { "id": "injection-electric", "name": "사출기 전동화·히터 단열", "category": "공정 효율", "affects": ["electricity"] },
-    { "id": "waste-heat", "name": "보일러·공정 폐열 회수", "category": "열 효율", "affects": ["city-gas"] },
-    { "id": "boiler-upgrade", "name": "고효율 보일러·스팀 트랩 관리", "category": "열 효율", "affects": ["city-gas"] },
-    { "id": "heat-pump", "name": "산업용 히트펌프 전환", "category": "연료 전환", "affects": ["city-gas", "electricity"] },
-    { "id": "forklift-electric", "name": "지게차·업무 차량 전동화", "category": "연료 전환", "affects": ["diesel-mobile", "electricity"] },
-    { "id": "rooftop-solar", "name": "지붕 태양광 자가소비", "category": "재생에너지", "affects": ["electricity"] },
-    { "id": "re-procurement", "name": "재생에너지 전력 구매 (녹색프리미엄·REC·PPA)", "category": "재생에너지", "affects": ["electricity"], "caveat": "인정 방식은 목표 기준(SBTi, 원청 요구)과 시장 기반 산정 여부에 따라 다릅니다." },
-    { "id": "refrigerant-mgmt", "name": "냉매 누출 점검·관리", "category": "냉매", "affects": ["refrigerant"] },
-    { "id": "ems", "name": "에너지 관리 시스템(FEMS)·운전 최적화", "category": "운영", "affects": ["electricity", "city-gas"] }
+    {
+      "id": "compressor-vsd",
+      "name": "공기압축기 인버터·누설 관리",
+      "category": "전력 효율",
+      "affects": [
+        "electricity"
+      ],
+      "nameEn": "Compressed air: variable-speed drive and leak management",
+      "categoryEn": "Electricity efficiency"
+    },
+    {
+      "id": "led-lighting",
+      "name": "LED 조명·조명 제어",
+      "category": "전력 효율",
+      "affects": [
+        "electricity"
+      ],
+      "nameEn": "LED lighting and lighting controls",
+      "categoryEn": "Electricity efficiency"
+    },
+    {
+      "id": "motor-ie3",
+      "name": "고효율 전동기·인버터 펌프·팬",
+      "category": "전력 효율",
+      "affects": [
+        "electricity"
+      ],
+      "nameEn": "High-efficiency motors, VSD pumps and fans",
+      "categoryEn": "Electricity efficiency"
+    },
+    {
+      "id": "injection-electric",
+      "name": "사출기 전동화·히터 단열",
+      "category": "공정 효율",
+      "affects": [
+        "electricity"
+      ],
+      "nameEn": "All-electric injection moulding, heater insulation",
+      "categoryEn": "Process efficiency"
+    },
+    {
+      "id": "waste-heat",
+      "name": "보일러·공정 폐열 회수",
+      "category": "열 효율",
+      "affects": [
+        "city-gas"
+      ],
+      "nameEn": "Boiler and process waste-heat recovery",
+      "categoryEn": "Heat efficiency"
+    },
+    {
+      "id": "boiler-upgrade",
+      "name": "고효율 보일러·스팀 트랩 관리",
+      "category": "열 효율",
+      "affects": [
+        "city-gas"
+      ],
+      "nameEn": "High-efficiency boiler, steam-trap management",
+      "categoryEn": "Heat efficiency"
+    },
+    {
+      "id": "heat-pump",
+      "name": "산업용 히트펌프 전환",
+      "category": "연료 전환",
+      "affects": [
+        "city-gas",
+        "electricity"
+      ],
+      "nameEn": "Switch to industrial heat pumps",
+      "categoryEn": "Fuel switching"
+    },
+    {
+      "id": "forklift-electric",
+      "name": "지게차·업무 차량 전동화",
+      "category": "연료 전환",
+      "affects": [
+        "diesel-mobile",
+        "electricity"
+      ],
+      "nameEn": "Electric forklifts and company vehicles",
+      "categoryEn": "Fuel switching"
+    },
+    {
+      "id": "rooftop-solar",
+      "name": "지붕 태양광 자가소비",
+      "category": "재생에너지",
+      "affects": [
+        "electricity"
+      ],
+      "nameEn": "Rooftop solar for self-consumption",
+      "categoryEn": "Renewables"
+    },
+    {
+      "id": "re-procurement",
+      "name": "재생에너지 전력 구매 (녹색프리미엄·REC·PPA)",
+      "category": "재생에너지",
+      "affects": [
+        "electricity"
+      ],
+      "caveat": "인정 방식은 목표 기준(SBTi, 원청 요구)과 시장 기반 산정 여부에 따라 다릅니다.",
+      "nameEn": "Renewable electricity purchase (green tariffs, certificates, PPA)",
+      "categoryEn": "Renewables",
+      "caveatEn": "How purchases count depends on the target framework (SBTi, customer requirements) and on market-based accounting."
+    },
+    {
+      "id": "refrigerant-mgmt",
+      "name": "냉매 누출 점검·관리",
+      "category": "냉매",
+      "affects": [
+        "refrigerant"
+      ],
+      "nameEn": "Refrigerant leak checks and management",
+      "categoryEn": "Refrigerants"
+    },
+    {
+      "id": "ems",
+      "name": "에너지 관리 시스템(FEMS)·운전 최적화",
+      "category": "운영",
+      "affects": [
+        "electricity",
+        "city-gas"
+      ],
+      "nameEn": "Energy management system and operational optimisation",
+      "categoryEn": "Operations"
+    }
   ]
 }

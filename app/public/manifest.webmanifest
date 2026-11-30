@@ -1,0 +1,11 @@
+{
+  "name": "KYNES Net-Zero Roadmap",
+  "short_name": "Net-Zero Roadmap",
+  "description": "Open-source SBTi target and roadmap tool for SME suppliers. Data stays in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#1F4E8C",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

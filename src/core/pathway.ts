@@ -49,9 +49,9 @@ export function buildPathway(target: TargetResult, measures: Measure[], bauGrowt
 }
 
 /** Simple payback in years; null when there is no saving. */
-export function simplePayback(capexKrw: number, annualSavingKrw: number, subsidyPct = 0): number | null {
-  if (annualSavingKrw <= 0) return null;
-  return round((capexKrw * (1 - subsidyPct / 100)) / annualSavingKrw, 2);
+export function simplePayback(capex: number, annualSaving: number, subsidyPct = 0): number | null {
+  if (annualSaving <= 0) return null;
+  return round((capex * (1 - subsidyPct / 100)) / annualSaving, 2);
 }
 
 /**
@@ -68,15 +68,15 @@ export function cashflow(
   const out: CashflowPoint[] = [];
   let cumulative = 0;
   for (let year = fromYear; year <= toYear; year++) {
-    const investmentKrw = measures
+    const investment = measures
       .filter((m) => m.startYear === year)
-      .reduce((s, m) => s + m.capexKrw * (1 - subsidyPct / 100), 0);
-    const savingKrw = measures
+      .reduce((s, m) => s + m.capex * (1 - subsidyPct / 100), 0);
+    const saving = measures
       .filter((m) => m.startYear + savingLagYears <= year)
-      .reduce((s, m) => s + m.annualSavingKrw, 0);
-    const netKrw = savingKrw - investmentKrw;
-    cumulative += netKrw;
-    out.push({ year, investmentKrw: Math.round(investmentKrw), savingKrw: Math.round(savingKrw), netKrw: Math.round(netKrw), cumulativeKrw: Math.round(cumulative) });
+      .reduce((s, m) => s + m.annualSaving, 0);
+    const net = saving - investment;
+    cumulative += net;
+    out.push({ year, investment: Math.round(investment), saving: Math.round(saving), net: Math.round(net), cumulative: Math.round(cumulative) });
   }
   return out;
 }
@@ -87,7 +87,7 @@ export function cashflow(
  */
 export function breakEvenYear(points: CashflowPoint[]): number | null {
   let lastNegative = -1;
-  points.forEach((p, i) => { if (p.cumulativeKrw < 0) lastNegative = i; });
+  points.forEach((p, i) => { if (p.cumulative < 0) lastNegative = i; });
   if (lastNegative === -1 || lastNegative === points.length - 1) return null;
   return points[lastNegative + 1].year;
 }

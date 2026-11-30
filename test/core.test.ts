@@ -45,8 +45,8 @@ test('target: SBTi SME options by base year', () => {
 });
 
 const measures: Measure[] = [
-  { id: 'a', name: 'A', startYear: 2026, reductionT: 200, capexKrw: 100_000_000, annualSavingKrw: 50_000_000, origin: 'user' },
-  { id: 'b', name: 'B', startYear: 2028, reductionT: 300, capexKrw: 400_000_000, annualSavingKrw: 80_000_000, origin: 'user' },
+  { id: 'a', name: 'A', startYear: 2026, reductionT: 200, capex: 100_000_000, annualSaving: 50_000_000, origin: 'user' },
+  { id: 'b', name: 'B', startYear: 2028, reductionT: 300, capex: 400_000_000, annualSaving: 80_000_000, origin: 'user' },
 ];
 
 test('pathway: linear target path, measures from start year, gap', () => {
@@ -75,10 +75,10 @@ test('finance: payback with and without subsidy; no saving → null', () => {
 
 test('finance: cumulative cash flow and break-even year', () => {
   const cf = cashflow(measures, 2026, 2032, 50);
-  assert.equal(cf[0].investmentKrw, 50_000_000);
-  assert.equal(cf[0].savingKrw, 0);
-  assert.equal(cf[1].savingKrw, 50_000_000);
-  assert.equal(cf[2].investmentKrw, 200_000_000);
-  assert.equal(cf[3].savingKrw, 130_000_000);
+  assert.equal(cf[0].investment, 50_000_000);
+  assert.equal(cf[0].saving, 0);
+  assert.equal(cf[1].saving, 50_000_000);
+  assert.equal(cf[2].investment, 200_000_000);
+  assert.equal(cf[3].saving, 130_000_000);
   assert.equal(breakEvenYear(cf), 2030);
 });
