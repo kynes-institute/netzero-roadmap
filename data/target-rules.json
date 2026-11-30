@@ -1,7 +1,158 @@
 [
   {
+    "id": "sbti-sme-near-term-v4.1",
+    "label": "SBTi 중소기업 단기 목표 최소 감축률 (검증 체크리스트 v4.1 표 1)",
+    "labelEn": "SBTi SME near-term minimum ambition (Target Validation Checklist v4.1, Table 1)",
+    "targetYear": 2030,
+    "reductionPctByBaseYear": {
+      "2015": 63.0,
+      "2016": 58.8,
+      "2017": 54.6,
+      "2018": 50.4,
+      "2019": 46.2,
+      "2020": 42.0,
+      "2021": 37.8,
+      "2022": 33.6,
+      "2023": 29.4,
+      "2024": 25.2,
+      "2025": 21.0,
+      "2026": 16.8
+    },
+    "reductionPctTable": {
+      "2015": {
+        "2030": 63.0,
+        "2031": 67.2,
+        "2032": 71.4,
+        "2033": 75.6,
+        "2034": 79.8,
+        "2035": 84.0,
+        "2036": 88.2,
+        "2037": 92.4
+      },
+      "2016": {
+        "2030": 58.8,
+        "2031": 63.0,
+        "2032": 67.2,
+        "2033": 71.4,
+        "2034": 75.6,
+        "2035": 79.8,
+        "2036": 84.0,
+        "2037": 88.2
+      },
+      "2017": {
+        "2030": 54.6,
+        "2031": 58.8,
+        "2032": 63.0,
+        "2033": 67.2,
+        "2034": 71.4,
+        "2035": 75.6,
+        "2036": 79.8,
+        "2037": 84.0
+      },
+      "2018": {
+        "2030": 50.4,
+        "2031": 54.6,
+        "2032": 58.8,
+        "2033": 63.0,
+        "2034": 67.2,
+        "2035": 71.4,
+        "2036": 75.6,
+        "2037": 79.8
+      },
+      "2019": {
+        "2030": 46.2,
+        "2031": 50.4,
+        "2032": 54.6,
+        "2033": 58.8,
+        "2034": 63.0,
+        "2035": 67.2,
+        "2036": 71.4,
+        "2037": 75.6
+      },
+      "2020": {
+        "2030": 42.0,
+        "2031": 46.2,
+        "2032": 50.4,
+        "2033": 54.6,
+        "2034": 58.8,
+        "2035": 63.0,
+        "2036": 67.2,
+        "2037": 71.4
+      },
+      "2021": {
+        "2030": 37.8,
+        "2031": 42.0,
+        "2032": 46.2,
+        "2033": 50.4,
+        "2034": 54.6,
+        "2035": 58.8,
+        "2036": 63.0,
+        "2037": 67.2
+      },
+      "2022": {
+        "2030": 33.6,
+        "2031": 37.8,
+        "2032": 42.0,
+        "2033": 46.2,
+        "2034": 50.4,
+        "2035": 54.6,
+        "2036": 58.8,
+        "2037": 63.0
+      },
+      "2023": {
+        "2030": 29.4,
+        "2031": 33.6,
+        "2032": 37.8,
+        "2033": 42.0,
+        "2034": 46.2,
+        "2035": 50.4,
+        "2036": 54.6,
+        "2037": 58.8
+      },
+      "2024": {
+        "2030": 25.2,
+        "2031": 29.4,
+        "2032": 33.6,
+        "2033": 37.8,
+        "2034": 42.0,
+        "2035": 46.2,
+        "2036": 50.4,
+        "2037": 54.6
+      },
+      "2025": {
+        "2030": 21.0,
+        "2031": 25.2,
+        "2032": 29.4,
+        "2033": 33.6,
+        "2034": 37.8,
+        "2035": 42.0,
+        "2036": 46.2,
+        "2037": 50.4
+      },
+      "2026": {
+        "2030": 16.8,
+        "2031": 21.0,
+        "2032": 25.2,
+        "2033": 29.4,
+        "2034": 33.6,
+        "2035": 37.8,
+        "2036": 42.0,
+        "2037": 46.2
+      }
+    },
+    "source": {
+      "title": "SBTi Services, Target Validation Application Checklist for SMEs v4.1, section 2.1.1, Table 1 (Minimum near-term scope 1 and 2 ambition)",
+      "url": "https://docs.sbtiservices.com/resources/TargetValidationApplicationChecklistforSMEs.pdf",
+      "version": "Version 4.1, July 2026",
+      "accessed": "2026-11-30"
+    },
+    "note": "검증 체크리스트 v4.1 2.1.1절 표 1의 최소 감축률(4.2% × (목표연도 − 기준연도))을 기준연도 2015~2026년, 목표연도 2030~2037년 전체 칸 그대로 옮겼습니다. 같은 식은 SME FAQ v6.2 Q41과 SME Criteria Assessment Indicators v1.2 NT C16(16.1)에도 있습니다. 목표연도는 제출일로부터 5~10년이어야 하며 2030년을 권장합니다(체크리스트 2.1.1, NT C13·NT R7). 최소값이므로 더 높은 감축률을 선택할 수 있습니다. 이 표는 기업 단기 기준 v5.3.1과 기업 넷제로 표준 V1.3에 따른 것입니다.",
+    "noteEn": "Minimum reductions (4.2% × (target year − base year)) copied cell by cell from Checklist v4.1 section 2.1.1 Table 1 for base years 2015–2026 and target years 2030–2037. The same formula appears in SME FAQs v6.2 Q41 and SME Criteria Assessment Indicators v1.2, NT C16 (16.1). The target year must be 5–10 years from submission; 2030 is recommended (Checklist 2.1.1, NT C13, NT R7). It is a minimum; a higher reduction may be chosen. The table follows Corporate Near-Term Criteria v5.3.1 and Corporate Net-Zero Standard V1.3."
+  },
+  {
     "id": "sbti-sme-near-term-v1",
-    "label": "SBTi 중소기업 트랙 단기 목표 (Scope 1·2 절대량, 2030)",
+    "label": "(구 기준) SBTi Corporate Manual v2.1 표 7 중소기업 선택지 (2030, 2024년 3월 폐지 문서)",
+    "labelEn": "(Legacy) SBTi Corporate Manual v2.1 Table 7 SME options (2030; document retired March 2024)",
     "targetYear": 2030,
     "reductionPctByBaseYear": {
       "2018": 50,
@@ -24,43 +175,18 @@
       "version": "April 2023",
       "accessed": "2026-11-29"
     },
-    "note": "2018~2022년 기준연도의 감축률은 원문 표에서 확인했습니다. 2023년 이후 기준연도는 SBTi 검증 포털에서 연도별로 추가되며, 이 데이터셋은 같은 42%를 가정하고 '확인 필요'로 표시합니다. SBTi 기업 넷제로 표준 v2.0은 2028년부터 의무 적용 예정입니다.",
-    "labelEn": "SBTi SME near-term target (absolute Scope 1·2, 2030)",
-    "noteEn": "Reduction rates for base years 2018–2022 are taken from the source table. Base years from 2023 are added year by year in the SBTi validation portal; this dataset assumes the same 42% and marks them \"to be confirmed\". The SBTi Corporate Net-Zero Standard v2.0 is scheduled to become mandatory from 2028."
-  },
-  {
-    "id": "sbti-sme-near-term-v4.1",
-    "label": "SBTi 중소기업 단기 목표 최소 감축률 (검증 체크리스트 v4.1 표 1, 목표연도 2030)",
-    "targetYear": 2030,
-    "reductionPctByBaseYear": {
-      "2015": 63,
-      "2016": 58.8,
-      "2017": 54.6,
-      "2018": 50.4,
-      "2019": 46.2,
-      "2020": 42,
-      "2021": 37.8,
-      "2022": 33.6,
-      "2023": 29.4,
-      "2024": 25.2,
-      "2025": 21,
-      "2026": 16.8
-    },
-    "source": {
-      "title": "SBTi Services, Target Validation Application Checklist for SMEs v4.1, Table 1 (Minimum near-term scope 1 and 2 ambition)",
-      "url": "https://docs.sbtiservices.com/resources/TargetValidationApplicationChecklistforSMEs.pdf",
-      "version": "Version 4.1, July 2026",
-      "accessed": "2026-11-30"
-    },
-    "note": "SBTi 기업 단기 기준 v5.3.1에 따른 절대 감축 최소값(4.2% × (목표연도 − 기준연도))입니다. 표 1의 2030년 열을 옮겼습니다. 최소값이므로 더 높은 감축률을 선택할 수 있습니다.",
-    "labelEn": "SBTi SME near-term minimum ambition (Validation Checklist v4.1, Table 1, 2030 target)",
-    "noteEn": "Minimum absolute reduction under SBTi Corporate Near-Term Criteria v5.3.1: 4.2% × (target year − base year), from the 2030 column of Table 1. It is a minimum; a higher reduction may be chosen."
+    "note": "이전 버전과의 비교용 선택지입니다. 2018~2022년 기준연도 감축률은 Corporate Manual v2.1(2023년 4월) 표 7에서 옮겼고, 2023년 이후 기준연도는 같은 42%를 가정해 '확인 필요'로 표시합니다. SBTi 기업 넷제로 표준 V2.0 기준서의 개정 이력(버전 1.2, 2024-03-13)에 Corporate Manual은 폐지(retired)된 문서로 기록되어 있습니다. 현재 중소기업 검증에는 검증 체크리스트 v4.1 표 1의 최소 감축률이 적용되며, 2018·2019년 기준연도에서는 이 선택지(50%·46%)가 그 최소값(50.4%·46.2%)보다 낮습니다.",
+    "noteEn": "Kept for comparison with earlier versions. Rates for base years 2018–2022 come from Corporate Manual v2.1 (April 2023) Table 7; base years from 2023 assume the same 42% and are marked \"to be confirmed\". The version history of the Corporate Net-Zero Standard V2.0 criteria (version 1.2, 2024-03-13) records the Corporate Manual as retired. Current SME validation uses the minimum in Checklist v4.1 Table 1; for base years 2018 and 2019 this option (50%, 46%) is below that minimum (50.4%, 46.2%)."
   },
   {
     "id": "sbti-sme-net-zero-2050",
     "label": "SBTi 중소기업 넷제로 장기 목표 (2050년까지 90% 이상 감축)",
+    "labelEn": "SBTi SME long-term net-zero target (≥90% by 2050)",
     "targetYear": 2050,
     "reductionPctByBaseYear": {
+      "2015": 90,
+      "2016": 90,
+      "2017": 90,
       "2018": 90,
       "2019": 90,
       "2020": 90,
@@ -71,13 +197,12 @@
       "2025": 90
     },
     "source": {
-      "title": "SBTi Small and Medium-sized Enterprises (SMEs) FAQs, Q16 (long-term targets)",
-      "url": "https://files.sciencebasedtargets.org/production/files/FAQs-for-SMEs.pdf",
-      "version": "June 2024",
-      "accessed": "2026-11-29"
+      "title": "SBTi Services, SME FAQs v6.2, Q25–Q26; Target Validation Application Checklist for SMEs v4.1, sections 2.1.2–2.1.3",
+      "url": "https://docs.sbtiservices.com/resources/FAQsforSMEs.pdf",
+      "version": "FAQs Version 6.2, July 2026; Checklist Version 4.1, July 2026",
+      "accessed": "2026-11-30"
     },
-    "note": "SBTi 중소기업 넷제로 목표는 Scope 1·2·3 배출을 2050년까지 최소 90% 절대 감축하고 남은 배출을 영구 제거로 상쇄하는 구조입니다. 이 도구는 Scope 1·2만 계산하므로 Scope 3 목표는 별도로 설정해야 합니다. 장기 목표는 2030 단기 목표와 함께 설정합니다.",
-    "labelEn": "SBTi SME long-term net-zero target (≥90% by 2050)",
-    "noteEn": "An SBTi SME net-zero target means cutting Scope 1, 2 and 3 emissions by at least 90% by 2050 and neutralising the remainder with permanent removals. This tool covers Scope 1·2 only, so a Scope 3 target must be set separately. Long-term targets are set together with a 2030 near-term target."
+    "note": "SME FAQ v6.2 Q25에 따르면 넷제로 목표를 세우는 중소기업은 목표연도(늦어도 2050년)까지 Scope 1·2·3 배출을 최소 90% 줄이고 남은 배출을 중화(neutralize)해야 합니다. 체크리스트 v4.1 2.1.2~2.1.3절은 넷제로 감축률을 90~100%에서 선택하고 기준연도를 2015~2025년으로 둡니다. 이 도구는 Scope 1·2만 계산하므로 Scope 3 목표는 별도로 설정해야 합니다. 넷제로 장기 목표는 1.5°C 경로의 단기 목표와 함께 설정합니다(FAQ Q26).",
+    "noteEn": "Under SME FAQs v6.2 Q25, SMEs committing to net-zero must cut Scope 1, 2 and 3 emissions by at least 90% by the target year (2050 at the latest) and neutralise the remainder. Checklist v4.1 sections 2.1.2–2.1.3 allow a net-zero reduction of 90–100% and base years 2015–2025. This tool covers Scope 1·2 only, so a Scope 3 target must be set separately. Long-term net-zero targets are set together with 1.5°C-aligned near-term targets (FAQ Q26)."
   }
 ]

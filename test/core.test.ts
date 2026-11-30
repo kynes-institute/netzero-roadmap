@@ -7,7 +7,7 @@ import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
 const F = JSON.parse(readFileSync(new URL('../data/factors.kr.json', import.meta.url), 'utf8'));
 const factors: EmissionFactor[] = F.profiles['kr-ets4-sar'].factors;
 const rules: TargetRule[] = JSON.parse(readFileSync(new URL('../data/target-rules.json', import.meta.url), 'utf8'));
-const sbti = rules[0];
+const sbti = rules.find((r) => r.id === 'sbti-sme-near-term-v1')!; // legacy Corporate Manual v2.1 option
 
 test('emissions: electricity uses the ETS-4 fixed factor', () => {
   const r = computeEmissions([{ factorId: 'electricity', amount: 1000 }], factors);

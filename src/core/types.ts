@@ -53,8 +53,13 @@ export interface TargetRule {
   id: string;
   label: string;
   targetYear: number;
-  /** Required absolute reduction (%) by base year. Missing years are not supported by the rule. */
+  /** Required absolute reduction (%) by base year for `targetYear`. Missing years are not supported by the rule. */
   reductionPctByBaseYear: Record<string, number>;
+  /**
+   * Optional two-way table: reduction (%) by base year, then by target year (e.g. SBTi SME Checklist v4.1 Table 1).
+   * When present, `computeTarget` can use any target year listed in the table.
+   */
+  reductionPctTable?: Record<string, Record<string, number>>;
   /** Base years whose percentage could not be confirmed against the primary source. */
   unconfirmedBaseYears?: string[];
   source: SourceRef;
