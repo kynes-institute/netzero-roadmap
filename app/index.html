@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>KYNES 감축 로드맵 · 협력사 감축목표·이행 로드맵 작성 도구</title>
   <meta name="description" content="탄소중립 경로와 자연·생물다양성(TNFD LEAP) 보고서를 브라우저에서 작성하는 오픈소스 도구. 고지서 수치로 Scope 1·2 배출량, SBTi 중소기업 기준 목표, 연도별 로드맵을, 사업장 위치로 보호지역 근접성·물 스트레스와 TNFD 핵심지표를 정리합니다. 데이터는 브라우저에만 저장됩니다.">
   <meta property="og:title" content="KYNES 감축 로드맵">
@@ -16,7 +17,7 @@
 <body>
   <header class="topbar no-print">
     <button id="home" class="brand" aria-label="Home"><img src="./logo.png" alt="" height="28"><span><strong id="brand-name">KYNES 감축 로드맵</strong><small id="brand-sub">KYNES Net-Zero Roadmap</small></span></button>
-    <div class="topbar__right"><span class="tracks" role="group" aria-label="작성 영역"><button data-track="roadmap" aria-pressed="true">탄소중립 경로</button><button data-track="nature" aria-pressed="false">자연·생물다양성</button></span><span class="pill pill--sand" id="sample-pill" hidden>예시 데이터</span><span class="pill" id="pill-local">브라우저 저장 · 서버 전송 없음</span><span class="langs" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="false">KO</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">JA</button><button data-lang="zh" aria-pressed="false" lang="zh-Hans">ZH</button></span><a id="oss-link" href="https://github.com/kynes-institute/netzero-roadmap" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="topbar__right"><span class="tracks" role="group" aria-label="작성 영역"><button data-track="roadmap" aria-pressed="true">탄소중립 경로</button><button data-track="nature" aria-pressed="false">자연·생물다양성</button></span><span class="pill pill--sand" id="sample-pill" hidden>예시 데이터</span><span class="pill" id="pill-local">브라우저 저장 · 서버 전송 없음</span><span class="langs" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="false">KO</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">JA</button><button data-lang="zh" aria-pressed="false" lang="zh-Hans">ZH</button></span><a id="oss-link" href="https://github.com/kynes-institute/netzero-roadmap" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     <nav id="stepper" class="tabs" aria-label="작성 단계" hidden></nav>
   </header>
   <main id="app" class="container"></main>

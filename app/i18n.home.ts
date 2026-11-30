@@ -23,7 +23,7 @@ const ko: HomeDict = {
   },
   nature: {
     h: '자연·생물다양성',
-    lines: ['사업장 좌표로 보호지역 근접성(한국 국립공원)과 물 스트레스를 확인합니다.', '업종별 자연 의존·영향과 위험·기회를 등급 합산 없이 정성적으로 정리합니다.', 'TNFD 핵심지표 19개와 권고 공시 14개 항목의 초안을 작성합니다(TNFD LEAP 방식).'],
+    lines: ['사업장 좌표로 보호지역 근접성(한국 국립공원, 잉글랜드 지정지역, 미국 PAD-US GAP 1·2, 일본 자연공원지역)과 물 스트레스를 확인합니다.', '업종별 자연 의존·영향과 위험·기회를 등급 합산 없이 정성적으로 정리합니다.', 'TNFD 핵심지표 19개와 권고 공시 14개 항목의 초안을 작성합니다(TNFD LEAP 방식).'],
     sample: '예시 사업장 보기', new: '사업장 입력 시작', resume: '작성 중인 사업장 열기',
   },
   needH: '준비할 자료',
@@ -45,7 +45,7 @@ const en: HomeDict = {
   },
   nature: {
     h: 'Nature and biodiversity',
-    lines: ['Protected-area proximity (Korean national parks) and water stress from site coordinates.', 'Priority dependencies, impacts, risks and opportunities by sector, recorded qualitatively without summing ratings.', 'Draft values for the 19 TNFD core global metrics and wording for the 14 recommended disclosures (TNFD LEAP approach).'],
+    lines: ['Protected-area proximity (Korean national parks, designated sites in England, US PAD-US GAP 1–2 areas, Japanese natural park areas) and water stress from site coordinates.', 'Priority dependencies, impacts, risks and opportunities by sector, recorded qualitatively without summing ratings.', 'Draft values for the 19 TNFD core global metrics and wording for the 14 recommended disclosures (TNFD LEAP approach).'],
     sample: 'See example sites', new: 'Begin with sites', resume: 'Open saved sites',
   },
   needH: 'What you need',
@@ -67,7 +67,7 @@ const ja: HomeDict = {
   },
   nature: {
     h: '自然・生物多様性',
-    lines: ['事業所の座標から保護地域への近接性（韓国の国立公園）と水ストレスを確認します。', '業種別の自然への依存・影響とリスク・機会を、評価を合算せず定性的に整理します。', 'TNFD コア・グローバル指標19項目と推奨開示14項目の草案を作成します（TNFD LEAP アプローチ）。'],
+    lines: ['事業所の座標から保護地域への近接性（韓国の国立公園、イングランドの指定地域、米国 PAD-US の GAP 1·2、日本の自然公園地域）と水ストレスを確認します。', '業種別の自然への依存・影響とリスク・機会を、評価を合算せず定性的に整理します。', 'TNFD コア・グローバル指標19項目と推奨開示14項目の草案を作成します（TNFD LEAP アプローチ）。'],
     sample: '例の事業所を表示', new: '事業所の入力から開始', resume: '保存した事業所を開く',
     langNote: 'この領域の画面は現在英語で表示されます。',
   },
@@ -90,7 +90,7 @@ const zh: HomeDict = {
   },
   nature: {
     h: '自然·生物多样性',
-    lines: ['依据场所坐标确认与保护地的距离（韩国国家公园）和水资源压力。', '按行业定性整理对自然的依赖、影响及风险与机遇，不对评级进行加总。', '编制 TNFD 19项核心全球指标和14项建议披露的草稿（TNFD LEAP 方法）。'],
+    lines: ['依据场所坐标确认与保护地的距离（韩国国家公园、英格兰指定地区、美国 PAD-US GAP 1·2、日本自然公园地区）和水资源压力。', '按行业定性整理对自然的依赖、影响及风险与机遇，不对评级进行加总。', '编制 TNFD 19项核心全球指标和14项建议披露的草稿（TNFD LEAP 方法）。'],
     sample: '查看示例场所', new: '从录入场所开始', resume: '打开已保存的场所',
     langNote: '该领域的界面目前以英文显示。',
   },

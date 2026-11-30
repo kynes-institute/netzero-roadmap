@@ -31,4 +31,22 @@ function precacheList(): Plugin {
   };
 }
 
-export default defineConfig({ root: 'app', base: './', plugins: [precacheList()], build: { outDir: '../dist', emptyOutDir: true, target: 'es2022' } });
+/**
+ * Content Security Policy for the built app. `connect-src 'self'` and `script-src 'self'` mean the browser itself
+ * refuses any request to another origin and any inline script, even if a defect elsewhere let markup through.
+ * Inline style attributes are used by the charts, hence 'unsafe-inline' for styles only. Build only: the dev server
+ * needs its own client script and WebSocket.
+ */
+export const CSP = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+  "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'",
+].join('; ');
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'kynes-csp',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${CSP}">`),
+  };
+}
+
+export default defineConfig({ root: 'app', base: './', plugins: [contentSecurityPolicy(), precacheList()], build: { outDir: '../dist', emptyOutDir: true, target: 'es2022' } });

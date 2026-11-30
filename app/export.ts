@@ -1,4 +1,5 @@
-import writeXlsxFile from 'write-excel-file';
+/** The XLSX writer (with its ZIP library) is loaded on the first Excel export, not with the page. */
+const xlsxWriter = async () => (await import('write-excel-file')).default;
 import type { Dict, Lang } from './i18n.ts';
 import { toCsv, pickLang } from '../src/core/index.ts';
 import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet, MarketBasedResult, EnergyBreakdown, Scope3Result, Scope3Line, Scope3Category } from '../src/core/index.ts';
@@ -53,13 +54,13 @@ export async function downloadXlsx(S: any, r: Calc, T: Dict, name: string, extra
   const [ledger, ...rest] = extra;
   const data = [emissions, measures, path, ...(ledger ? [ledger.rows] : []), ...rest.map((x) => x.rows)];
   const sheets = [...T.csv.sheets.slice(0, ledger ? 4 : 3), ...rest.map((x) => x.name)];
-  const blob = (await writeXlsxFile(data as any, { sheets })) as unknown as Blob;
+  const blob = (await (await xlsxWriter())(data as any, { sheets })) as unknown as Blob;
   save(blob, name);
 }
 
 /** Workbook with the given sheets (used by the Nature report). */
 export async function downloadWorkbook(sheets: Sheet[], name: string) {
-  const blob = (await writeXlsxFile(sheets.map((x) => x.rows) as any, { sheets: sheets.map((x) => x.name) })) as unknown as Blob;
+  const blob = (await (await xlsxWriter())(sheets.map((x) => x.rows) as any, { sheets: sheets.map((x) => x.name) })) as unknown as Blob;
   save(blob, name);
 }
 

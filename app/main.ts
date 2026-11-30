@@ -1,5 +1,5 @@
 import './styles.css';
-import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE, tnfdQuestionnaire } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, cashflowStartYear, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE, tnfdQuestionnaire } from '../src/core/index.ts';
 import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult, Instrument, InstrumentType, EnergyContentData, Scope3Data, Scope3Factor, Scope3Input, Relevance, GhgInput } from '../src/core/index.ts';
 import tnfdMetrics from '../data/nature/tnfd-core-metrics.json' with { type: 'json' };
 import scope3Data from '../data/scope3.json' with { type: 'json' };
@@ -83,9 +83,75 @@ function blankState(country = defaultCountry()): State {
   const c = COUNTRIES[country] ?? COUNTRIES.KR;
   return { v: 2, layout: 3, step: 1, isSample: false, country: c.id, profile: c.defaultProfile, ruleId: rules[0].id, company: { name: '', sector: '', sites: 1, baseYear: 2025 }, activity: {}, measures: [], subsidyPct: 0, growthPct: 0 };
 }
-/** Accepts v1 (Korea-only) and v2 states. */
+const numOpt = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+const numOr = (v: unknown, d: number): number => numOpt(v) ?? d;
+const intOpt = (v: unknown): number | undefined => (Number.isInteger(v) ? (v as number) : undefined);
+const strOr = (v: unknown, d = ''): string => (typeof v === 'string' ? v : d);
+const objOr = (v: unknown): Record<string, any> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, any>) : {});
+const arrOr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
+const numRecord = (v: unknown, min = -Infinity): Record<string, number> => Object.fromEntries(Object.entries(objOr(v)).filter(([, x]) => numOpt(x) !== undefined && (x as number) >= min));
+
+/**
+ * Work files come from outside (e.g. a supplier sends one). Every field is coerced to the type the screens expect,
+ * so that no value from a file reaches the page as markup; unknown fields are dropped.
+ */
+function sanitiseState(x: any): State {
+  const c = objOr(x.company);
+  const country = COUNTRIES[strOr(x.country)] ? x.country as string : 'KR';
+  const pack = COUNTRIES[country];
+  const baseYear = BASE_YEARS.includes(c.baseYear) ? c.baseYear as number : 2025;
+  const s3 = x.scope3 ? objOr(x.scope3) : null;
+  const cat = (v: unknown) => (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 15 ? v as number : 1);
+  const helper = x.helper ? objOr(x.helper) : null;
+  return {
+    v: 2, layout: 3,
+    step: Math.min(REPORT_STEP, Math.max(0, intOpt(x.step) ?? 1)),
+    isSample: x.isSample === true,
+    country,
+    profile: pack.profiles[strOr(x.profile)] ? x.profile : pack.defaultProfile,
+    ruleId: rules.some((r) => r.id === x.ruleId) ? x.ruleId : rules[0].id,
+    company: {
+      name: strOr(c.name), sector: strOr(c.sector), sites: Math.max(1, intOpt(c.sites) ?? 1), baseYear,
+      ...Object.fromEntries((['employees', 'revenue', 'assets', 'eurRate'] as const).filter((k) => (numOpt(c[k]) ?? -1) >= 0).map((k) => [k, c[k]])),
+      ...(typeof c.boundary === 'string' && c.boundary ? { boundary: c.boundary } : {}),
+    },
+    ...(x.sbti ? { sbti: Object.fromEntries(Object.entries(objOr(x.sbti)).filter(([k, v]) => ['fiOg', 'sector', 'subsidiary', 'flag'].includes(k) && typeof v === 'string' && /^[\w-]*$/.test(v))) } : {}),
+    ...(numOpt(x.scope2Market) !== undefined ? { scope2Market: x.scope2Market } : {}),
+    instruments: arrOr(x.instruments).map((i, k) => {
+      const o = objOr(i); const type = INSTRUMENT_TYPES.includes(o.type) ? o.type as InstrumentType : 'rec';
+      return { id: `i${k}`, type, mwh: Math.max(0, numOr(o.mwh, 0)), ...(intOpt(o.vintage) !== undefined ? { vintage: o.vintage } : {}),
+        ...(typeof o.ref === 'string' ? { ref: o.ref } : {}), ...(typeof o.note === 'string' ? { note: o.note } : {}),
+        qualityConfirmed: o.qualityConfirmed === true, ...(type === 'onsite' ? { certificatesRetained: o.certificatesRetained === true } : {}) };
+    }),
+    ...(intOpt(x.targetYear) !== undefined ? { targetYear: x.targetYear } : {}),
+    activity: numRecord(x.activity, 0),
+    measures: arrOr(x.measures).map((m, k) => {
+      const o = objOr(m);
+      return { id: `m${k}`, name: strOr(o.name), startYear: intOpt(o.startYear) ?? baseYear + 1, reductionT: numOr(o.reductionT, 0), capex: numOr(o.capex, 0), saving: numOr(o.saving, 0), ...(o.scope === '3' ? { scope: '3' as const } : {}) };
+    }),
+    subsidyPct: Math.min(100, Math.max(0, numOr(x.subsidyPct, 0))),
+    growthPct: numOr(x.growthPct, 0),
+    longTerm: x.longTerm === true,
+    longTermScope3: x.longTermScope3 === true,
+    ...(x.prices ? { prices: numRecord(x.prices) } : {}),
+    ...(helper ? { helper: { row: Math.max(0, intOpt(helper.row) ?? 0), changes: numRecord(helper.changes), elecAdd: numOr(helper.elecAdd, 0) } } : {}),
+    ...(s3 ? { scope3: {
+      screening: Object.fromEntries(Object.entries(objOr(s3.screening)).filter(([k]) => /^(?:[1-9]|1[0-5])$/.test(k)).map(([k, v]) => {
+        const o = objOr(v); return [k, { relevance: RELEVANCE.includes(o.relevance) ? o.relevance as Relevance : 'unknown', reason: strOr(o.reason) }];
+      })),
+      activities: arrOr(s3.activities).map((a, k) => { const o = objOr(a); return { id: `a${k}`, category: cat(o.category), factorId: strOr(o.factorId), amount: Math.max(0, numOr(o.amount, 0)) }; }),
+      spend: arrOr(s3.spend).map((a, k) => { const o = objOr(a); return { id: `s${k}`, category: cat(o.category), amount: Math.max(0, numOr(o.amount, 0)), currency: strOr(o.currency), factor: Math.max(0, numOr(o.factor, 0)), source: strOr(o.source), ...(intOpt(o.year) !== undefined ? { year: o.year } : {}) }; }),
+    } } : {}),
+  };
+}
+
+/** Accepts v1 (Korea-only) and v2 states; the result is type-checked field by field (see sanitiseState). */
 export function migrate(s: any): State | null {
-  if (!s || !s.company || !s.activity) return null;
+  const out = migrateShape(s);
+  return out ? sanitiseState(out) : null;
+}
+function migrateShape(s: any): State | null {
+  if (!s || typeof s !== 'object' || !s.company || typeof s.company !== 'object' || !s.activity || typeof s.activity !== 'object') return null;
   // Round 3 inserted the Scope 3 step at index 3: move older states that were on step 3 or later by one.
   const relayout = (x: any): State => (x.layout === 3 ? x : { ...x, layout: 3, step: typeof x.step === 'number' && x.step >= 3 ? x.step + 1 : x.step });
   if (s.v === 2) return relayout(s);
@@ -164,7 +230,7 @@ export function calc() {
   const milestones = target ? [{ year: target.targetYear, emissions: target.targetEmissions }, ...(longTarget ? [{ year: longTarget.targetYear, emissions: longTarget.targetEmissions }] : [])] : [];
   const path = target ? buildMilestonePathway(target.baseYear, em.total, milestones, measures12, S.growthPct) : null;
   const nearGap = path && target ? Math.max(0, (path.points.find((p) => p.year === target.targetYear)?.plannedPath ?? 0) - target.targetEmissions) : 0;
-  const cf = target ? cashflow(measures, target.baseYear + 1, target.targetYear + 5, S.subsidyPct) : [];
+  const cf = target ? cashflow(measures, cashflowStartYear(target.baseYear, measures), target.targetYear + 5, S.subsidyPct) : [];
   const market = computeMarketBased(em.lines, instrumentsForCalc(), { reportingYear: S.company.baseYear, factorValue });
   const energy = energyBreakdown(em.lines, ENERGY, c.id, { onsiteRenewableMWh: market.onsiteRenewableMWh, purchasedRenewableMWh: market.claimedMWh });
   const s3 = computeScope3(scope3Input(), scope3Factors());
@@ -256,7 +322,7 @@ function precheckPanel(): string {
   const items = precheck(); const sb = S.sbti ?? {};
   const sel = (k: keyof typeof T.sb.qs) => `<label>${T.sb.qs[k]}<select data-bind="sbti.${k}">${Object.entries(T.sb.opt).map(([v, l]) => `<option value="${v}" ${(sb[k] ?? '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const rows = items.map((it) => `<tr data-crit="${it.id}" data-status="${it.status}"><td>${esc(loc(it, 'label'))}${it.sub ? `<ul class="sub">${it.sub.map((x) => `<li>${stBadge(x.status)} ${esc(SUB_LABEL[x.id](sbtiSet.thresholds))} <span class="src">${esc(x.observed)}</span></li>`).join('')}</ul>` : ''}</td><td>${stBadge(it.status)}</td><td class="tab">${esc(it.observed)}</td><td class="src">${esc(it.ref)}</td></tr>`).join('');
-  const src = Object.values(sbtiSet.sources).map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ');
+  const src = Object.values(sbtiSet.sources).map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ');
   return `<section class="card precheck" id="sbti-precheck"><h2>${T.sb.h}</h2><p class="hint">${T.sb.hint}</p>
     <div class="form form--inline">${sel('fiOg')}${sel('sector')}${sel('subsidiary')}${sel('flag')}</div>
     <div class="table-wrap"><table class="table"><thead><tr><th>${T.sb.th.c}</th><th>${T.sb.th.s}</th><th>${T.sb.th.o}</th><th>${T.sb.th.r}</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -268,7 +334,7 @@ function ledgerTable(): string {
   if (!rows.length) return `<p class="empty">${T.em.empty}</p>`;
   const th = T.lg.th;
   return `<div class="table-wrap"><table class="table table--ledger" id="ledger"><thead><tr><th>${th.src}</th><th>${th.scope}</th><th>${th.formula}</th><th>${th.gwp}</th><th>${th.status}</th><th>${th.source}</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td>Scope&nbsp;${r.scope}</td><td class="tab formula">${esc(r.formula)}</td><td>${esc(r.gwp)}</td><td><span class="st st--${r.factorStatus}">${T.status[r.factorStatus]}</span></td><td class="src"><a href="${r.sourceUrl}" target="_blank" rel="noopener">${esc(r.sourceTitle)}</a><br>${esc(r.sourceVersion)}</td></tr>`).join('')}
+    ${rows.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td>Scope&nbsp;${r.scope}</td><td class="tab formula">${esc(r.formula)}</td><td>${esc(r.gwp)}</td><td><span class="st st--${r.factorStatus}">${T.status[r.factorStatus]}</span></td><td class="src"><a href="${r.sourceUrl}" target="_blank" rel="noopener noreferrer">${esc(r.sourceTitle)}</a><br>${esc(r.sourceVersion)}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
@@ -356,7 +422,7 @@ function energyLedger(): string {
   if (!rows.length) return '';
   const src = [...new Set((ENERGY.fuels[C().id] ?? []).filter((f) => rows.some((r) => r.factorId === f.factorId) && f.source).map((f) => f.source))].map((k) => ENERGY.sources[k]).filter(Boolean);
   return `<h3>${T.ener.ledgerH}</h3><div class="table-wrap"><table class="table table--ledger" id="energy-ledger"><tbody>${rows.map((r) => `<tr><td>${esc(r.factorId)}</td><td class="tab formula">${esc(r.formula)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="src">${T.ener.src}: ${src.map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ')}</p>`;
+    <p class="src">${T.ener.src}: ${src.map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ')}</p>`;
 }
 
 function marketLedger(): string {
@@ -382,7 +448,7 @@ function instrumentRegister(): string {
 }
 
 
-const s3src = () => Object.values(S3DATA.sources).map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ');
+const s3src = () => Object.values(S3DATA.sources).map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ');
 const s3cat = (n: number) => S3DATA.categories.find((c) => c.n === n)!;
 const s3name = (n: number) => { const c = s3cat(n); return loc(c, 'name'); };
 function s3Notes(): string[] {
@@ -420,7 +486,7 @@ function scope3Ledger(): string {
   const { s3 } = calc();
   if (!s3.lines.length) return '';
   return `<h3>${T.s3.ledgerH}</h3><div class="table-wrap"><table class="table table--ledger" id="s3-ledger"><thead><tr><th>${T.lg.th.src}</th><th>${T.lg.th.scope}</th><th>${T.lg.th.formula}</th><th>${T.lg.th.gwp}</th><th>${T.lg.th.status}</th><th>${T.lg.th.source}</th></tr></thead><tbody>
-    ${s3.lines.map((l) => `<tr><td>${esc(l.label)}<div class="cell-help">${esc(l.factorId)} · ${esc(loc(S3DATA.methods[l.method], 'label'))}</div></td><td>Scope&nbsp;3 · ${l.category}</td><td class="tab formula">${esc(l.formula)}</td><td>${esc(l.gwp || '—')}</td><td><span class="st st--${l.status === 'verified' ? 'verified' : l.status === 'user' || l.status === 'proxy' ? 'bad' : 'partial'}">${T.status[l.status]}</span></td><td class="src">${l.sourceUrl ? `<a href="${l.sourceUrl}" target="_blank" rel="noopener">${esc(l.sourceTitle)}</a>` : esc(l.sourceTitle)}<br>${esc(l.sourceVersion)}${l.ref ? `<br>${esc(l.ref)}` : ''}</td></tr>`).join('')}
+    ${s3.lines.map((l) => `<tr><td>${esc(l.label)}<div class="cell-help">${esc(l.factorId)} · ${esc(loc(S3DATA.methods[l.method], 'label'))}</div></td><td>Scope&nbsp;3 · ${l.category}</td><td class="tab formula">${esc(l.formula)}</td><td>${esc(l.gwp || '—')}</td><td><span class="st st--${l.status === 'verified' ? 'verified' : l.status === 'user' || l.status === 'proxy' ? 'bad' : 'partial'}">${T.status[l.status]}</span></td><td class="src">${l.sourceUrl ? `<a href="${l.sourceUrl}" target="_blank" rel="noopener noreferrer">${esc(l.sourceTitle)}</a>` : esc(l.sourceTitle)}<br>${esc(l.sourceVersion)}${l.ref ? `<br>${esc(l.ref)}` : ''}</td></tr>`).join('')}
   </tbody></table></div><p class="src">${T.s3.methodSrc}: ${[...new Set(s3.lines.map((l) => S3DATA.methods[l.method].ref))].map(esc).join(' · ')}</p>`;
 }
 
@@ -436,7 +502,7 @@ function viewScope3(): string {
       <td><select data-s3a="${i}" data-k="factorId" aria-label="${t.ath.factor}">${opts.map((x) => `<option value="${x.id}" ${x.id === a.factorId ? 'selected' : ''}>${esc(flabel(x))}${x.method === 'fuel-based' ? ` · ${esc(loc(S3DATA.methods['fuel-based'], 'label'))}` : ''}</option>`).join('')}</select></td>
       <td class="r"><input type="number" min="0" step="any" class="num-input" data-s3a="${i}" data-k="amount" value="${a.amount || ''}" aria-label="${t.ath.amount}"></td><td>${esc(f?.unit ?? '')}</td>
       <td class="r tab">${t3 === null ? '—' : n(t3, 3)}</td><td><button class="icon-btn" data-del-s3a="${i}" aria-label="${t.del}">${t.del}</button></td></tr>
-      <tr class="s3-src" data-s3src="${i}"><td></td><td colspan="5" class="src">${f ? `${plainNumber(f.tco2ePerUnit)} tCO2e/${esc(f.unit)} · <span class="st st--${f.status === 'verified' ? 'verified' : f.status === 'proxy' ? 'bad' : 'partial'}">${T.status[f.status]}</span><br><a href="${f.source.url}" target="_blank" rel="noopener">${esc(f.source.title)}</a> (${esc(f.source.version ?? '')})<br>${esc(f.ref)}${f.note || f.noteEn ? `<br>${esc((loc(f, 'note')) ?? f.note ?? '')}` : ''}` : '—'}</td></tr>`;
+      <tr class="s3-src" data-s3src="${i}"><td></td><td colspan="5" class="src">${f ? `${plainNumber(f.tco2ePerUnit)} tCO2e/${esc(f.unit)} · <span class="st st--${f.status === 'verified' ? 'verified' : f.status === 'proxy' ? 'bad' : 'partial'}">${T.status[f.status]}</span><br><a href="${f.source.url}" target="_blank" rel="noopener noreferrer">${esc(f.source.title)}</a> (${esc(f.source.version ?? '')})<br>${esc(f.ref)}${f.note || f.noteEn ? `<br>${esc((loc(f, 'note')) ?? f.note ?? '')}` : ''}` : '—'}</td></tr>`;
   }).join('');
   const spendRows = st.spend.map((x, i) => {
     const ok = x.amount > 0 && x.factor > 0 && x.source.trim() && x.currency.trim();
@@ -513,7 +579,7 @@ function viewEnergy(): string {
   <div class="table-wrap"><table class="table table--form"><thead><tr><th>${T.energy.item}</th><th class="r">${T.energy.amount}</th><th>${T.energy.unit}</th><th>${T.energy.factor}</th></tr></thead><tbody>
   ${C().inputs.map((i) => { const fac = f.find((x) => x.id === i.factorId)!; const [label, help] = inLabel(i); return `<tr><td><div class="cell-title">${label}</div><div class="cell-help">${help}</div></td>
     <td class="r"><input type="number" min="0" step="any" class="num-input" data-act-input="${i.factorId}" value="${S.activity[i.factorId] ?? ''}" aria-label="${esc(label)}"></td><td>${i.unit}</td>
-    <td class="src">${fac.tco2ePerUnit} tCO2e/${fac.unit} · <span class="st st--${fac.status}">${T.status[fac.status]}</span><br><a href="${fac.source.url}" target="_blank" rel="noopener">${esc(fac.source.title)}</a></td></tr>`; }).join('')}
+    <td class="src">${fac.tco2ePerUnit} tCO2e/${fac.unit} · <span class="st st--${fac.status}">${T.status[fac.status]}</span><br><a href="${fac.source.url}" target="_blank" rel="noopener noreferrer">${esc(fac.source.title)}</a></td></tr>`; }).join('')}
   </tbody></table></div>
   ${instrumentRegister()}`;
 }
@@ -539,11 +605,11 @@ function viewTarget(): string {
   ${years.length > 1 ? `<label>${T.tg2.year}<select data-bind="targetYear">${years.map((y) => `<option ${y === ty ? 'selected' : ''}>${y}</option>`).join('')}</select></label>` : ''}</div>
   ${years.length > 1 ? `<p class="hint">${T.tg2.yearHint}</p>` : ''}
   ${target ? `<div class="kpis kpis--3">${card(T.tg.base, `${n(em.total)} <small>tCO2e</small>`, String(target.baseYear))}${card(T.tg.rate, `${target.reductionPct}%`, target.confirmed ? T.tg.confirmed : `<span class="st st--partial">${T.tg.toConfirm}</span>`)}${card(T.tg.targetAt(target.targetYear), `${n(target.targetEmissions)} <small>tCO2e</small>`, T.tg.need(n(em.total - target.targetEmissions)))}</div>` : `<p class="warn">${esc(targetError)}</p>`}
-  <p class="hint">${esc(rnote(r))}</p><p class="src">${T.tg.source}: <a href="${r.source.url}" target="_blank" rel="noopener">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p><p class="src" id="sbti-version">${esc(T.tg2.std)}</p>
+  <p class="hint">${esc(rnote(r))}</p><p class="src">${T.tg.source}: <a href="${r.source.url}" target="_blank" rel="noopener noreferrer">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p><p class="src" id="sbti-version">${esc(T.tg2.std)}</p>
   ${nz ? `<div class="card longterm"><label class="check"><input type="checkbox" data-bind="longTerm" ${S.longTerm ? 'checked' : ''}> ${T.tg.longToggle}</label>
     ${lt ? `<p>${T.tg.longLine(lt.targetYear, n(lt.targetEmissions), lt.reductionPct)}</p>` : ''}
     ${S.longTerm && calc().s3.total > 0 ? `<label class="check"><input type="checkbox" data-bind="longTermScope3" ${S.longTermScope3 ? 'checked' : ''}> ${T.s3.longToggle}</label><p class="hint">${esc(T.s3.longHint)}</p>${calc().allScopes ? `<p id="s3-longline">${T.s3.longLine(nz.targetYear, n(calc().allScopes!.targetEmissions), n(calc().allScopes!.base))}</p>` : ''}` : ''}
-    <p class="hint">${esc(rnote(nz))}</p><p class="src">${T.tg.source}: <a href="${nz.source.url}" target="_blank" rel="noopener">${esc(nz.source.title)}</a> (${esc(nz.source.version ?? '')})</p></div>` : ''}
+    <p class="hint">${esc(rnote(nz))}</p><p class="src">${T.tg.source}: <a href="${nz.source.url}" target="_blank" rel="noopener noreferrer">${esc(nz.source.title)}</a> (${esc(nz.source.version ?? '')})</p></div>` : ''}
   ${em.total ? precheckPanel() : ''}`;
 }
 
@@ -603,13 +669,13 @@ function viewPrograms(): string {
   const ps = C().programs;
   if (!ps.length) return `${head()}<p class="empty">${T.pg.none}</p>`;
   const g = (p: any, k: string) => (loc(p, k));
-  return `${head()}<p class="hint">${T.pg.hint}</p><div class="cards">${ps.map((p) => `<article class="pcard"><h3>${esc(g(p, 'name'))}</h3><div class="pcard__org">${esc(g(p, 'org'))}</div><p>${esc(g(p, 'support'))}</p>${g(p, 'schedule') ? `<p class="pcard__meta">${esc(g(p, 'schedule'))}</p>` : ''}<div class="pcard__foot"><a href="${p.url}" target="_blank" rel="noopener">${T.pg.link}</a><span>${T.pg.checked(p.checked)}</span></div></article>`).join('')}</div>`;
+  return `${head()}<p class="hint">${T.pg.hint}</p><div class="cards">${ps.map((p) => `<article class="pcard"><h3>${esc(g(p, 'name'))}</h3><div class="pcard__org">${esc(g(p, 'org'))}</div><p>${esc(g(p, 'support'))}</p>${g(p, 'schedule') ? `<p class="pcard__meta">${esc(g(p, 'schedule'))}</p>` : ''}<div class="pcard__foot"><a href="${p.url}" target="_blank" rel="noopener noreferrer">${T.pg.link}</a><span>${T.pg.checked(p.checked)}</span></div></article>`).join('')}</div>`;
 }
 
 function viewReport(): string {
   const c = S.company;
   const facts = questionnaireFacts(fpCache.hex.slice(0, 12));
-  const qRows = QUESTIONNAIRES.map((d) => { const rows = fillQuestionnaire(d, facts, L, { currency: C().currency }); return `<tr><td>${esc(loc(d, 'sheet'))}</td><td class="src"><a href="${d.source.url}" target="_blank" rel="noopener">${esc(d.source.title)}</a> (${esc(d.source.version ?? '')})</td><td class="r tab">${rows.length}</td><td class="r tab">${rows.filter((r) => r.status !== 'not-calculated').length}</td></tr>`; }).join('');
+  const qRows = QUESTIONNAIRES.map((d) => { const rows = fillQuestionnaire(d, facts, L, { currency: C().currency }); return `<tr><td>${esc(loc(d, 'sheet'))}</td><td class="src"><a href="${d.source.url}" target="_blank" rel="noopener noreferrer">${esc(d.source.title)}</a> (${esc(d.source.version ?? '')})</td><td class="r tab">${rows.length}</td><td class="r tab">${rows.filter((r) => r.status !== 'not-calculated').length}</td></tr>`; }).join('');
   return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button><button class="btn" data-act="ledger-csv">${T.lg.csv}</button></div>
   <nav class="report-nav no-print" aria-label="${T.jump.h}"><span>${T.jump.h}</span><a href="#ledger-section">${T.jump.ledger}</a><a href="#scope2-section">${T.jump.s2}</a><a href="#scope3-section">${T.jump.s3}</a><a href="#questionnaires">${T.jump.q}</a><a href="#verification">${T.jump.vp}</a></nav>
   <section class="card qsec no-print" id="questionnaires"><h2>${T.q.h}</h2><p class="hint">${T.q.intro}</p><div class="table-wrap"><table class="table"><thead><tr><th>${T.q.th2.sheet}</th><th>${T.q.th2.source}</th><th class="r">${T.q.th2.n}</th><th class="r">${T.q.th2.filled}</th></tr></thead><tbody>${qRows}<tr><td>${T.sb.sheet}</td><td class="src">${Object.values(sbtiSet.sources).map((x) => esc(`${x.title} (${x.version ?? ''})`)).join('; ')}</td><td class="r tab">${sbtiSet.criteria.length}</td><td></td></tr></tbody></table></div></section>
@@ -685,7 +751,59 @@ function roadmapAttribution() {
   return [...packs, ...s3];
 }
 
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]';
+/** How to find the focused element again after a re-render: its id, else its tag and data-* attributes, else its position among focusable elements. */
+type FocusKey = { selector: string } | { index: number };
+function focusKey(el: Element | null): FocusKey | null {
+  if (!(el instanceof HTMLElement) || el === document.body || !el.closest('#app, #stepper')) return null;
+  if (el.id) return { selector: `#${CSS.escape(el.id)}` };
+  const attrs = Array.from(el.attributes).filter((a) => a.name.startsWith('data-')).map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
+  if (attrs) return { selector: `${el.tagName.toLowerCase()}${attrs}` };
+  const all = Array.from(document.querySelectorAll(`#app :is(${FOCUSABLE})`));
+  const index = all.indexOf(el);
+  return index >= 0 ? { index } : null;
+}
+const findByKey = (k: FocusKey): HTMLElement | null =>
+  'selector' in k ? document.querySelector<HTMLElement>(k.selector) : (document.querySelectorAll<HTMLElement>(`#app :is(${FOCUSABLE})`)[k.index] ?? null);
+
+/**
+ * Re-renders the page and puts keyboard focus back on the element that had it (WCAG 2.4.3). Text typed into that
+ * control but not yet committed is kept.
+ */
+const screenId = () => `${track}:${track === 'nature' ? natureState().step : S.step}`;
 function render() {
+  const active = document.activeElement;
+  const before = screenId();
+  const key = focusKey(active);
+  const typed = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ? { value: active.value, start: active.selectionStart, end: active.selectionEnd } : null;
+  renderPage();
+  if (screenId() !== before) {
+    // A new step: focus its heading so that keyboard and screen-reader users start at the new content.
+    if (key) { const h = document.querySelector<HTMLElement>('#app .step-title, #app h1, #app h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    return;
+  }
+  if (!key) return;
+  const next = findByKey(key);
+  if (!next || next === document.activeElement) return;
+  next.focus({ preventScroll: true });
+  if (typed && (next instanceof HTMLInputElement || next instanceof HTMLTextAreaElement) && next.type !== 'checkbox' && next.type !== 'radio' && next.type !== 'file') {
+    if (next.value !== typed.value) next.value = typed.value;
+    try { next.setSelectionRange(typed.start, typed.end); } catch { /* number inputs have no selection */ }
+  }
+}
+
+/**
+ * A change event fires while focus is still leaving the control (e.g. on Tab). Rendering at once would remove the
+ * control that focus is moving to, so the render waits until the browser has moved focus.
+ */
+let renderQueued = false;
+function renderAfterFocusMove() {
+  if (renderQueued) return;
+  renderQueued = true;
+  setTimeout(() => { renderQueued = false; render(); }, 0);
+}
+
+function renderPage() {
   chrome();
   if (track === 'nature') {
     document.getElementById('sample-pill')!.hidden = true;
@@ -772,7 +890,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement | HTMLSelectElement;
   if (el.id === 'encore-input') return;
-  if (track === 'nature') { if (natureChange(el)) render(); return; }
+  if (track === 'nature') { if (natureChange(el)) renderAfterFocusMove(); return; }
   if (el.dataset.bind) setPath(el.dataset.bind, (el as HTMLInputElement).type === 'checkbox' ? String((el as HTMLInputElement).checked) : el.value);
   else if (el.dataset.actInput) { const v = el.value === '' ? 0 : Math.max(0, Number(el.value)); if (v) S.activity[el.dataset.actInput] = v; else delete S.activity[el.dataset.actInput]; }
   else if (el.dataset.ins !== undefined) {
@@ -803,7 +921,7 @@ document.addEventListener('change', (e) => {
   }
   else if ((el as HTMLSelectElement).hasAttribute('data-act-add') && el.value) { S.measures.push({ id: `m${Date.now()}`, name: el.value, startYear: S.company.baseYear + 1, reductionT: 0, capex: 0, saving: 0 }); }
   else return;
-  save(); render();
+  save(); renderAfterFocusMove();
 });
 
 document.getElementById('file-input')?.addEventListener('change', async (e) => {
@@ -824,6 +942,7 @@ document.getElementById('encore-input')?.addEventListener('change', async (e) =>
 document.getElementById('home')?.addEventListener('click', () => { setTrack('roadmap'); S.step = 0; save(); render(); });
 onNatureUpdate(() => render());
 setClimateBridge({
+  country: () => S.country,
   ghg: ghgInput,
   reportBody,
   summaryRows: () => {

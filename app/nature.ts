@@ -102,6 +102,8 @@ function sampleNature(): NState {
 
 // ---------- bridge to the net-zero pathway workspace (set by main.ts) ----------
 export interface ClimateBridge {
+  /** Country of the net-zero workspace (from the browser language when that workspace is empty); default for new sites. */
+  country(): string;
   /** GHG results for the GHG row of the core metrics; null when the climate workspace has no emissions. */
   ghg(): GhgInput | null;
   /** Climate report body (HTML) for the combined report. */
@@ -757,7 +759,7 @@ export function natureClick(t: HTMLButtonElement): boolean {
   const act = t.dataset.nact;
   if (t.dataset.ngo) N.step = +t.dataset.ngo;
   else if (t.dataset.ngoRel) N.step = Math.min(D.steps.length - 1, Math.max(1, N.step + +t.dataset.ngoRel));
-  else if (act === 'add-site') { const c = N.sites[N.sites.length - 1]?.country ?? (isKo() ? 'KR' : 'UK'); N.sites.push({ id: `n${Date.now()}${N.sites.length}`, name: D.sites.newName(N.sites.length + 1), country: c }); }
+  else if (act === 'add-site') { const fromClimate = bridge?.country(); const c = N.sites[N.sites.length - 1]?.country ?? (fromClimate && AQ.countries[fromClimate] ? fromClimate : isKo() ? 'KR' : 'UK'); N.sites.push({ id: `n${Date.now()}${N.sites.length}`, name: D.sites.newName(N.sites.length + 1), country: c }); }
   else if (act === 'del-site') { const s = N.sites.splice(+t.dataset.i!, 1)[0]; if (s) { delete N.checklist[s.id]; N.register.forEach((e) => { e.siteIds = e.siteIds.filter((x) => x !== s.id); }); } }
   else if (act === 'encore-load') { (document.getElementById('encore-input') as HTMLInputElement).click(); return true; }
   else if (act === 'encore-clear') { N.encore = []; encoreMsg = ''; }
