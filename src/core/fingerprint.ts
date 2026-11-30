@@ -3,6 +3,7 @@ import { computeEmissions } from './emissions.ts';
 import { buildLedger, type LedgerRow } from './ledger.ts';
 import { computeMarketBased, normaliseInstruments, type Instrument } from './scope2.ts';
 import { computeScope3, normaliseScope3, usedScope3Factors, type Scope3Factor, type Scope3Input } from './scope3.ts';
+import { normaliseNature, natureResults, type NatureSpec, type NatureResults } from './nature/package.ts';
 
 /**
  * Canonical JSON: object keys sorted by UTF-16 code units (as in RFC 8785), no whitespace,
@@ -53,6 +54,8 @@ export interface CalculationSpec {
   instruments?: Instrument[];
   /** Scope 3 screening, activity lines and user spend lines. Omitted or empty = no Scope 3 (fingerprints without it are unchanged). */
   scope3?: Scope3Input;
+  /** Nature (TNFD LEAP) inputs. Omitted or without sites = no nature part (fingerprints without it are unchanged). */
+  nature?: NatureSpec;
 }
 
 /** Instruments in canonical form, or undefined when there are none (so fingerprints without instruments are unchanged). */
@@ -97,6 +100,7 @@ export function fingerprintPayload(spec: CalculationSpec, factors: EmissionFacto
     })),
     scope3: s3,
     scope3Factors: s3 ? usedScope3Factors(s3, scope3Factors).map(s3Factor) : undefined,
+    nature: normaliseNature(spec.nature),
   };
 }
 
@@ -112,6 +116,8 @@ export interface PackageResults {
   scope1: number; scope2: number; total: number; lines: { factorId: string; tco2e: number }[]; scope2Market?: number;
   /** Scope 3 over calculated categories only. */
   scope3?: { total: number; categories: { category: number; tco2e: number }[] };
+  /** Nature results (TNFD core metrics and Evaluate priorities), present only with nature input. */
+  nature?: NatureResults;
 }
 
 export interface VerificationPackage {
@@ -143,6 +149,8 @@ const summarise = (r: EmissionResult, spec?: CalculationSpec, factors?: Emission
     const res = computeScope3(s3, scope3Factors);
     out.scope3 = { total: res.total, categories: res.categories.filter((c) => c.tco2e !== null).map((c) => ({ category: c.category, tco2e: c.tco2e as number })) };
   }
+  const nat = spec ? normaliseNature(spec.nature) : undefined;
+  if (nat) out.nature = natureResults(nat, { scope1: r.scope1, scope2Location: r.scope2, scope2Market: out.scope2Market, scope3: out.scope3?.total ?? null });
   return out;
 };
 
@@ -150,7 +158,7 @@ export async function buildVerificationPackage(opts: {
   spec: CalculationSpec; factors: EmissionFactor[]; createdAt: string;
   app: VerificationPackage['app']; company?: VerificationPackage['company']; scope3Factors?: Scope3Factor[];
 }): Promise<VerificationPackage> {
-  const spec: CalculationSpec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs), instruments: specInstruments(opts.spec), scope3: normaliseScope3(opts.spec.scope3) };
+  const spec: CalculationSpec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs), instruments: specInstruments(opts.spec), scope3: normaliseScope3(opts.spec.scope3), nature: normaliseNature(opts.spec.nature) };
   const used = usedFactors(spec.inputs, opts.factors);
   const used3 = spec.scope3 ? usedScope3Factors(spec.scope3, opts.scope3Factors ?? []) : undefined;
   const em = computeEmissions(spec.inputs, used);

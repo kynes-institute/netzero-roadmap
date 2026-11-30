@@ -1,0 +1,183 @@
+{
+  "_note": "TNFD 위험·기회 범주 정의, 권고 공시 14개, LEAP v2.0 평가·진단·준비 단계 참조. 영문은 원문 인용이고 국문은 KYNES Institute 번역(공식 번역 아님)입니다. 수치나 점수는 없습니다.",
+  "version": "tnfd-framework/2026-10",
+  "provenance": {
+    "recommendations": {
+      "title": "Recommendations of the Taskforce on Nature-related Financial Disclosures",
+      "version": "October 2026",
+      "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-11-30"
+    },
+    "leap": {
+      "title": "Guidance on the identification and assessment of nature-related issues: The TNFD LEAP approach",
+      "version": "Version 2.0, October 2026",
+      "url": "https://tnfd.global/wp-content/uploads/2026/10/LEAP-Guidance-2.0_October-2026_DIGITAL.pdf",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-11-30"
+    },
+    "attribution": "Taskforce on Nature-related Financial Disclosures (TNFD), Recommendations (October 2026) and LEAP approach v2.0 (October 2026), CC BY 4.0. English text quoted; Korean translation and adaptation by KYNES Institute (not an official translation).",
+    "attributionKo": "TNFD 권고안(2026년 10월)과 LEAP 접근법 v2.0(2026년 10월), CC BY 4.0. 영문은 원문 인용, 국문은 KYNES Institute 번역·각색(공식 번역 아님)."
+  },
+  "riskDefinition": {
+    "ref": "Recommendations (Oct 2026) 2.3, p. 39",
+    "text": "Nature-related risks are potential threats posed to an organisation that arise from its and wider society's dependencies and impacts on nature. Risks can be physical risks, transition risks or systemic risks.",
+    "textKo": "자연 관련 위험은 조직과 사회 전반의 자연 의존·영향에서 비롯되어 조직에 가해질 수 있는 잠재적 위협입니다. 물리적 위험, 전환 위험, 시스템 위험으로 나뉩니다."
+  },
+  "opportunityDefinition": {
+    "ref": "Recommendations (Oct 2026) 2.3, p. 43",
+    "text": "Nature-related opportunities are activities that create positive outcomes for organisations and nature by creating positive impacts on nature or mitigating negative impacts on nature.",
+    "textKo": "자연 관련 기회는 자연에 긍정적 영향을 만들거나 부정적 영향을 줄여 조직과 자연 모두에 긍정적 결과를 만드는 활동입니다."
+  },
+  "groups": [
+    { "id": "physical", "type": "risk", "name": "물리적 위험", "nameEn": "Physical risk", "ref": "Recommendations (Oct 2026) p. 40",
+      "text": "Nature-related physical risks are risks to an organisation that result from the degradation of nature and consequential loss of ecosystem services. These risks can be acute or chronic.",
+      "textKo": "자연의 훼손과 그에 따른 생태계서비스 상실로 조직에 생기는 위험입니다. 급성 또는 만성으로 나타납니다." },
+    { "id": "transition", "type": "risk", "name": "전환 위험", "nameEn": "Transition risk", "ref": "Recommendations (Oct 2026) pp. 40-41",
+      "text": "Nature-related transition risks are risks to an organisation that result from a misalignment of economic actors with actions aimed at protecting, conserving, restoring, regenerating and/or reducing negative impacts on nature.",
+      "textKo": "자연의 보호·보전·복원·재생 또는 부정적 영향 감축을 위한 조치와 경제 주체의 행동이 어긋나 조직에 생기는 위험입니다." },
+    { "id": "systemic", "type": "risk", "name": "시스템 위험", "nameEn": "Systemic risk", "ref": "Recommendations (Oct 2026) p. 42",
+      "text": "Nature-related systemic risks are risks to an organisation that arise from the breakdown of the entire system, rather than the failure of individual parts.",
+      "textKo": "개별 요소의 실패가 아니라 시스템 전체의 붕괴에서 조직에 생기는 위험입니다." },
+    { "id": "business-performance", "type": "opportunity", "name": "사업 성과 기회", "nameEn": "Business performance", "ref": "Recommendations (Oct 2026) Figure 18, p. 45", "text": "", "textKo": "" },
+    { "id": "sustainability-performance", "type": "opportunity", "name": "지속가능성 성과 기회", "nameEn": "Sustainability performance", "ref": "Recommendations (Oct 2026) Figure 18, p. 45", "text": "", "textKo": "" }
+  ],
+  "categories": [
+    { "id": "acute", "group": "physical", "name": "급성", "nameEn": "Acute risks", "ref": "Table 1, p. 40",
+      "text": "Occurrence of short-term, specific events that change the state of nature. For example, oil spills, forest fires or pests affecting a harvest.",
+      "textKo": "자연 상태를 바꾸는 단기적이고 구체적인 사건의 발생. 예: 기름 유출, 산불, 수확에 영향을 주는 병해충." },
+    { "id": "chronic", "group": "physical", "name": "만성", "nameEn": "Chronic risks", "ref": "Table 1, p. 40",
+      "text": "Gradual changes to the state of nature. For example, pollution stemming from pesticide use or climate change.",
+      "textKo": "자연 상태의 점진적 변화. 예: 농약 사용이나 기후변화로 인한 오염." },
+    { "id": "policy", "group": "transition", "name": "정책", "nameEn": "Policy", "ref": "Table 2, p. 41",
+      "text": "Changes in the policy context due to new (or enforcement of existing) policies to create positive impacts on nature or mitigate negative impacts on nature.",
+      "textKo": "자연에 긍정적 영향을 만들거나 부정적 영향을 줄이기 위한 새 정책(또는 기존 정책의 집행)으로 인한 정책 환경의 변화." },
+    { "id": "market", "group": "transition", "name": "시장", "nameEn": "Market", "ref": "Table 2, p. 41",
+      "text": "Changing dynamics in overall markets, including changes in consumer preferences, which arise from changing physical, regulatory, technological and reputational conditions and stakeholder dynamics.",
+      "textKo": "물리적·규제·기술·평판 여건과 이해관계자 동향의 변화에서 비롯된 시장 전반의 변화(소비자 선호 변화 포함)." },
+    { "id": "technology", "group": "transition", "name": "기술", "nameEn": "Technology", "ref": "Table 2, p. 41",
+      "text": "Substitution of products or services with a reduced impact on nature and/or reduced dependency on nature. For example, the replacement of plastics with biodegradable containers.",
+      "textKo": "자연 영향이나 자연 의존이 더 적은 제품·서비스로의 대체. 예: 플라스틱을 생분해성 용기로 대체." },
+    { "id": "reputational", "group": "transition", "name": "평판", "nameEn": "Reputational", "ref": "Table 2, p. 41",
+      "text": "Changes in perception concerning an organisation's actual or perceived nature impacts, including at the local, economic and societal level.",
+      "textKo": "조직의 실제 또는 인식된 자연 영향에 대한 지역·경제·사회 차원의 인식 변화." },
+    { "id": "liability", "group": "transition", "name": "법적 책임", "nameEn": "Liability", "ref": "Table 2, p. 41",
+      "text": "Liability risks that arise directly or indirectly from legal claims.",
+      "textKo": "법적 청구에서 직간접적으로 생기는 책임 위험." },
+    { "id": "ecosystem-stability", "group": "systemic", "name": "생태계 안정성 위험", "nameEn": "Ecosystem stability risk", "ref": "p. 42",
+      "text": "Risk of the destabilisation of a critical natural system, so it can no longer provide ecosystem services in the same manner as before.",
+      "textKo": "핵심 자연 시스템이 불안정해져 이전과 같은 방식으로 생태계서비스를 제공하지 못하게 될 위험." },
+    { "id": "financial-stability", "group": "systemic", "name": "금융 안정성 위험", "nameEn": "Financial stability risk", "ref": "p. 42",
+      "text": "Risk that a materialisation and compounding of physical and/or transition risks lead to the destabilisation of an entire financial system.",
+      "textKo": "물리적·전환 위험의 현실화와 누적이 금융 시스템 전체를 불안정하게 만들 위험." },
+    { "id": "markets", "group": "business-performance", "name": "시장", "nameEn": "Markets", "ref": "Figure 18, p. 45",
+      "text": "Changing dynamics in overall markets, such as access to new markets or locations, that arise from other opportunity categories as a result of changing conditions, including consumer demands, consumer and investor sentiment and stakeholder dynamics",
+      "textKo": "소비자 수요, 소비자·투자자 심리, 이해관계자 동향 등 여건 변화로 다른 기회 범주에서 비롯되는 시장 전반의 변화(새 시장·지역 진출 등)." },
+    { "id": "capital-flow", "group": "business-performance", "name": "자본 흐름·금융", "nameEn": "Capital flow and financing", "ref": "Figure 18, p. 45",
+      "text": "Access to capital markets, improved financing terms or financial products connected to positive nature impacts or the mitigation of negative impacts",
+      "textKo": "자연에 대한 긍정적 영향 또는 부정적 영향 완화와 연결된 자본시장 접근, 금융 조건 개선, 금융 상품." },
+    { "id": "resource-efficiency", "group": "business-performance", "name": "자원 효율", "nameEn": "Resource efficiency", "ref": "Figure 18, p. 45",
+      "text": "Actions an organisation can take within its own operations or value chain in order to avoid or reduce impacts and dependencies on nature (for example, by using less natural resources), while achieving co-benefits such as improved operational efficiency or reduced costs",
+      "textKo": "자연 영향과 의존을 피하거나 줄이면서(예: 천연자원 사용 감소) 운영 효율 개선이나 비용 절감 같은 부수 효과를 얻기 위해 자체 운영이나 가치사슬에서 할 수 있는 조치." },
+    { "id": "products-services", "group": "business-performance", "name": "제품·서비스", "nameEn": "Products and services", "ref": "Figure 18, p. 45",
+      "text": "Value proposition related to the creation or delivery of products and services that protect, manage or restore nature, including technological innovations",
+      "textKo": "자연을 보호·관리·복원하는 제품과 서비스의 개발·제공과 관련된 가치 제안(기술 혁신 포함)." },
+    { "id": "reputational-capital", "group": "business-performance", "name": "평판 자본", "nameEn": "Reputational capital", "ref": "Figure 18, p. 45",
+      "text": "Changes in perception concerning a company's actual or perceived nature impacts, including the consequent impacts on society and engagement of stakeholders",
+      "textKo": "기업의 실제 또는 인식된 자연 영향에 대한 인식 변화(그에 따른 사회 영향과 이해관계자 참여 포함)." },
+    { "id": "sustainable-use", "group": "sustainability-performance", "name": "천연자원의 지속가능한 이용", "nameEn": "Sustainable use of natural resources", "ref": "Figure 18, p. 45",
+      "text": "Substitution of natural resources by recycled, regenerative, renewable and /or ethically responsibly sourced organic inputs",
+      "textKo": "천연자원을 재활용·재생·재생가능 또는 윤리적·책임 있게 조달한 유기 투입물로 대체." },
+    { "id": "ecosystem-protection", "group": "sustainability-performance", "name": "생태계 보호·복원·재생", "nameEn": "Ecosystem protection, restoration and regeneration", "ref": "Figure 18, p. 45",
+      "text": "Activities that support the protection, regeneration or restoration of habitats and ecosystems, including areas both within and outside the organisation's direct control",
+      "textKo": "조직이 직접 통제하는 지역 안팎의 서식지와 생태계를 보호·재생·복원하는 활동." }
+  ],
+  "timeHorizons": {
+    "ref": "LEAP v2.0, 3.3 Scoping, p. 42",
+    "text": "The TNFD recommendations, consistent with ISSB's IFRS S1 General Requirements for Disclosure of Sustainability-related Financial Information, ask report preparers to describe how they define short, medium and long-term dependencies, impacts, risks and opportunities.",
+    "textKo": "TNFD 권고안은 IFRS S1과 마찬가지로 단기·중기·장기를 어떻게 정의했는지 설명하도록 요구합니다."
+  },
+  "assessRefs": [
+    { "id": "A1", "title": "A1: Risk and opportunity identification", "titleKo": "A1: 위험·기회 식별", "ref": "LEAP v2.0 6.4, p. 167" },
+    { "id": "A3", "title": "A3: Risk and opportunity assessment and prioritisation", "titleKo": "A3: 위험·기회 평가와 우선순위", "ref": "LEAP v2.0 6.6, p. 204",
+      "text": "Many organisations use a traditional likelihood-and-impact (or magnitude) approach to gauge the severity of their risks and then assess the severity of risks relative to their risk appetite and risk tolerance criteria.",
+      "textKo": "많은 조직이 가능성과 영향(규모)을 함께 보는 전통적 방식으로 위험의 심각도를 가늠하고, 위험 성향과 허용 기준에 비추어 평가합니다." }
+  ],
+  "evaluateRefs": {
+    "screening": { "ref": "LEAP v2.0 4.5 (L2), p. 55", "text": "Aggregation of qualitative ENCORE ratings across impact drivers and/or ecosystem services to create a quantitative dependency or impact score should be done with caution, as such an approach is likely to distort the prioritisation.",
+      "textKo": "ENCORE 정성 등급을 영향 동인·생태계서비스에 걸쳐 합산해 정량 점수를 만드는 것은 우선순위를 왜곡할 수 있어 신중해야 합니다." },
+    "dependency": [
+      { "id": "E1", "title": "E1: Identification of environmental assets, ecosystem services and impact drivers", "titleKo": "E1: 환경 자산·생태계서비스·영향 동인 식별", "ref": "LEAP v2.0 5.4, p. 105" },
+      { "id": "E2", "title": "E2: Identification of dependencies and impacts", "titleKo": "E2: 의존·영향 식별", "ref": "LEAP v2.0 5.5, p. 112" },
+      { "id": "E3", "title": "E3: Dependency and impact measurement", "titleKo": "E3: 의존·영향 측정", "ref": "LEAP v2.0 5.6, p. 131" }
+    ],
+    "pressure": [
+      { "id": "E1", "title": "E1: Identification of environmental assets, ecosystem services and impact drivers", "titleKo": "E1: 환경 자산·생태계서비스·영향 동인 식별", "ref": "LEAP v2.0 5.4, p. 105" },
+      { "id": "E2", "title": "E2: Identification of dependencies and impacts", "titleKo": "E2: 의존·영향 식별", "ref": "LEAP v2.0 5.5, p. 112" },
+      { "id": "E3", "title": "E3: Dependency and impact measurement", "titleKo": "E3: 의존·영향 측정", "ref": "LEAP v2.0 5.6, p. 131" },
+      { "id": "E4", "title": "E4: Impact materiality assessment", "titleKo": "E4: 영향 중대성 평가", "ref": "LEAP v2.0 5.7, p. 157" }
+    ]
+  },
+  "priorityLocations": {
+    "ref": "Recommendations (Oct 2026) Strategy D, p. 64",
+    "text": "Priority locations are locations that are: Material locations ... and/or Sensitive locations: Locations where the assets and/or activities in its direct operations ... interface with nature in: Areas important for biodiversity; and/or Areas of high ecosystem integrity; and/or Areas of rapid decline in ecosystem integrity; and/or Areas of high physical water risks; and/or Areas of importance for ecosystem service provision, including benefits to Indigenous Peoples, Local Communities and stakeholders.",
+    "textKo": "우선 지역은 중대한 의존·영향·위험·기회가 확인된 지역(중대 지역) 그리고/또는 생물다양성 중요 지역, 생태계 온전성이 높은 지역, 생태계 온전성이 빠르게 감소하는 지역, 물리적 물 위험이 높은 지역, 생태계서비스 제공에 중요한 지역과 맞닿은 지역(민감 지역)입니다."
+  },
+  "complyOrExplain": {
+    "ref": "Recommendations (Oct 2026) Annex 1, Basis of disclosure, p. 98",
+    "text": "These metrics should be reported on a comply or explain basis. Where organisations are unable to report against any of the core global metrics, they should provide a short explanatory statement as to why they have not reported those metrics.",
+    "textKo": "핵심 지표는 '준수 또는 설명' 방식으로 보고합니다. 보고하지 못하는 핵심 지표는 보고하지 않은 이유를 짧게 설명합니다."
+  },
+  "pillars": [
+    { "id": "GOV", "name": "지배구조", "nameEn": "Governance", "text": "Disclose the organisation's governance of nature-related dependencies, impacts, risks and opportunities." },
+    { "id": "STR", "name": "전략", "nameEn": "Strategy", "text": "Disclose the effects of nature-related dependencies, impacts, risks and opportunities on the organisation's business model, strategy and financial planning where such information is material." },
+    { "id": "RIM", "name": "위험·영향 관리", "nameEn": "Risk and impact management", "text": "Describe the processes used by the organisation to identify, assess, prioritise and monitor nature-related dependencies, impacts, risks and opportunities." },
+    { "id": "MT", "name": "지표·목표", "nameEn": "Metrics and targets", "text": "Disclose the metrics and targets used to assess and manage material nature-related dependencies, impacts, risks and opportunities." }
+  ],
+  "disclosures": [
+    { "id": "GOV-A", "pillar": "GOV", "label": "A", "ref": "Figure 22, p. 56",
+      "text": "Describe the board's oversight of nature-related dependencies, impacts, risks and opportunities.",
+      "textKo": "자연 관련 의존·영향·위험·기회에 대한 이사회의 감독을 기술합니다." },
+    { "id": "GOV-B", "pillar": "GOV", "label": "B", "ref": "Figure 22, p. 56",
+      "text": "Describe management's role in assessing and managing nature-related dependencies, impacts, risks and opportunities.",
+      "textKo": "자연 관련 의존·영향·위험·기회의 평가와 관리에서 경영진의 역할을 기술합니다." },
+    { "id": "GOV-C", "pillar": "GOV", "label": "C", "ref": "Figure 22, p. 56",
+      "text": "Describe the organisation's human rights policies and engagement activities, and oversight by the board and management, with respect to Indigenous Peoples, Local Communities, affected and other stakeholders, in the organisation's assessment of, and response to, nature-related dependencies, impacts, risks and opportunities.",
+      "textKo": "자연 관련 의존·영향·위험·기회의 평가와 대응에서 원주민, 지역사회, 영향받는 이해관계자 등에 관한 인권 정책과 참여 활동, 이사회·경영진의 감독을 기술합니다." },
+    { "id": "STR-A", "pillar": "STR", "label": "A", "ref": "Figure 22, p. 56",
+      "text": "Describe the nature-related dependencies, impacts, risks and opportunities the organisation has identified over the short, medium and long term.",
+      "textKo": "단기·중기·장기에 걸쳐 식별한 자연 관련 의존·영향·위험·기회를 기술합니다." },
+    { "id": "STR-B", "pillar": "STR", "label": "B", "ref": "Figure 22, p. 56",
+      "text": "Describe the effect nature-related dependencies, impacts, risks and opportunities have had on the organisation's business model, value chain, strategy and financial planning, as well as any transition plans or analysis in place.",
+      "textKo": "자연 관련 의존·영향·위험·기회가 사업 모델, 가치사슬, 전략, 재무 계획에 미친 영향과 전환 계획·분석을 기술합니다." },
+    { "id": "STR-C", "pillar": "STR", "label": "C", "ref": "Figure 22, p. 56",
+      "text": "Describe the resilience of the organisation's strategy to nature-related risks and opportunities, taking into consideration different scenarios.",
+      "textKo": "여러 시나리오를 고려해 자연 관련 위험·기회에 대한 전략의 회복력을 기술합니다." },
+    { "id": "STR-D", "pillar": "STR", "label": "D", "ref": "Figure 22, p. 56; criteria p. 64",
+      "text": "Disclose the locations of assets and/or activities in the organisation's direct operations and, where possible, upstream and downstream value chain(s) that meet the criteria for priority locations.",
+      "textKo": "직접 운영과 가능한 경우 업스트림·다운스트림 가치사슬에서 우선 지역 기준에 해당하는 자산·활동의 위치를 공시합니다." },
+    { "id": "RIM-A(i)", "pillar": "RIM", "label": "A(i)", "ref": "Figure 22, p. 56",
+      "text": "Describe the organisation's processes for identifying, assessing and prioritising nature-related dependencies, impacts, risks and opportunities in its direct operations.",
+      "textKo": "직접 운영에서 자연 관련 의존·영향·위험·기회를 식별·평가하고 우선순위를 정하는 절차를 기술합니다." },
+    { "id": "RIM-A(ii)", "pillar": "RIM", "label": "A(ii)", "ref": "Figure 22, p. 56",
+      "text": "Describe the organisation's processes for identifying, assessing and prioritising nature-related dependencies, impacts, risks and opportunities in its upstream and downstream value chain(s).",
+      "textKo": "업스트림·다운스트림 가치사슬에서 자연 관련 의존·영향·위험·기회를 식별·평가하고 우선순위를 정하는 절차를 기술합니다." },
+    { "id": "RIM-B", "pillar": "RIM", "label": "B", "ref": "Figure 22, p. 56",
+      "text": "Describe the organisation's processes for managing nature-related dependencies, impacts, risks and opportunities.",
+      "textKo": "자연 관련 의존·영향·위험·기회를 관리하는 절차를 기술합니다." },
+    { "id": "RIM-C", "pillar": "RIM", "label": "C", "ref": "Figure 22, p. 56",
+      "text": "Describe how processes for identifying, assessing, prioritising and monitoring nature-related risks are integrated into and inform the organisation's overall risk management processes.",
+      "textKo": "자연 관련 위험의 식별·평가·우선순위·모니터링 절차가 전사 위험관리 절차에 어떻게 통합되고 반영되는지 기술합니다." },
+    { "id": "MT-A", "pillar": "MT", "label": "A", "ref": "Figure 22, p. 56",
+      "text": "Disclose the metrics used by the organisation to assess and manage material nature-related risks and opportunities in line with its strategy and risk management process.",
+      "textKo": "전략과 위험관리 절차에 따라 중대한 자연 관련 위험·기회를 평가·관리하는 데 쓰는 지표를 공시합니다." },
+    { "id": "MT-B", "pillar": "MT", "label": "B", "ref": "Figure 22, p. 56",
+      "text": "Disclose the metrics used by the organisation to assess and manage dependencies and impacts on nature.",
+      "textKo": "자연 의존·영향을 평가·관리하는 데 쓰는 지표를 공시합니다." },
+    { "id": "MT-C", "pillar": "MT", "label": "C", "ref": "Figure 22, p. 56",
+      "text": "Describe the targets and goals used by the organisation to manage nature-related dependencies, impacts, risks and opportunities and its performance against these.",
+      "textKo": "자연 관련 의존·영향·위험·기회를 관리하는 목표와 그 성과를 기술합니다." }
+  ]
+}

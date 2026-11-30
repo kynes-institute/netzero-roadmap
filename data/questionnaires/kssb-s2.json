@@ -11,6 +11,15 @@
     "url": "https://www.kasb.or.kr/commonFile/fileDownload.do?fileNo=-49992798&fileSeq=2",
     "version": "2026-02-26 의결"
   },
+  "context": [
+    {
+      "text": "참고: ISSB는 2026년 10월 「IFRS 지속가능성 공시 실무서 제1호 자연 관련 공시」 공개초안을 발표했습니다(의견 마감 2027-02-19). 초안에 따르면 실무서는 기준서가 아니며, ISSB 기준 준수를 밝히기 위해 실무서를 따라야 하는 것은 아닙니다. 확정 전 초안이므로 이 시트의 항목에는 반영하지 않았습니다. TNFD 핵심 지표는 'TNFD 핵심지표' 시트에 있습니다.",
+      "textEn": "Context: in October 2026 the ISSB published the Exposure Draft IFRS Sustainability Disclosure Practice Statement 1 Nature-related Disclosures (comments to 19 February 2027). Under the draft, the Practice Statement is not a Standard and a company would not be required to comply with it to state compliance with ISSB Standards. As a draft, it is not reflected in the rows of this sheet. TNFD core metrics are in the 'TNFD core metrics' sheet.",
+      "textJa": "参考（英語原文の要約）: ISSB published the Exposure Draft IFRS Sustainability Disclosure Practice Statement 1 Nature-related Disclosures in October 2026 (comments to 19 February 2027). It is not reflected in this sheet.",
+      "textZh": "参考（英文摘要）: ISSB published the Exposure Draft IFRS Sustainability Disclosure Practice Statement 1 Nature-related Disclosures in October 2026 (comments to 19 February 2027). It is not reflected in this sheet.",
+      "url": "https://www.ifrs.org/content/dam/ifrs/project/nature-related-disclosures/issb-ed-2026-1-ps-nature-related-disclosures.pdf"
+    }
+  ],
   "fields": [
     {
       "id": "29⑴㈎①",

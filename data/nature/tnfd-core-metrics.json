@@ -1,0 +1,644 @@
+{
+  "_note": "TNFD 핵심 글로벌 공시 지표(부속서 1). 지표 번호·이름·단위·지표 문안은 원문(2026-10)과 대조했습니다. 국문은 KYNES Institute 번역(공식 번역 아님). 기본값이나 계수는 없습니다. 입력 항목(fields)은 지표 문안의 구성 요소를 나눈 것입니다.",
+  "id": "tnfd-core-global-metrics",
+  "version": "Annex 1, Recommendations of the TNFD, October 2026",
+  "source": {
+    "title": "Recommendations of the Taskforce on Nature-related Financial Disclosures, Annex 1: TNFD core global disclosure metrics",
+    "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf",
+    "version": "October 2026 (pp. 96-104)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "TNFD (2026) Recommendations, Annex 1, CC BY 4.0. Metric text quoted; Korean translation by KYNES Institute.",
+    "accessed": "2026-11-30"
+  },
+  "waterSources": {
+    "ref": "Annex 1 footnote 76 (GRI 303-3)",
+    "items": [
+      {
+        "id": "surface",
+        "name": "지표수",
+        "nameEn": "Surface water"
+      },
+      {
+        "id": "groundwater",
+        "name": "지하수",
+        "nameEn": "Groundwater"
+      },
+      {
+        "id": "seawater",
+        "name": "해수",
+        "nameEn": "Seawater"
+      },
+      {
+        "id": "produced",
+        "name": "생산수",
+        "nameEn": "Produced water"
+      },
+      {
+        "id": "third-party",
+        "name": "제3자 공급수(상수도 등)",
+        "nameEn": "Third-party water"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "id": "GHG",
+      "numbered": false,
+      "table": "Table 3",
+      "page": 99,
+      "group": "dependency-impact",
+      "driver": "기후변화",
+      "driverEn": "Climate change",
+      "indicator": "온실가스 배출",
+      "indicatorEn": "GHG emissions",
+      "metric": "Refer to ISSB's IFRS S2 Climate-related Disclosures Standard",
+      "metricKo": "ISSB IFRS S2 기후 관련 공시 기준을 따릅니다.",
+      "unit": "tCO2e",
+      "unitNote": "IFRS S2 기준. 부속서 1 표 3에는 지표 번호와 단위가 없습니다.",
+      "unitNoteEn": "Per IFRS S2. Annex 1 Table 3 gives no metric number or unit for this row.",
+      "kind": "ghg",
+      "fields": [],
+      "guidance": "탄소중립 경로 영역에서 산정한 Scope 1·2·3 결과를 가져옵니다.",
+      "guidanceEn": "Taken from the Scope 1, 2 and 3 results of the net-zero pathway workspace."
+    },
+    {
+      "id": "C1.0",
+      "table": "Table 3",
+      "page": 99,
+      "group": "dependency-impact",
+      "driver": "토지·담수·해양 이용 변화",
+      "driverEn": "Land/freshwater/ocean-use change",
+      "indicator": "총 공간 발자국",
+      "indicatorEn": "Total spatial footprint",
+      "metric": "Total spatial footprint (km2) (sum of): Total surface area controlled/managed by the organisation, where the organisation has control (km2); Total disturbed area (km2); and Total rehabilitated/restored area (km2).",
+      "metricKo": "총 공간 발자국(km²) = 조직이 통제·관리하는 총면적(km²) + 총 교란 면적(km²) + 총 복구·복원 면적(km²)",
+      "unit": "km²",
+      "kind": "c1.0",
+      "fields": [
+        {
+          "key": "disturbed",
+          "name": "총 교란 면적",
+          "nameEn": "Total disturbed area",
+          "unit": "km²"
+        },
+        {
+          "key": "restored",
+          "name": "총 복구·복원 면적",
+          "nameEn": "Total rehabilitated/restored area",
+          "unit": "km²"
+        }
+      ],
+      "guidance": "통제·관리 면적은 사업장 면적(ha)의 합을 100으로 나누어 계산합니다. 교란 면적과 복구·복원 면적은 직접 입력합니다. 원문은 세 값의 합을 요구하므로, 면적이 겹치지 않도록 입력할 필요가 있습니다.",
+      "guidanceEn": "The controlled/managed area is the sum of site areas (ha) divided by 100. Disturbed and rehabilitated/restored areas are entered by the user. The metric is defined as a sum of the three, so overlapping areas need to be avoided."
+    },
+    {
+      "id": "C1.1",
+      "table": "Table 3",
+      "page": 99,
+      "group": "dependency-impact",
+      "driver": "토지·담수·해양 이용 변화",
+      "driverEn": "Land/freshwater/ocean-use change",
+      "indicator": "토지·담수·해양 이용 변화 범위",
+      "indicatorEn": "Extent of land/freshwater/ocean-use change",
+      "metric": "Extent of land/freshwater/ocean ecosystem use change (km2) by: Type of ecosystem; and Type of business activity. Extent of land/freshwater/ocean ecosystem conserved or restored (km2), split into: Voluntary; and Required by statutes or regulations. Extent of land/freshwater/ocean ecosystem that is sustainably managed (km2) by: Type of ecosystem; and Type of business activity.",
+      "metricKo": "생태계 유형·사업 활동별 토지·담수·해양 생태계 이용 변화 범위(km²), 보전·복원 범위(km², 자발적·법령상 의무 구분), 지속가능하게 관리되는 범위(km², 생태계 유형·사업 활동별)",
+      "unit": "km²",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "change",
+          "name": "생태계 이용 변화 범위",
+          "nameEn": "Ecosystem use change",
+          "unit": "km²"
+        },
+        {
+          "key": "conservedVoluntary",
+          "name": "보전·복원 범위(자발적)",
+          "nameEn": "Conserved or restored (voluntary)",
+          "unit": "km²"
+        },
+        {
+          "key": "conservedRequired",
+          "name": "보전·복원 범위(법령상 의무)",
+          "nameEn": "Conserved or restored (required by statutes or regulations)",
+          "unit": "km²"
+        },
+        {
+          "key": "sustainablyManaged",
+          "name": "지속가능하게 관리되는 범위",
+          "nameEn": "Sustainably managed",
+          "unit": "km²"
+        }
+      ],
+      "guidance": "생태계 유형은 IUCN 세계 생태계 유형 분류(Global Ecosystem Typology)를 참고합니다(부속서 1 각주 71·72). 유형·사업 활동별 내역은 비고에 적습니다.",
+      "guidanceEn": "Ecosystem types refer to the IUCN Global Ecosystem Typology (Annex 1 footnotes 71-72). The split by type and business activity goes in the note.",
+      "links": [
+        {
+          "title": "IUCN Global Ecosystem Typology",
+          "url": "https://global-ecosystems.org/"
+        }
+      ]
+    },
+    {
+      "id": "C2.0",
+      "table": "Table 3",
+      "page": 99,
+      "group": "dependency-impact",
+      "driver": "오염·오염 제거",
+      "driverEn": "Pollution/pollution removal",
+      "indicator": "유형별 토양 배출 오염물질",
+      "indicatorEn": "Pollutants released to soil split by type",
+      "metric": "Pollutants released to soil (tonnes) by type, referring to sector-specific guidance on types of pollutants.",
+      "metricKo": "유형별 토양 배출 오염물질(톤). 오염물질 유형은 업종 지침을 참고합니다.",
+      "unit": "t",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "total",
+          "name": "토양 배출 오염물질 합계",
+          "nameEn": "Pollutants released to soil, total",
+          "unit": "t"
+        }
+      ],
+      "guidance": "유형별 내역은 비고에 적습니다.",
+      "guidanceEn": "The split by type goes in the note."
+    },
+    {
+      "id": "C2.1",
+      "table": "Table 3",
+      "page": 100,
+      "group": "dependency-impact",
+      "driver": "오염·오염 제거",
+      "driverEn": "Pollution/pollution removal",
+      "indicator": "폐수 배출",
+      "indicatorEn": "Wastewater discharged",
+      "metric": "Volume of water discharged (m3), split into: Total; Freshwater; and Other. Including: Concentrations of key pollutants in the wastewater discharged, by type of pollutant, referring to sector-specific guidance for types of pollutants; and Temperature of water discharged, where relevant.",
+      "metricKo": "배출수량(m³): 합계, 담수, 기타. 주요 오염물질 농도(유형별)와 필요한 경우 배출수 온도를 포함합니다.",
+      "unit": "m³",
+      "kind": "c2.1",
+      "fields": [
+        {
+          "key": "freshwater",
+          "name": "담수(총용존고형물 1,000 mg/L 이하)",
+          "nameEn": "Freshwater (≤1,000 mg/L Total Dissolved Solids)",
+          "unit": "m³"
+        },
+        {
+          "key": "other",
+          "name": "기타(총용존고형물 1,000 mg/L 초과)",
+          "nameEn": "Other (>1,000 mg/L Total Dissolved Solids)",
+          "unit": "m³"
+        }
+      ],
+      "guidance": "합계는 사업장별 배출수량의 합입니다. 담수·기타 구분 기준은 부속서 1 각주 73(GRI 303-4)입니다. 오염물질 농도와 수온은 비고에 적습니다.",
+      "guidanceEn": "The total is the sum of site discharges. The freshwater/other split follows Annex 1 footnote 73 (GRI 303-4). Pollutant concentrations and temperature go in the note."
+    },
+    {
+      "id": "C2.2",
+      "table": "Table 3",
+      "page": 100,
+      "group": "dependency-impact",
+      "driver": "오염·오염 제거",
+      "driverEn": "Pollution/pollution removal",
+      "indicator": "폐기물 발생·처분",
+      "indicatorEn": "Waste generation and disposal",
+      "metric": "Weight of hazardous and non-hazardous waste generated by type (tonnes), referring to sector-specific guidance for types of waste. Weight of hazardous and non-hazardous waste (tonnes) disposed of, split into: Waste incinerated (with and without energy recovery); Waste sent to landfill; and Other disposal methods. Weight of hazardous and non-hazardous waste (tonnes) diverted from landfill, split into waste: Reused; Recycled; and Other recovery operations.",
+      "metricKo": "유해·비유해 폐기물 발생량(톤), 처분량(톤: 소각(에너지 회수 포함·제외), 매립, 기타 처분), 매립 회피량(톤: 재사용, 재활용, 기타 회수)",
+      "unit": "t",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "generatedHazardous",
+          "name": "발생량: 유해",
+          "nameEn": "Generated: hazardous",
+          "unit": "t"
+        },
+        {
+          "key": "generatedNonHazardous",
+          "name": "발생량: 비유해",
+          "nameEn": "Generated: non-hazardous",
+          "unit": "t"
+        },
+        {
+          "key": "incinerated",
+          "name": "처분: 소각",
+          "nameEn": "Disposed: incinerated",
+          "unit": "t"
+        },
+        {
+          "key": "landfill",
+          "name": "처분: 매립",
+          "nameEn": "Disposed: landfill",
+          "unit": "t"
+        },
+        {
+          "key": "otherDisposal",
+          "name": "처분: 기타",
+          "nameEn": "Disposed: other methods",
+          "unit": "t"
+        },
+        {
+          "key": "reused",
+          "name": "매립 회피: 재사용",
+          "nameEn": "Diverted: reused",
+          "unit": "t"
+        },
+        {
+          "key": "recycled",
+          "name": "매립 회피: 재활용",
+          "nameEn": "Diverted: recycled",
+          "unit": "t"
+        },
+        {
+          "key": "otherRecovery",
+          "name": "매립 회피: 기타 회수",
+          "nameEn": "Diverted: other recovery",
+          "unit": "t"
+        }
+      ],
+      "guidance": "처분·매립 회피량의 유해·비유해 구분과 폐기물 유형은 비고에 적습니다.",
+      "guidanceEn": "The hazardous/non-hazardous split of disposal and diversion, and waste types, go in the note."
+    },
+    {
+      "id": "C2.3",
+      "table": "Table 3",
+      "page": 101,
+      "group": "dependency-impact",
+      "driver": "오염·오염 제거",
+      "driverEn": "Pollution/pollution removal",
+      "indicator": "플라스틱 오염",
+      "indicatorEn": "Plastic pollution",
+      "metric": "Plastic footprint as measured by total weight (tonnes) of plastics (polymers, durable goods and packaging) used or sold broken down into the raw material content. For plastic packaging, percentage of plastics that is: Reusable; Compostable; Technically recyclable; and Recyclable in practice and at scale.",
+      "metricKo": "사용·판매한 플라스틱(고분자, 내구재, 포장재)의 총중량(톤)과 원료 구성. 플라스틱 포장재 중 재사용 가능, 퇴비화 가능, 기술적으로 재활용 가능, 실제 규모 있게 재활용 가능한 비율(%)",
+      "unit": "t, %",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "total",
+          "name": "플라스틱 총중량",
+          "nameEn": "Total weight of plastics",
+          "unit": "t"
+        },
+        {
+          "key": "reusable",
+          "name": "포장재: 재사용 가능",
+          "nameEn": "Packaging: reusable",
+          "unit": "%"
+        },
+        {
+          "key": "compostable",
+          "name": "포장재: 퇴비화 가능",
+          "nameEn": "Packaging: compostable",
+          "unit": "%"
+        },
+        {
+          "key": "technicallyRecyclable",
+          "name": "포장재: 기술적으로 재활용 가능",
+          "nameEn": "Packaging: technically recyclable",
+          "unit": "%"
+        },
+        {
+          "key": "recyclableInPractice",
+          "name": "포장재: 실제 규모 있게 재활용 가능",
+          "nameEn": "Packaging: recyclable in practice and at scale",
+          "unit": "%"
+        }
+      ],
+      "guidance": "원료 구성(신규 화석 원료, 소비 후 재생 원료, 산업 후 재생 원료, 신규 재생가능 원료의 비율)은 비고에 적습니다(부속서 1 각주 74).",
+      "guidanceEn": "Raw material content (virgin fossil, post-consumer recycled, post-industrial recycled, virgin renewable feedstock shares) goes in the note (Annex 1 footnote 74)."
+    },
+    {
+      "id": "C2.4",
+      "table": "Table 3",
+      "page": 101,
+      "group": "dependency-impact",
+      "driver": "오염·오염 제거",
+      "driverEn": "Pollution/pollution removal",
+      "indicator": "온실가스 외 대기오염물질",
+      "indicatorEn": "Non-GHG air pollutants",
+      "metric": "Non-GHG air pollutants (tonnes) by type: Particulate matter (PM2.5 and/or PM10); Nitrogen oxides (NO2, NO and NO3); Volatile organic compounds (VOC or NMVOC); Sulphur oxides (SO2, SO, SO3, SOX); and Ammonia (NH3)",
+      "metricKo": "유형별 온실가스 외 대기오염물질(톤): 미세먼지(PM2.5·PM10), 질소산화물, 휘발성유기화합물, 황산화물, 암모니아",
+      "unit": "t",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "pm",
+          "name": "미세먼지(PM2.5·PM10)",
+          "nameEn": "Particulate matter (PM2.5 and/or PM10)",
+          "unit": "t"
+        },
+        {
+          "key": "nox",
+          "name": "질소산화물(NO2, NO, NO3)",
+          "nameEn": "Nitrogen oxides (NO2, NO and NO3)",
+          "unit": "t"
+        },
+        {
+          "key": "voc",
+          "name": "휘발성유기화합물(VOC, NMVOC)",
+          "nameEn": "Volatile organic compounds (VOC or NMVOC)",
+          "unit": "t"
+        },
+        {
+          "key": "sox",
+          "name": "황산화물(SO2, SO, SO3, SOX)",
+          "nameEn": "Sulphur oxides (SO2, SO, SO3, SOX)",
+          "unit": "t"
+        },
+        {
+          "key": "nh3",
+          "name": "암모니아(NH3)",
+          "nameEn": "Ammonia (NH3)",
+          "unit": "t"
+        }
+      ],
+      "guidance": "대기오염물질 배출량을 직접 입력합니다. 이 도구는 배출계수를 넣지 않습니다.",
+      "guidanceEn": "Air pollutant quantities are entered by the user. The tool provides no emission factors."
+    },
+    {
+      "id": "C3.0",
+      "table": "Table 3",
+      "page": 102,
+      "group": "dependency-impact",
+      "driver": "자원 이용·보충",
+      "driverEn": "Resource use/replenishment",
+      "indicator": "물 부족 지역의 취수·소비",
+      "indicatorEn": "Water withdrawal and consumption from areas of water scarcity",
+      "metric": "Water withdrawal and consumption (m3) from areas of water scarcity, including identification of water source.",
+      "metricKo": "물 부족 지역의 취수량과 소비량(m³), 수원 식별 포함",
+      "unit": "m³",
+      "kind": "c3.0",
+      "fields": [],
+      "guidance": "사업장별 취수량에 위치 확인 단계의 물 부족 지역 판정(Aqueduct 4.0 물 스트레스 높음 이상)을 곱해 더합니다. 소비량은 취수량에서 배출수량을 뺀 값입니다(부속서 1 각주 75, GRI 303-5). 수원 구분은 각주 76(GRI 303-3)을 따릅니다.",
+      "guidanceEn": "Sum of site withdrawals multiplied by the site's water-scarce flag from the Locate step (Aqueduct 4.0 baseline water stress High or above). Consumption is withdrawal less discharge (Annex 1 footnote 75, GRI 303-5). Water sources follow footnote 76 (GRI 303-3)."
+    },
+    {
+      "id": "C3.1",
+      "table": "Table 3",
+      "page": 102,
+      "group": "dependency-impact",
+      "driver": "자원 이용·보충",
+      "driverEn": "Resource use/replenishment",
+      "indicator": "고영향 천연 원자재 조달량",
+      "indicatorEn": "Quantity of high-impact natural commodities sourced from land/ocean/freshwater",
+      "metric": "Quantity of high-impact natural commodities (tonnes) sourced from land/ocean/freshwater, split into types, including proportion of total natural commodities. Quantity of high-impact natural commodities (tonnes) sourced under a sustainable management plan or certification programme, including proportion of total high-impact natural commodities.",
+      "metricKo": "육상·해양·담수에서 조달한 고영향 천연 원자재(톤, 유형별)와 전체 천연 원자재 중 비율. 지속가능한 관리 계획·인증 제도에 따라 조달한 고영향 천연 원자재(톤)와 비율",
+      "unit": "t, %",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "tonnes",
+          "name": "고영향 천연 원자재",
+          "nameEn": "High-impact natural commodities",
+          "unit": "t"
+        },
+        {
+          "key": "share",
+          "name": "전체 천연 원자재 중 비율",
+          "nameEn": "Proportion of total natural commodities",
+          "unit": "%"
+        },
+        {
+          "key": "sustainableTonnes",
+          "name": "지속가능 관리·인증 조달량",
+          "nameEn": "Sourced under a sustainable management plan or certification",
+          "unit": "t"
+        },
+        {
+          "key": "sustainableShare",
+          "name": "지속가능 관리·인증 비율",
+          "nameEn": "Proportion sourced under a plan or certification",
+          "unit": "%"
+        }
+      ],
+      "guidance": "고영향 원자재는 SBTN 고영향 원자재 목록(HICL)을 참고합니다(부속서 1 각주 77·78). 유형별 내역은 비고에 적습니다.",
+      "guidanceEn": "High-impact commodities refer to the SBTN High Impact Commodity List (Annex 1 footnotes 77-78). The split by type goes in the note.",
+      "links": [
+        {
+          "title": "SBTN High Impact Commodity List v1 (XLSX)",
+          "url": "https://sciencebasedtargetsnetwork.org/wp-content/uploads/2023/05/SBTN-High-Impact-Commodity-List-v1.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "C4.0",
+      "table": "Table 3",
+      "page": 102,
+      "group": "dependency-impact",
+      "driver": "침입 외래종 등",
+      "driverEn": "Invasive alien species and other",
+      "indicator": "침입 외래종의 유입·정착·확산 방지 조치",
+      "indicatorEn": "Measures against the introduction, establishment and spread of invasive alien species (IAS)",
+      "metric": "Proportion of activities with high IAS-related impact potential operated under appropriate measures to reduce the probability of introduction, establishment and spread of IAS.",
+      "metricKo": "침입 외래종 영향 가능성이 높은 활동 중 유입·정착·확산 가능성을 줄이는 적절한 조치 아래 운영되는 활동의 비율",
+      "unit": "%",
+      "kind": "user",
+      "fields": [
+        {
+          "key": "share",
+          "name": "적절한 조치 아래 운영되는 비율",
+          "nameEn": "Proportion operated under appropriate measures",
+          "unit": "%"
+        }
+      ],
+      "guidance": "LEAP v2.0 부속서 4(침입 외래종, 355쪽)를 참고합니다. 해당 활동이 없으면 '해당 없음'과 사유를 적습니다.",
+      "guidanceEn": "See LEAP v2.0 Annex 4 (invasive alien species, p. 355). Where there are no such activities, mark not applicable with a reason."
+    },
+    {
+      "id": "C5.0",
+      "table": "Table 4",
+      "page": 103,
+      "group": "state-of-nature",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "생태계 범위",
+      "indicatorEn": "Ecosystem extent",
+      "metric": "Area, losses and gains in extent of natural ecosystems (including semi-natural) by type (km2, %).",
+      "metricKo": "유형별 자연(반자연 포함) 생태계 범위의 면적, 손실, 증가(km², %)",
+      "unit": "km², %",
+      "kind": "text",
+      "fields": [],
+      "guidance": "자연 상태 지표는 이 도구가 산정하지 않습니다. LEAP v2.0 부속서 2(자연 상태 평가, 310쪽)를 참고해 직접 적습니다. 위치 민감도 선별값을 함께 공시할 수 있습니다.",
+      "guidanceEn": "State-of-nature metrics are not calculated by the tool. See LEAP v2.0 Annex 2 (state of nature, p. 310). Location sensitivity screening values can be disclosed alongside.",
+      "links": [
+        {
+          "title": "TNFD LEAP v2.0 (Annex 2)",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/LEAP-Guidance-2.0_October-2026_DIGITAL.pdf"
+        },
+        {
+          "title": "IUCN Global Ecosystem Typology",
+          "url": "https://global-ecosystems.org/"
+        }
+      ]
+    },
+    {
+      "id": "C5.1",
+      "table": "Table 4",
+      "page": 103,
+      "group": "state-of-nature",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "생태계 상태",
+      "indicatorEn": "Ecosystem condition",
+      "metric": "Area, losses and gains for each condition class (km2, %), by ecosystem type, considering elements of structure, function and composition.",
+      "metricKo": "생태계 유형별, 구조·기능·구성 요소를 고려한 상태 등급별 면적, 손실, 증가(km², %)",
+      "unit": "km², %",
+      "kind": "text",
+      "fields": [],
+      "guidance": "LEAP v2.0 부속서 2(310쪽)를 참고해 직접 적습니다.",
+      "guidanceEn": "See LEAP v2.0 Annex 2 (p. 310).",
+      "links": [
+        {
+          "title": "TNFD LEAP v2.0 (Annex 2)",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/LEAP-Guidance-2.0_October-2026_DIGITAL.pdf"
+        }
+      ]
+    },
+    {
+      "id": "C5.2",
+      "table": "Table 4",
+      "page": 103,
+      "group": "state-of-nature",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "종 멸종 위험",
+      "indicatorEn": "Species extinction risk",
+      "metric": "Species extinction risk measurement showing the contribution of the site to global extinction risk.",
+      "metricKo": "사업장이 전 지구 멸종 위험에 기여하는 정도를 보여 주는 종 멸종 위험 측정값",
+      "unit": "",
+      "unitNote": "원문에 단위가 없습니다.",
+      "unitNoteEn": "No unit is given in the source.",
+      "kind": "text",
+      "fields": [],
+      "guidance": "LEAP v2.0 부속서 2(310쪽)를 참고해 직접 적습니다. 종 정보(IBAT 등)는 이용 조건상 이 도구에 넣지 않으며 외부 확인 링크만 둡니다.",
+      "guidanceEn": "See LEAP v2.0 Annex 2 (p. 310). Species data (IBAT and others) cannot be bundled under their terms; only external links are given.",
+      "links": [
+        {
+          "title": "TNFD LEAP v2.0 (Annex 2)",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/LEAP-Guidance-2.0_October-2026_DIGITAL.pdf"
+        },
+        {
+          "title": "IBAT",
+          "url": "https://www.ibat-alliance.org/"
+        }
+      ]
+    },
+    {
+      "id": "C7.0",
+      "table": "Table 5",
+      "page": 104,
+      "group": "risk-opportunity",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "전환 위험에 취약한 가치",
+      "indicatorEn": "Value vulnerable to transition risks",
+      "metric": "Value of assets, liabilities, revenue and expenses that are assessed as vulnerable to nature-related transition risks (total and proportion of total).",
+      "metricKo": "자연 관련 전환 위험에 취약한 것으로 평가된 자산·부채·수익·비용의 가치(합계와 비율)",
+      "unit": "통화, %",
+      "unitEn": "currency, %",
+      "kind": "text",
+      "fields": [],
+      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. '취약'의 정의는 TNFD 용어집을 따릅니다(부속서 1 각주 80). 위험·기회 등록부의 전환 위험 항목을 근거로 직접 적습니다.",
+      "guidanceEn": "Requires financial data, so the tool does not calculate it. 'Vulnerable' follows the TNFD Glossary (Annex 1 footnote 80). The transition-risk entries of the register can support the figure.",
+      "links": [
+        {
+          "title": "TNFD Recommendations (Oct 2026), Annex 5 glossary",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf"
+        }
+      ],
+      "category": "위험",
+      "categoryEn": "Risk",
+      "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
+      "indicatorNoteEn": "Table 5 gives a category (risk or opportunity) but no indicator name; the name is a short label of this tool."
+    },
+    {
+      "id": "C7.1",
+      "table": "Table 5",
+      "page": 104,
+      "group": "risk-opportunity",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "물리적 위험에 취약한 가치",
+      "indicatorEn": "Value vulnerable to physical risks",
+      "metric": "Value of assets, liabilities, revenue and expenses that are assessed as vulnerable to nature-related physical risks (total and proportion of total).",
+      "metricKo": "자연 관련 물리적 위험에 취약한 것으로 평가된 자산·부채·수익·비용의 가치(합계와 비율)",
+      "unit": "통화, %",
+      "unitEn": "currency, %",
+      "kind": "text",
+      "fields": [],
+      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. 위험·기회 등록부의 물리적 위험 항목과 관련 사업장을 근거로 직접 적습니다.",
+      "guidanceEn": "Requires financial data, so the tool does not calculate it. The physical-risk entries of the register and their sites can support the figure.",
+      "category": "위험",
+      "categoryEn": "Risk",
+      "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
+      "indicatorNoteEn": "Table 5 gives a category (risk or opportunity) but no indicator name; the name is a short label of this tool."
+    },
+    {
+      "id": "C7.2",
+      "table": "Table 5",
+      "page": 104,
+      "group": "risk-opportunity",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "자연 영향 관련 벌금·소송",
+      "indicatorEn": "Fines, penalties and litigation",
+      "metric": "Description and value of significant fines/penalties received/litigation action in the year due to negative nature-related impacts.",
+      "metricKo": "당해 연도에 부정적 자연 영향으로 받은 중대한 벌금·과태료·소송의 내용과 금액",
+      "unit": "통화",
+      "unitEn": "currency",
+      "kind": "text",
+      "fields": [],
+      "guidance": "내용과 금액을 직접 적습니다. 해당 사항이 없으면 '해당 없음'과 사유를 적습니다.",
+      "guidanceEn": "Description and value are entered by the user. Where there are none, mark not applicable with a reason.",
+      "category": "위험",
+      "categoryEn": "Risk",
+      "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
+      "indicatorNoteEn": "Table 5 gives a category (risk or opportunity) but no indicator name; the name is a short label of this tool."
+    },
+    {
+      "id": "C7.3",
+      "table": "Table 5",
+      "page": 104,
+      "group": "risk-opportunity",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "자연 관련 기회 투자액",
+      "indicatorEn": "Investment in nature-related opportunities",
+      "metric": "Amount of capital expenditure, financing or investment deployed towards nature-related opportunities, by type of opportunity, with reference to a government or regulator green investment taxonomy or third-party industry or NGO taxonomy, where relevant.",
+      "metricKo": "기회 유형별로 자연 관련 기회에 투입한 자본적 지출·금융·투자 금액(필요한 경우 정부·규제기관 녹색 분류체계 또는 제3자 분류체계 참조)",
+      "unit": "통화",
+      "unitEn": "currency",
+      "kind": "text",
+      "fields": [],
+      "guidance": "위험·기회 등록부의 기회 항목과 그 대응 내용을 근거로 직접 적습니다.",
+      "guidanceEn": "The opportunity entries of the register and their responses can support the figure.",
+      "category": "기회",
+      "categoryEn": "Opportunity",
+      "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
+      "indicatorNoteEn": "Table 5 gives a category (risk or opportunity) but no indicator name; the name is a short label of this tool."
+    },
+    {
+      "id": "C7.4",
+      "table": "Table 5",
+      "page": 104,
+      "group": "risk-opportunity",
+      "driver": "",
+      "driverEn": "",
+      "indicator": "자연에 긍정적인 제품·서비스 매출",
+      "indicatorEn": "Revenue from nature-positive products and services",
+      "metric": "Increase and proportion of revenue from products and services producing demonstrable positive impacts on nature with a description of impacts.",
+      "metricKo": "자연에 입증 가능한 긍정적 영향을 주는 제품·서비스의 매출 증가분과 비율, 영향에 대한 설명",
+      "unit": "통화, %",
+      "unitEn": "currency, %",
+      "kind": "text",
+      "fields": [],
+      "guidance": "재무 정보가 필요하므로 직접 적습니다. 긍정적 영향은 자연 상태의 긍정적 변화를 뜻합니다(부속서 1 각주 81).",
+      "guidanceEn": "Requires financial data. Positive impacts refer to positive changes to the state of nature (Annex 1 footnote 81).",
+      "category": "기회",
+      "categoryEn": "Opportunity",
+      "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
+      "indicatorNoteEn": "Table 5 gives a category (risk or opportunity) but no indicator name; the name is a short label of this tool."
+    }
+  ]
+}

@@ -27,6 +27,8 @@ export interface QuestionnaireDef {
   sheet: string;
   sheetEn: string;
   source: SourceRef;
+  /** Context notes shown with the mapping (e.g. related drafts under consultation). Not used to fill fields. */
+  context?: { text: string; textEn: string; textJa?: string; textZh?: string; url?: string }[];
   fields: QuestionnaireField[];
 }
 
