@@ -310,3 +310,20 @@ test('core metrics: C7.0 and C7.1 quote the TNFD Glossary entry "Vulnerability" 
   assert.match(c71.guidanceEn, /p\. 163/);
   assert.ok(c70.links.some((l: any) => l.url.endsWith('#page=163')));
 });
+
+test('disclosure drafts in Japanese and Chinese: same statuses and numbers as Korean; locale number format; no template text left in another language', () => {
+  const ko = buildDisclosureDrafts(draftCtx());
+  for (const lang of ['ja', 'zh'] as const) {
+    const d = buildDisclosureDrafts(draftCtx({ lang }));
+    assert.deepEqual(d.map((x) => [x.id, x.status, x.coverage]), ko.map((x) => [x.id, x.status, x.coverage]));
+    const by = Object.fromEntries(d.map((x) => [x.id, x]));
+    assert.match(by['GOV-A'].text, lang === 'ja' ? /\[要作成：取締役会/ : /\[待撰写：董事会/);
+    assert.match(by['STR-A'].text, lang === 'ja' ? /リスク1件（物理的1件、移行0件、システミック0件）と機会1件/ : /登记风险 1 项（物理 1 项、转型 0 项、系统性 0 项）和机遇 1 项/);
+    assert.match(by['STR-D'].text, lang === 'ja' ? /2拠点のうち2拠点/ : /2 处场所中有 2 处/);
+    assert.match(by['MT-B'].text, /C3\.0 .*86,000 m³/);
+    // No English or other-language template text (user inputs in this fixture are Korean names, which are allowed).
+    const text = d.map((x) => x.text).join('\n');
+    assert.doesNotMatch(text, /To be written|direct-operation|Time horizons|작성 필요|이 도구/);
+    assert.doesNotMatch(text, lang === 'ja' ? /待撰写|本工具/ : /要作成|本ツール/);
+  }
+});
