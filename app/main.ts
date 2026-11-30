@@ -803,7 +803,30 @@ function renderAfterFocusMove() {
   setTimeout(() => { renderQueued = false; render(); }, 0);
 }
 
+/**
+ * A table wrapper that scrolls horizontally must be reachable by keyboard (WCAG 2.1.1, axe scrollable-region-focusable).
+ * Whether it overflows depends on fonts and window width, so this runs after every render and on resize; wrappers
+ * that do not overflow stay out of the tab order.
+ */
+function markScrollRegions() {
+  document.querySelectorAll<HTMLElement>('.table-wrap').forEach((el) => {
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', T.loc.scrollTable);
+    } else if (el.hasAttribute('tabindex')) {
+      el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+    }
+  });
+}
+let resizeQueued = false;
+document.addEventListener('toggle', () => markScrollRegions(), true);
+window.addEventListener('resize', () => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; markScrollRegions(); }); });
+
 function renderPage() {
+  renderPageContent();
+  markScrollRegions();
+}
+
+function renderPageContent() {
   chrome();
   if (track === 'nature') {
     document.getElementById('sample-pill')!.hidden = true;

@@ -254,3 +254,28 @@ test('nature (ja, zh): new steps use the English strings marked lang="en"; axe p
     await page.evaluate(() => sessionStorage.clear());
   }
 });
+
+test('a table that scrolls horizontally is keyboard-reachable; axe passes on narrow windows (fonts differ by platform)', async ({ page }) => {
+  await page.setViewportSize({ width: 480, height: 900 });
+  await open(page, 'en');
+  await page.locator('[data-nact="sample"]').click();
+  for (const step of [3, 6, 8]) {
+    await page.locator(`[data-ngo="${step}"]`).click();
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), `step ${step}`).toEqual([]);
+  }
+  const wraps = await page.locator('.table-wrap').evaluateAll((els) => els.map((el) => ({ over: el.scrollWidth > el.clientWidth + 1, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label') })));
+  expect(wraps.some((w) => w.over)).toBe(true);
+  for (const w of wraps) expect(w.over ? [w.tab, w.role, !!w.label] : [w.tab, w.role]).toEqual(w.over ? ['0', 'region', true] : [null, null]);
+  // Widening the window takes wrappers that no longer overflow out of the tab order.
+  await page.setViewportSize({ width: 3000, height: 900 });
+  await expect.poll(() => page.locator('.table-wrap[tabindex]').count()).toBe(0);
+  // Climate track report at the same narrow width.
+  await page.setViewportSize({ width: 480, height: 900 });
+  await page.locator('[data-track="roadmap"]').click();
+  await page.locator('[data-act="sample"]').first().click();
+  await page.locator('[data-go="9"]').click();
+  await expect(page.locator('#ledger')).toBeVisible();
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), 'climate').toEqual([]);
+});

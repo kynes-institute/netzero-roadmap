@@ -63,7 +63,7 @@ export const zh: Dict = {
   },
   loc: {
     docTitle: 'KYNES 减排路线图 · 供应商减排目标与实施路线图编制工具',
-    langGroup: '语言', stepsNav: '填写步骤',
+    langGroup: '语言', stepsNav: '填写步骤', scrollTable: '表格（可横向滚动）',
     ariaBySource: (u) => `各排放源排放量（${u}）`,
     ariaPair: (a, b) => `${a}与${b}`,
     ariaCash: (u) => `累计现金流（${u}）`,

@@ -63,7 +63,7 @@ export const ja: Dict = {
   },
   loc: {
     docTitle: 'KYNES 削減ロードマップ · サプライヤー向け削減目標・ロードマップ作成ツール',
-    langGroup: '言語', stepsNav: '作成手順',
+    langGroup: '言語', stepsNav: '作成手順', scrollTable: '表（横スクロール）',
     ariaBySource: (u) => `排出源別排出量（${u}）`,
     ariaPair: (a, b) => `${a}と${b}`,
     ariaCash: (u) => `累積キャッシュフロー（${u}）`,

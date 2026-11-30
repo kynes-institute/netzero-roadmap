@@ -125,7 +125,7 @@ const koX = {
   },
   loc: {
     docTitle: 'KYNES 감축 로드맵 · 협력사 감축목표·이행 로드맵 작성 도구',
-    langGroup: '언어', stepsNav: '작성 단계',
+    langGroup: '언어', stepsNav: '작성 단계', scrollTable: '표(가로 스크롤)',
     ariaBySource: (u: string) => `배출원별 배출량(${u})`,
     ariaPair: (a: string, b: string) => `${a}과 ${b}`,
     ariaCash: (u: string) => `누적 현금흐름(${u})`,
@@ -264,7 +264,7 @@ const enX: typeof koX = {
   },
   loc: {
     docTitle: 'KYNES Net-Zero Roadmap · open-source SBTi target and roadmap tool for SME suppliers',
-    langGroup: 'Language', stepsNav: 'Steps',
+    langGroup: 'Language', stepsNav: 'Steps', scrollTable: 'Table (scrolls horizontally)',
     ariaBySource: (u) => `Emissions by source (${u})`,
     ariaPair: (a, b) => `${a} and ${b}`,
     ariaCash: (u) => `Cumulative cash flow (${u})`,
