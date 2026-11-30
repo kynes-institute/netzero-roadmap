@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.0-rc.1 — 2026-11-30 (release candidate)
+## 1.0.0 — 2026-11-30
+
+First stable release. Same content as 1.0.0-rc.1 (rounds 1–11) with the version number changed; reproducibility codes therefore differ from rc.1 codes for the same inputs.
+
+### Contents (as 1.0.0-rc.1)
 
 First release candidate. It brings together the development rounds 1–7 that were published as 0.4.0-dev on the `feat/v0.4-audit-trail` branch.
 
@@ -58,7 +62,7 @@ First release candidate. It brings together the development rounds 1–7 that we
 - The engine version is part of the reproducibility code, so codes made with 0.4.0-dev differ from codes made with 1.0.0-rc.1 for the same inputs; verification packages from 0.4.0-dev still recalculate and report the version difference.
 - Tests: 9 unit tests (`test/mcp.test.ts`; 132 in total), 11 e2e tests (`e2e/home.spec.ts`: start screen in four languages with axe, example companies, 360 px overflow on every step, console errors and 404s, offline after first load, copy check; 96 in total).
 
-### Known limitations of 1.0.0-rc.1
+### Known limitations of 1.0.0
 - Results are indicative; not third-party verification or assurance, and the SBTi pre-check is not SBTi validation.
 - Targets and pathways cover Scope 1·2. The Scope 3 total is the sum of calculated categories only. No official Korean, Japanese or Chinese Scope 3 factors are bundled.
 - Japanese and Chinese factors are CO2 only; the China pack has no confirmed open-data licence (numeric values with attribution, marked partial). Fuel energy (MWh) is not calculated for Japan, China and UK liquid fuels.

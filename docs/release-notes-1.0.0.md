@@ -1,6 +1,5 @@
-# KYNES Net-Zero Roadmap 1.0.0 — release notes (draft)
+# KYNES Net-Zero Roadmap 1.0.0 — release notes
 
-> Draft for the GitHub release. The current tag candidate is **1.0.0-rc.1**; the release has not been created.
 
 **A net-zero pathway and a TNFD-style nature report, built in your browser, with every number sourced, versioned and reproducible.**
 

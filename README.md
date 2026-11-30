@@ -95,7 +95,7 @@ Rules for every change: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENT
 
 Please cite via [CITATION.cff](CITATION.cff) (GitHub: "Cite this repository"), for example:
 
-> KYNES Institute (2026). *KYNES Net-Zero Roadmap* (version 1.0.0-rc.1) [Computer software]. https://github.com/kynes-institute/netzero-roadmap
+> KYNES Institute (2026). *KYNES Net-Zero Roadmap* (version 1.0.0) [Computer software]. https://github.com/kynes-institute/netzero-roadmap
 
 Code: [Apache-2.0](LICENSE). Bundled data keep the licence of their source (see the table and NOTICE).
 
