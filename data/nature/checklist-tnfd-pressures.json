@@ -1,0 +1,31 @@
+{
+  "_note": "TNFD 영향 동인(압력) 범주 이름 목록. 사용자가 사업장별 관련성을 직접 표시하는 점검표에 씁니다. 등급이나 수치는 없습니다.",
+  "provenance": {
+    "source": "TNFD (2026) Guidance on the identification and assessment of nature-related issues: the TNFD LEAP approach, Version 2.0, Table 7: Impact drivers, by driver of nature change",
+    "url": "https://tnfd.global/wp-content/uploads/2026/10/LEAP-Guidance-2.0_October-2026_DIGITAL.pdf",
+    "version": "LEAP v2.0, October 2026 (pp. 106-107)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Taskforce on Nature-related Financial Disclosures (TNFD), LEAP v2.0 (October 2026), Table 7, CC BY 4.0. Category names only; Korean translation added by KYNES Institute.",
+    "accessed": "2026-11-30"
+  },
+  "drivers": [
+    { "id": "land-use-change", "name": "토지·담수·해양 이용 변화", "nameEn": "Land, freshwater and ocean-use change", "categories": [
+      { "id": "land-use", "name": "육상 생태계 이용", "nameEn": "Land ecosystem use" },
+      { "id": "freshwater-use", "name": "담수 생태계 이용", "nameEn": "Freshwater ecosystem use" },
+      { "id": "ocean-use", "name": "해양 생태계 이용", "nameEn": "Ocean ecosystem use" } ] },
+    { "id": "climate-change", "name": "기후변화", "nameEn": "Climate change", "categories": [
+      { "id": "ghg", "name": "온실가스 배출", "nameEn": "Greenhouse gas (GHG) emissions" } ] },
+    { "id": "pollution", "name": "오염·오염 제거", "nameEn": "Pollution/pollution removal", "categories": [
+      { "id": "air", "name": "온실가스 외 대기오염물질", "nameEn": "Non-GHG air pollutants" },
+      { "id": "water-pollutants", "name": "수질 오염물질", "nameEn": "Water pollutants" },
+      { "id": "soil-pollutants", "name": "토양 오염물질", "nameEn": "Soil pollutants" },
+      { "id": "solid-waste", "name": "고형 폐기물", "nameEn": "Solid waste" },
+      { "id": "disturbances", "name": "교란(소음·빛 등)", "nameEn": "Disturbances" } ] },
+    { "id": "resource-use", "name": "자원 이용·보충", "nameEn": "Resource use/replenishment", "categories": [
+      { "id": "water-use", "name": "물 이용", "nameEn": "Water use" },
+      { "id": "other-resource-use", "name": "기타 자원 이용", "nameEn": "Other resource use" } ] },
+    { "id": "ias", "name": "침입 외래종 유입·제거", "nameEn": "Invasive alien species (IAS) introduction/removal", "categories": [
+      { "id": "ias", "name": "침입 외래종의 유입·정착·확산·제거", "nameEn": "Introduction, establishment, spread and removal of invasive alien species" } ] }
+  ]
+}

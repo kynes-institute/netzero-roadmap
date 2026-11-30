@@ -1,0 +1,650 @@
+{
+  "_note": "ISIC Rev.4 sections and divisions for site activity selection. Korean titles are this project's translation (not the Korean Standard Industrial Classification).",
+  "provenance": {
+    "source": "Eurostat (2008) NACE Rev. 2 – Statistical classification of economic activities in the European Community, Methodologies and Working papers KS-RA-07-015-EN",
+    "url": "https://ec.europa.eu/eurostat/documents/3859598/5902521/KS-RA-07-015-EN.PDF",
+    "version": "NACE Rev. 2 (2008); ISIC Rev. 4 sections and divisions (identical, para. 121)",
+    "licence": "Eurostat re-use policy (Commission Decision 2011/833/EU): re-use authorised provided the source is acknowledged",
+    "licenceUrl": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "attribution": "Source: Eurostat, NACE Rev. 2 (2008). © European Communities, 2008. Section and division titles (identical to ISIC Rev. 4); Korean translation added by KYNES Institute.",
+    "accessed": "2026-11-30",
+    "note": "Codes checked against the UN ISIC Rev.4 structure file (https://unstats.un.org/unsd/classifications/Econ/isic), which is not redistributed."
+  },
+  "sections": [
+    {
+      "code": "A",
+      "name": "Agriculture, forestry and fishing",
+      "nameKo": "농업, 임업 및 어업"
+    },
+    {
+      "code": "B",
+      "name": "Mining and quarrying",
+      "nameKo": "광업"
+    },
+    {
+      "code": "C",
+      "name": "Manufacturing",
+      "nameKo": "제조업"
+    },
+    {
+      "code": "D",
+      "name": "Electricity, gas, steam and air conditioning supply",
+      "nameKo": "전기, 가스, 증기 및 공기조절 공급업"
+    },
+    {
+      "code": "E",
+      "name": "Water supply; sewerage, waste management and remediation activities",
+      "nameKo": "수도, 하수 및 폐기물 처리, 원료 재생업"
+    },
+    {
+      "code": "F",
+      "name": "Construction",
+      "nameKo": "건설업"
+    },
+    {
+      "code": "G",
+      "name": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+      "nameKo": "도매 및 소매업; 자동차·이륜차 수리업"
+    },
+    {
+      "code": "H",
+      "name": "Transportation and storage",
+      "nameKo": "운수 및 창고업"
+    },
+    {
+      "code": "I",
+      "name": "Accommodation and food service activities",
+      "nameKo": "숙박 및 음식점업"
+    },
+    {
+      "code": "J",
+      "name": "Information and communication",
+      "nameKo": "정보통신업"
+    },
+    {
+      "code": "K",
+      "name": "Financial and insurance activities",
+      "nameKo": "금융 및 보험업"
+    },
+    {
+      "code": "L",
+      "name": "Real estate activities",
+      "nameKo": "부동산업"
+    },
+    {
+      "code": "M",
+      "name": "Professional, scientific and technical activities",
+      "nameKo": "전문, 과학 및 기술 서비스업"
+    },
+    {
+      "code": "N",
+      "name": "Administrative and support service activities",
+      "nameKo": "사업시설 관리, 사업 지원 서비스업"
+    },
+    {
+      "code": "O",
+      "name": "Public administration and defence; compulsory social security",
+      "nameKo": "공공 행정, 국방 및 사회보장 행정"
+    },
+    {
+      "code": "P",
+      "name": "Education",
+      "nameKo": "교육 서비스업"
+    },
+    {
+      "code": "Q",
+      "name": "Human health and social work activities",
+      "nameKo": "보건업 및 사회복지 서비스업"
+    },
+    {
+      "code": "R",
+      "name": "Arts, entertainment and recreation",
+      "nameKo": "예술, 스포츠 및 여가관련 서비스업"
+    },
+    {
+      "code": "S",
+      "name": "Other service activities",
+      "nameKo": "협회 및 단체, 수리 및 기타 개인 서비스업"
+    },
+    {
+      "code": "T",
+      "name": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+      "nameKo": "가구 내 고용활동 및 자가소비 생산활동"
+    },
+    {
+      "code": "U",
+      "name": "Activities of extraterritorial organisations and bodies",
+      "nameKo": "국제 및 외국기관"
+    }
+  ],
+  "divisions": [
+    {
+      "code": "01",
+      "section": "A",
+      "name": "Crop and animal production, hunting and related service activities",
+      "nameKo": "작물 재배·축산, 수렵 및 관련 서비스업"
+    },
+    {
+      "code": "02",
+      "section": "A",
+      "name": "Forestry and logging",
+      "nameKo": "임업"
+    },
+    {
+      "code": "03",
+      "section": "A",
+      "name": "Fishing and aquaculture",
+      "nameKo": "어업 및 양식업"
+    },
+    {
+      "code": "05",
+      "section": "B",
+      "name": "Mining of coal and lignite",
+      "nameKo": "석탄 및 갈탄 광업"
+    },
+    {
+      "code": "06",
+      "section": "B",
+      "name": "Extraction of crude petroleum and natural gas",
+      "nameKo": "원유 및 천연가스 채굴업"
+    },
+    {
+      "code": "07",
+      "section": "B",
+      "name": "Mining of metal ores",
+      "nameKo": "금속 광업"
+    },
+    {
+      "code": "08",
+      "section": "B",
+      "name": "Other mining and quarrying",
+      "nameKo": "기타 광업(채석 포함)"
+    },
+    {
+      "code": "09",
+      "section": "B",
+      "name": "Mining support service activities",
+      "nameKo": "광업 지원 서비스업"
+    },
+    {
+      "code": "10",
+      "section": "C",
+      "name": "Manufacture of food products",
+      "nameKo": "식료품 제조업"
+    },
+    {
+      "code": "11",
+      "section": "C",
+      "name": "Manufacture of beverages",
+      "nameKo": "음료 제조업"
+    },
+    {
+      "code": "12",
+      "section": "C",
+      "name": "Manufacture of tobacco products",
+      "nameKo": "담배 제조업"
+    },
+    {
+      "code": "13",
+      "section": "C",
+      "name": "Manufacture of textiles",
+      "nameKo": "섬유제품 제조업"
+    },
+    {
+      "code": "14",
+      "section": "C",
+      "name": "Manufacture of wearing apparel",
+      "nameKo": "의복 제조업"
+    },
+    {
+      "code": "15",
+      "section": "C",
+      "name": "Manufacture of leather and related products",
+      "nameKo": "가죽 및 관련 제품 제조업"
+    },
+    {
+      "code": "16",
+      "section": "C",
+      "name": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+      "nameKo": "목재 및 나무·코르크 제품 제조업(가구 제외)"
+    },
+    {
+      "code": "17",
+      "section": "C",
+      "name": "Manufacture of paper and paper products",
+      "nameKo": "펄프, 종이 및 종이제품 제조업"
+    },
+    {
+      "code": "18",
+      "section": "C",
+      "name": "Printing and reproduction of recorded media",
+      "nameKo": "인쇄 및 기록매체 복제업"
+    },
+    {
+      "code": "19",
+      "section": "C",
+      "name": "Manufacture of coke and refined petroleum products",
+      "nameKo": "코크스 및 정제 석유제품 제조업"
+    },
+    {
+      "code": "20",
+      "section": "C",
+      "name": "Manufacture of chemicals and chemical products",
+      "nameKo": "화학물질 및 화학제품 제조업"
+    },
+    {
+      "code": "21",
+      "section": "C",
+      "name": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+      "nameKo": "의약품 제조업"
+    },
+    {
+      "code": "22",
+      "section": "C",
+      "name": "Manufacture of rubber and plastic products",
+      "nameKo": "고무 및 플라스틱제품 제조업"
+    },
+    {
+      "code": "23",
+      "section": "C",
+      "name": "Manufacture of other non-metallic mineral products",
+      "nameKo": "비금속 광물제품 제조업"
+    },
+    {
+      "code": "24",
+      "section": "C",
+      "name": "Manufacture of basic metals",
+      "nameKo": "1차 금속 제조업"
+    },
+    {
+      "code": "25",
+      "section": "C",
+      "name": "Manufacture of fabricated metal products, except machinery and equipment",
+      "nameKo": "금속 가공제품 제조업(기계·장비 제외)"
+    },
+    {
+      "code": "26",
+      "section": "C",
+      "name": "Manufacture of computer, electronic and optical products",
+      "nameKo": "컴퓨터, 전자 및 광학제품 제조업"
+    },
+    {
+      "code": "27",
+      "section": "C",
+      "name": "Manufacture of electrical equipment",
+      "nameKo": "전기장비 제조업"
+    },
+    {
+      "code": "28",
+      "section": "C",
+      "name": "Manufacture of machinery and equipment n.e.c.",
+      "nameKo": "기타 기계 및 장비 제조업"
+    },
+    {
+      "code": "29",
+      "section": "C",
+      "name": "Manufacture of motor vehicles, trailers and semi-trailers",
+      "nameKo": "자동차 및 트레일러 제조업"
+    },
+    {
+      "code": "30",
+      "section": "C",
+      "name": "Manufacture of other transport equipment",
+      "nameKo": "기타 운송장비 제조업"
+    },
+    {
+      "code": "31",
+      "section": "C",
+      "name": "Manufacture of furniture",
+      "nameKo": "가구 제조업"
+    },
+    {
+      "code": "32",
+      "section": "C",
+      "name": "Other manufacturing",
+      "nameKo": "기타 제품 제조업"
+    },
+    {
+      "code": "33",
+      "section": "C",
+      "name": "Repair and installation of machinery and equipment",
+      "nameKo": "기계 및 장비 수리·설치업"
+    },
+    {
+      "code": "35",
+      "section": "D",
+      "name": "Electricity, gas, steam and air conditioning supply",
+      "nameKo": "전기, 가스, 증기 및 공기조절 공급업"
+    },
+    {
+      "code": "36",
+      "section": "E",
+      "name": "Water collection, treatment and supply",
+      "nameKo": "수도업"
+    },
+    {
+      "code": "37",
+      "section": "E",
+      "name": "Sewerage",
+      "nameKo": "하수 처리업"
+    },
+    {
+      "code": "38",
+      "section": "E",
+      "name": "Waste collection, treatment and disposal activities; materials recovery",
+      "nameKo": "폐기물 수집·처리 및 원료 재생업"
+    },
+    {
+      "code": "39",
+      "section": "E",
+      "name": "Remediation activities and other waste management services",
+      "nameKo": "환경 정화 및 복원업"
+    },
+    {
+      "code": "41",
+      "section": "F",
+      "name": "Construction of buildings",
+      "nameKo": "건물 건설업"
+    },
+    {
+      "code": "42",
+      "section": "F",
+      "name": "Civil engineering",
+      "nameKo": "토목 건설업"
+    },
+    {
+      "code": "43",
+      "section": "F",
+      "name": "Specialised construction activities",
+      "nameKo": "전문직별 공사업"
+    },
+    {
+      "code": "45",
+      "section": "G",
+      "name": "Wholesale and retail trade and repair of motor vehicles and motorcycles",
+      "nameKo": "자동차·이륜차 판매 및 수리업"
+    },
+    {
+      "code": "46",
+      "section": "G",
+      "name": "Wholesale trade, except of motor vehicles and motorcycles",
+      "nameKo": "도매업(자동차 제외)"
+    },
+    {
+      "code": "47",
+      "section": "G",
+      "name": "Retail trade, except of motor vehicles and motorcycles",
+      "nameKo": "소매업(자동차 제외)"
+    },
+    {
+      "code": "49",
+      "section": "H",
+      "name": "Land transport and transport via pipelines",
+      "nameKo": "육상 운송 및 파이프라인 운송업"
+    },
+    {
+      "code": "50",
+      "section": "H",
+      "name": "Water transport",
+      "nameKo": "수상 운송업"
+    },
+    {
+      "code": "51",
+      "section": "H",
+      "name": "Air transport",
+      "nameKo": "항공 운송업"
+    },
+    {
+      "code": "52",
+      "section": "H",
+      "name": "Warehousing and support activities for transportation",
+      "nameKo": "창고 및 운송관련 서비스업"
+    },
+    {
+      "code": "53",
+      "section": "H",
+      "name": "Postal and courier activities",
+      "nameKo": "우편 및 택배업"
+    },
+    {
+      "code": "55",
+      "section": "I",
+      "name": "Accommodation",
+      "nameKo": "숙박업"
+    },
+    {
+      "code": "56",
+      "section": "I",
+      "name": "Food and beverage service activities",
+      "nameKo": "음식점 및 주점업"
+    },
+    {
+      "code": "58",
+      "section": "J",
+      "name": "Publishing activities",
+      "nameKo": "출판업"
+    },
+    {
+      "code": "59",
+      "section": "J",
+      "name": "Motion picture, video and television programme production, sound recording and music publishing activities",
+      "nameKo": "영상·오디오 기록물 제작 및 배급업"
+    },
+    {
+      "code": "60",
+      "section": "J",
+      "name": "Programming and broadcasting activities",
+      "nameKo": "방송업"
+    },
+    {
+      "code": "61",
+      "section": "J",
+      "name": "Telecommunications",
+      "nameKo": "통신업"
+    },
+    {
+      "code": "62",
+      "section": "J",
+      "name": "Computer programming, consultancy and related activities",
+      "nameKo": "컴퓨터 프로그래밍, 시스템 통합 및 관리업"
+    },
+    {
+      "code": "63",
+      "section": "J",
+      "name": "Information service activities",
+      "nameKo": "정보 서비스업"
+    },
+    {
+      "code": "64",
+      "section": "K",
+      "name": "Financial service activities, except insurance and pension funding",
+      "nameKo": "금융업(보험·연금 제외)"
+    },
+    {
+      "code": "65",
+      "section": "K",
+      "name": "Insurance, reinsurance and pension funding, except compulsory social security",
+      "nameKo": "보험 및 연금업"
+    },
+    {
+      "code": "66",
+      "section": "K",
+      "name": "Activities auxiliary to financial services and insurance activities",
+      "nameKo": "금융 및 보험 관련 서비스업"
+    },
+    {
+      "code": "68",
+      "section": "L",
+      "name": "Real estate activities",
+      "nameKo": "부동산업"
+    },
+    {
+      "code": "69",
+      "section": "M",
+      "name": "Legal and accounting activities",
+      "nameKo": "법무 및 회계 서비스업"
+    },
+    {
+      "code": "70",
+      "section": "M",
+      "name": "Activities of head offices; management consultancy activities",
+      "nameKo": "본사 및 경영 컨설팅 서비스업"
+    },
+    {
+      "code": "71",
+      "section": "M",
+      "name": "Architectural and engineering activities; technical testing and analysis",
+      "nameKo": "건축기술, 엔지니어링 및 기술 시험·분석 서비스업"
+    },
+    {
+      "code": "72",
+      "section": "M",
+      "name": "Scientific research and development",
+      "nameKo": "연구개발업"
+    },
+    {
+      "code": "73",
+      "section": "M",
+      "name": "Advertising and market research",
+      "nameKo": "광고 및 시장조사업"
+    },
+    {
+      "code": "74",
+      "section": "M",
+      "name": "Other professional, scientific and technical activities",
+      "nameKo": "기타 전문, 과학 및 기술 서비스업"
+    },
+    {
+      "code": "75",
+      "section": "M",
+      "name": "Veterinary activities",
+      "nameKo": "수의업"
+    },
+    {
+      "code": "77",
+      "section": "N",
+      "name": "Rental and leasing activities",
+      "nameKo": "임대업"
+    },
+    {
+      "code": "78",
+      "section": "N",
+      "name": "Employment activities",
+      "nameKo": "고용 알선 및 인력 공급업"
+    },
+    {
+      "code": "79",
+      "section": "N",
+      "name": "Travel agency, tour operator reservation service and related activities",
+      "nameKo": "여행사 및 여행 보조 서비스업"
+    },
+    {
+      "code": "80",
+      "section": "N",
+      "name": "Security and investigation activities",
+      "nameKo": "경비 및 경호 서비스업"
+    },
+    {
+      "code": "81",
+      "section": "N",
+      "name": "Services to buildings and landscape activities",
+      "nameKo": "사업시설 관리 및 조경 서비스업"
+    },
+    {
+      "code": "82",
+      "section": "N",
+      "name": "Office administrative, office support and other business support activities",
+      "nameKo": "사업 지원 서비스업"
+    },
+    {
+      "code": "84",
+      "section": "O",
+      "name": "Public administration and defence; compulsory social security",
+      "nameKo": "공공 행정, 국방 및 사회보장 행정"
+    },
+    {
+      "code": "85",
+      "section": "P",
+      "name": "Education",
+      "nameKo": "교육 서비스업"
+    },
+    {
+      "code": "86",
+      "section": "Q",
+      "name": "Human health activities",
+      "nameKo": "보건업"
+    },
+    {
+      "code": "87",
+      "section": "Q",
+      "name": "Residential care activities",
+      "nameKo": "거주 복지시설 운영업"
+    },
+    {
+      "code": "88",
+      "section": "Q",
+      "name": "Social work activities without accommodation",
+      "nameKo": "비거주 복지시설 운영업"
+    },
+    {
+      "code": "90",
+      "section": "R",
+      "name": "Creative, arts and entertainment activities",
+      "nameKo": "창작 및 예술관련 서비스업"
+    },
+    {
+      "code": "91",
+      "section": "R",
+      "name": "Libraries, archives, museums and other cultural activities",
+      "nameKo": "도서관, 기록보존소, 박물관 및 기타 문화 관련 서비스업"
+    },
+    {
+      "code": "92",
+      "section": "R",
+      "name": "Gambling and betting activities",
+      "nameKo": "사행시설 관리 및 운영업"
+    },
+    {
+      "code": "93",
+      "section": "R",
+      "name": "Sports activities and amusement and recreation activities",
+      "nameKo": "스포츠 및 오락관련 서비스업"
+    },
+    {
+      "code": "94",
+      "section": "S",
+      "name": "Activities of membership organisations",
+      "nameKo": "협회 및 단체"
+    },
+    {
+      "code": "95",
+      "section": "S",
+      "name": "Repair of computers and personal and household goods",
+      "nameKo": "컴퓨터 및 개인·가정용품 수리업"
+    },
+    {
+      "code": "96",
+      "section": "S",
+      "name": "Other personal service activities",
+      "nameKo": "기타 개인 서비스업"
+    },
+    {
+      "code": "97",
+      "section": "T",
+      "name": "Activities of households as employers of domestic personnel",
+      "nameKo": "가구 내 고용활동"
+    },
+    {
+      "code": "98",
+      "section": "T",
+      "name": "Undifferentiated goods- and services-producing activities of private households for own use",
+      "nameKo": "달리 분류되지 않은 자가 소비를 위한 가구의 재화·서비스 생산활동"
+    },
+    {
+      "code": "99",
+      "section": "U",
+      "name": "Activities of extraterritorial organisations and bodies",
+      "nameKo": "국제 및 외국기관"
+    }
+  ]
+}

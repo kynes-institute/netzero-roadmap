@@ -41,7 +41,9 @@
     "build:lib": "rm -rf lib && tsc -p tsconfig.lib.json",
     "e2e": "playwright test",
     "calc": "node cli/netzero-roadmap.ts calc",
-    "verify-package": "node cli/netzero-roadmap.ts verify"
+    "verify-package": "node cli/netzero-roadmap.ts verify",
+    "nature:build": "node scripts/nature/build-all.ts",
+    "nature:size": "node scripts/nature/check-size.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
