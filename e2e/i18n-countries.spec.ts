@@ -77,6 +77,8 @@ test('CN pack in Chinese: partial status shown on screen and in the report', asy
   await expect(page.locator('#pack-note')).toContainText('部分核实');
   await page.locator('[data-go-rel="1"]').click();
   await expect(page.locator('#pack-note')).toContainText('公告2025年第47号');
+  // Licence note (owner decision, round 11: keep it visible): reuse terms not confirmed, numeric values with attribution only.
+  await expect(page.locator('#pack-note')).toContainText('未能确认上述政府发布资料的再利用条件，因此仅收录数值并注明出处');
   // Test inputs only: 200 MWh, 5,000 m3 natural gas, 1 t diesel.
   for (const [k, v] of [['electricity', '200000'], ['natural-gas', '5000'], ['diesel-mobile', '1000']]) await set(page, `[data-act-input="${k}"]`, v);
   await page.locator('[data-go="4"]').click();
@@ -84,6 +86,7 @@ test('CN pack in Chinese: partial status shown on screen and in the report', asy
   await expect(page.locator('.kpi').first()).toContainText('120');
   await page.locator('[data-go="9"]').click();
   await expect(page.locator('#report-pack-note')).toContainText('部分核实');
+  await expect(page.locator('#report-pack-note')).toContainText('仅收录数值并注明出处');
   await expect(page.locator('.report')).toContainText('关于发布2023年电力二氧化碳排放因子的公告');
   const x = await download(page, 'xlsx');
   expect(unzipText(x.buf)).toContain('核算依据');
