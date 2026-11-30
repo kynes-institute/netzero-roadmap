@@ -1,0 +1,187 @@
+{
+  "id": "CN",
+  "name": "중국",
+  "nameEn": "China",
+  "nameJa": "中国",
+  "nameZh": "中国",
+  "currency": "CNY",
+  "locale": "zh-CN",
+  "money": {
+    "mult": 1,
+    "ko": "위안",
+    "en": "CNY",
+    "ja": "人民元",
+    "zh": "元"
+  },
+  "chartScale": {
+    "div": 10000.0,
+    "ko": "만 위안",
+    "en": "CNY 10k",
+    "ja": "万人民元",
+    "zh": "万元"
+  },
+  "factorFile": "factors.cn.json",
+  "defaultProfile": "cn-mee-2023",
+  "programsFile": null,
+  "packStatus": "partial",
+  "packNote": {
+    "ko": "중국 계수 묶음은 부분 확인 상태입니다. 전력은 생태환경부·국가통계국 공고 2025년 제47호의 2023년 전국 평균 CO2 계수, 연료는 2015년 「공업 기타 업종」 지침의 기본값으로 계산한 CO2 계수입니다(CH4·N2O 제외). 정부 게시물의 재사용 조건을 확인하지 못해 수치만 출처와 함께 넣었고, 냉매 계수는 넣지 않았습니다.",
+    "en": "The China pack is partly verified. Electricity uses the 2023 national average CO2 factor of MEE/NBS Notice No. 47 of 2025; fuels are CO2 factors calculated from the default values of the 2015 guideline for other industrial sectors (CH4 and N2O excluded). The reuse terms of these government publications could not be confirmed, so only numeric values are included with attribution. Refrigerant factors are not included.",
+    "ja": "中国の係数パックは一部確認の状態です。電力は生態環境部・国家統計局 公告2025年第47号の2023年全国平均CO2係数、燃料は2015年「工業その他業種」ガイドラインの既定値から計算したCO2係数です（CH4・N2Oは含みません）。政府公表資料の再利用条件を確認できなかったため、数値のみを出典とともに収録し、冷媒の係数は収録していません。",
+    "zh": "中国因子包为部分核实状态。电力采用生态环境部、国家统计局公告2025年第47号中的2023年全国电力平均二氧化碳排放因子；燃料为根据2015年《工业其他行业企业温室气体排放核算方法与报告指南（试行）》缺省值计算的CO2因子（不含CH4、N2O）。未能确认上述政府发布资料的再利用条件，因此仅收录数值并注明出处，未收录制冷剂因子。"
+  },
+  "inputs": [
+    {
+      "factorId": "electricity",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "전력 사용량",
+        "전기요금 청구서의 사용량(kWh)을 12개월 합산합니다."
+      ],
+      "en": [
+        "Electricity",
+        "Sum of 12 months of kWh on electricity bills."
+      ],
+      "ja": [
+        "電力使用量",
+        "電気料金の請求書の使用量（kWh）を12か月分合計します。"
+      ],
+      "zh": [
+        "用电量",
+        "电费账单上12个月的用电量（kWh）合计。"
+      ]
+    },
+    {
+      "factorId": "natural-gas",
+      "unit": "m³",
+      "toFactor": 0.0001,
+      "ko": [
+        "천연가스 사용량",
+        "가스요금 청구서의 사용량(m³)을 12개월 합산합니다."
+      ],
+      "en": [
+        "Natural gas",
+        "Sum of 12 months of m³ on gas bills."
+      ],
+      "ja": [
+        "天然ガス使用量",
+        "ガス料金の請求書の使用量（m³）を12か月分合計します。"
+      ],
+      "zh": [
+        "天然气用量",
+        "燃气账单上12个月的用量（m³）合计。"
+      ]
+    },
+    {
+      "factorId": "diesel-stationary",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (설비)",
+        "설비용 경유 구매량(kg)입니다. 지침 기본값이 질량 기준이라 리터는 받지 않습니다."
+      ],
+      "en": [
+        "Diesel (equipment)",
+        "Diesel bought for equipment, in kg. The guideline defaults are per mass, so litres are not accepted."
+      ],
+      "ja": [
+        "軽油（設備）",
+        "設備用軽油の購入量（kg）です。ガイドラインの既定値が質量当たりのため、リットルでは入力しません。"
+      ],
+      "zh": [
+        "柴油（设备）",
+        "设备用柴油购入量（kg）。指南缺省值按质量计，不接受升。"
+      ]
+    },
+    {
+      "factorId": "diesel-mobile",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (차량)",
+        "차량용 경유 구매량(kg)입니다."
+      ],
+      "en": [
+        "Diesel (vehicles)",
+        "Diesel for vehicles, in kg."
+      ],
+      "ja": [
+        "軽油（車両）",
+        "車両用軽油の購入量（kg）です。"
+      ],
+      "zh": [
+        "柴油（车辆）",
+        "车辆用柴油购入量（kg）。"
+      ]
+    },
+    {
+      "factorId": "gasoline-mobile",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "휘발유 (차량)",
+        "차량용 휘발유 구매량(kg)입니다."
+      ],
+      "en": [
+        "Gasoline (vehicles)",
+        "Gasoline for vehicles, in kg."
+      ],
+      "ja": [
+        "ガソリン（車両）",
+        "車両用ガソリンの購入量（kg）です。"
+      ],
+      "zh": [
+        "汽油（车辆）",
+        "车辆用汽油购入量（kg）。"
+      ]
+    },
+    {
+      "factorId": "lpg-stationary",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "LPG",
+        "공급업체 청구서의 LPG 공급량입니다."
+      ],
+      "en": [
+        "LPG",
+        "Delivered LPG from supplier invoices."
+      ],
+      "ja": [
+        "LPG",
+        "供給事業者の請求書に記載されたLPG供給量です。"
+      ],
+      "zh": [
+        "液化石油气（LPG）",
+        "供应商发票上的LPG供应量。"
+      ]
+    },
+    {
+      "factorId": "fuel-oil-stationary",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "연료유",
+        "보일러용 연료유 구매량(kg)입니다."
+      ],
+      "en": [
+        "Fuel oil",
+        "Fuel oil bought for boilers, in kg."
+      ],
+      "ja": [
+        "燃料油",
+        "ボイラー用燃料油の購入量（kg）です。"
+      ],
+      "zh": [
+        "燃料油",
+        "锅炉用燃料油购入量（kg）。"
+      ]
+    }
+  ],
+  "helper": [
+    "electricity",
+    "natural-gas",
+    "diesel-mobile"
+  ]
+}

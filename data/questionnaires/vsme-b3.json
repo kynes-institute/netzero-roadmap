@@ -4,6 +4,8 @@
   "titleEn": "EFRAG VSME Basic Module B3 (energy and GHG emissions)",
   "sheet": "VSME B3",
   "sheetEn": "VSME B3",
+  "sheetJa": "VSME B3",
+  "sheetZh": "VSME B3",
   "source": {
     "title": "EFRAG Voluntary Sustainability Reporting Standard for non-listed SMEs (VSME), Basic Module, B3 – Energy and greenhouse gas emissions",
     "url": "https://www.efrag.org/sites/default/files/sites/webpublishing/SiteAssets/VSME%20Standard.pdf",
@@ -14,16 +16,22 @@
       "id": "B3-29 Electricity · Renewable",
       "name": "전력 · 재생",
       "nameEn": "Electricity · Renewable",
+      "nameJa": "電力 · 再生可能",
+      "nameZh": "电力 · 可再生",
       "ref": "VSME B3 para 29; guidance paras 83–84",
       "unit": "MWh",
       "key": "energy.electricity.renewable",
       "note": "재생에너지 비중은 계약 수단 대장의 REC·녹색프리미엄·PPA(품질기준 확인, 전력 사용량 한도)와 인증서를 보유한 자가발전 소비량으로 계산합니다(VSME 지침 문단 84).",
-      "noteEn": "Renewable share from the instrument register: RECs, green premium and PPAs (quality criteria confirmed, capped at grid use) plus on-site generation consumed with certificates retained (VSME guidance para 84)."
+      "noteEn": "Renewable share from the instrument register: RECs, green premium and PPAs (quality criteria confirmed, capped at grid use) plus on-site generation consumed with certificates retained (VSME guidance para 84).",
+      "noteJa": "再生可能エネルギー比率は、契約手段台帳のREC・グリーンプレミアム・PPA（品質基準を確認済み、電力使用量を上限とする）と、証書を保有する自家発電の消費量から計算します（VSMEガイダンス第84項）。",
+      "noteZh": "可再生能源占比根据合同工具台账中的REC、绿色溢价、PPA（已确认质量标准，以用电量为上限）及持有证书的自发自用电量计算（VSME指南第84段）。"
     },
     {
       "id": "B3-29 Electricity · Non-renewable",
       "name": "전력 · 비재생",
       "nameEn": "Electricity · Non-renewable",
+      "nameJa": "電力 · 非再生可能",
+      "nameZh": "电力 · 不可再生",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.electricity.nonRenewable"
@@ -32,46 +40,64 @@
       "id": "B3-29 Electricity · Total",
       "name": "전력 (고지서 기준 + 자가발전 소비) · 합계",
       "nameEn": "Electricity (utility billings + on-site generation consumed) · Total",
+      "nameJa": "電力（請求書ベース + 自家発電の消費） · 合計",
+      "nameZh": "电力（按账单 + 自发自用） · 合计",
       "ref": "VSME B3 para 29; guidance para 83",
       "unit": "MWh",
       "key": "energy.electricityMWh",
       "note": "고지서 전력량에 인증서를 보유한 자가발전 재생에너지 소비량을 더합니다(VSME 지침 문단 83).",
-      "noteEn": "Billed electricity plus on-site renewable generation consumed with certificates retained (VSME guidance para 83)."
+      "noteEn": "Billed electricity plus on-site renewable generation consumed with certificates retained (VSME guidance para 83).",
+      "noteJa": "請求書の電力量に、証書を保有する自家発電の再生可能エネルギー消費量を加算します（VSMEガイダンス第83項）。",
+      "noteZh": "在账单电量基础上加上持有证书的自发自用可再生能源电量（VSME指南第83段）。"
     },
     {
       "id": "B3-29 Fuels · Renewable",
       "name": "연료 · 재생",
       "nameEn": "Fuels · Renewable",
+      "nameJa": "燃料 · 再生可能",
+      "nameZh": "燃料 · 可再生",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.fuels.renewable",
       "note": "연료 사용량을 발열량으로 환산합니다. 한국은 에너지법 시행규칙 별표의 순발열량, 미국은 EPA GHG Emission Factors Hub 표 1의 고위발열량(HHV)을 씁니다. 발열량이 없는 연료가 있으면 미산정으로 둡니다.",
-      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value."
+      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value.",
+      "noteJa": "燃料使用量を発熱量に換算します。韓国はエネルギー法施行規則別表の真発熱量、米国はEPA GHG Emission Factors Hub 表1の高位発熱量（HHV）を用います。発熱量のない燃料がある場合は未算定とします。",
+      "noteZh": "燃料使用量按热值换算。韩国采用《能源法施行规则》附表中的低位发热量，美国采用EPA GHG Emission Factors Hub表1中的高位发热量（HHV）。若有燃料缺少热值，则不予核算。"
     },
     {
       "id": "B3-29 Fuels · Non-renewable",
       "name": "연료 · 비재생",
       "nameEn": "Fuels · Non-renewable",
+      "nameJa": "燃料 · 非再生可能",
+      "nameZh": "燃料 · 不可再生",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.fuels.nonRenewable",
       "note": "연료 사용량을 발열량으로 환산합니다. 한국은 에너지법 시행규칙 별표의 순발열량, 미국은 EPA GHG Emission Factors Hub 표 1의 고위발열량(HHV)을 씁니다. 발열량이 없는 연료가 있으면 미산정으로 둡니다.",
-      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value."
+      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value.",
+      "noteJa": "燃料使用量を発熱量に換算します。韓国はエネルギー法施行規則別表の真発熱量、米国はEPA GHG Emission Factors Hub 表1の高位発熱量（HHV）を用います。発熱量のない燃料がある場合は未算定とします。",
+      "noteZh": "燃料使用量按热值换算。韩国采用《能源法施行规则》附表中的低位发热量，美国采用EPA GHG Emission Factors Hub表1中的高位发热量（HHV）。若有燃料缺少热值，则不予核算。"
     },
     {
       "id": "B3-29 Fuels · Total",
       "name": "연료 · 합계",
       "nameEn": "Fuels · Total",
+      "nameJa": "燃料 · 合計",
+      "nameZh": "燃料 · 合计",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.fuelsMWh",
       "note": "연료 사용량을 발열량으로 환산합니다. 한국은 에너지법 시행규칙 별표의 순발열량, 미국은 EPA GHG Emission Factors Hub 표 1의 고위발열량(HHV)을 씁니다. 발열량이 없는 연료가 있으면 미산정으로 둡니다.",
-      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value."
+      "noteEn": "Fuel use converted with calorific values: Korea, net calorific values in the Enforcement Rule of the Energy Act (annex); US, higher heating values from EPA GHG Emission Factors Hub Table 1. Left blank if any fuel has no calorific value.",
+      "noteJa": "燃料使用量を発熱量に換算します。韓国はエネルギー法施行規則別表の真発熱量、米国はEPA GHG Emission Factors Hub 表1の高位発熱量（HHV）を用います。発熱量のない燃料がある場合は未算定とします。",
+      "noteZh": "燃料使用量按热值换算。韩国采用《能源法施行规则》附表中的低位发热量，美国采用EPA GHG Emission Factors Hub表1中的高位发热量（HHV）。若有燃料缺少热值，则不予核算。"
     },
     {
       "id": "B3-29 Total · Renewable",
       "name": "합계 · 재생",
       "nameEn": "Total · Renewable",
+      "nameJa": "合計 · 再生可能",
+      "nameZh": "合计 · 可再生",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.renewable"
@@ -80,6 +106,8 @@
       "id": "B3-29 Total · Non-renewable",
       "name": "합계 · 비재생",
       "nameEn": "Total · Non-renewable",
+      "nameJa": "合計 · 非再生可能",
+      "nameZh": "合计 · 不可再生",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.nonRenewable"
@@ -88,6 +116,8 @@
       "id": "B3-29 Total",
       "name": "총 에너지 소비량",
       "nameEn": "Total energy consumption",
+      "nameJa": "総エネルギー消費量",
+      "nameZh": "总能源消耗量",
       "ref": "VSME B3 para 29",
       "unit": "MWh",
       "key": "energy.totalMWh"
@@ -96,6 +126,8 @@
       "id": "B3-30(a)",
       "name": "Scope 1 온실가스 배출량",
       "nameEn": "Scope 1 GHG emissions",
+      "nameJa": "Scope 1温室効果ガス排出量",
+      "nameZh": "Scope 1温室气体排放量",
       "ref": "VSME B3 para 30(a)",
       "unit": "tCO2eq",
       "key": "scope1"
@@ -104,6 +136,8 @@
       "id": "B3-30(b)",
       "name": "위치 기반 Scope 2 배출량",
       "nameEn": "Location-based Scope 2 emissions",
+      "nameJa": "ロケーション基準Scope 2排出量",
+      "nameZh": "基于位置的Scope 2排放量",
       "ref": "VSME B3 para 30(b)",
       "unit": "tCO2eq",
       "key": "scope2Location"
@@ -112,6 +146,8 @@
       "id": "B3-30",
       "name": "총 온실가스 배출량 (Scope 1 + 위치 기반 Scope 2)",
       "nameEn": "Gross GHG emissions (Scope 1 + location-based Scope 2)",
+      "nameJa": "温室効果ガス総排出量（Scope 1 + ロケーション基準Scope 2）",
+      "nameZh": "温室气体总排放量（Scope 1 + 基于位置的Scope 2）",
       "ref": "VSME B3 para 30",
       "unit": "tCO2eq",
       "key": "total"
@@ -120,26 +156,36 @@
       "id": "B3-31",
       "name": "온실가스 집약도 (총배출량 ÷ 매출액(EUR))",
       "nameEn": "GHG intensity (gross GHG emissions ÷ turnover in EUR)",
+      "nameJa": "温室効果ガス排出原単位（総排出量 ÷ 売上高（EUR））",
+      "nameZh": "温室气体排放强度（总排放量 ÷ 营业额（EUR））",
       "ref": "VSME B3 para 31; B1 para 24(e)(iv)",
       "unit": "tCO2eq/EUR",
       "key": "intensityEUR",
       "note": "매출액과 EUR 환율을 사용자가 입력한 경우에만 산정합니다.",
-      "noteEn": "Calculated only when turnover and a EUR exchange rate are entered by the user."
+      "noteEn": "Calculated only when turnover and a EUR exchange rate are entered by the user.",
+      "noteJa": "売上高とEUR為替レートをユーザーが入力した場合にのみ算定します。",
+      "noteZh": "仅在用户输入营业额和欧元汇率时核算。"
     },
     {
       "id": "C-50~53",
       "name": "Scope 3 배출량 (유의적 범주, 선택 공시)",
       "nameEn": "Scope 3 GHG emissions (significant categories, optional)",
+      "nameJa": "Scope 3排出量（重要なカテゴリ、任意開示）",
+      "nameZh": "Scope 3排放量（重要类别，自愿披露）",
       "ref": "VSME 문단 50~53 (Comprehensive Module, B3 관련 고려사항), 문단 214",
       "unit": "tCO2e",
       "key": "scope3.total",
       "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
-      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated)."
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated).",
+      "noteJa": "本ツールで算定したScope 3カテゴリのみを合計した値です。算定対象としたカテゴリと算定していないカテゴリは、Scope 3スクリーニング表をあわせて提出して示します。",
+      "noteZh": "该值仅为本工具已核算Scope 3类别的合计。已纳入及未核算的类别通过随附提交的Scope 3筛选表说明。"
     },
     {
       "id": "C-52",
       "name": "Scope 3 포함 범주",
       "nameEn": "Scope 3 categories included",
+      "nameJa": "Scope 3の算定対象カテゴリ",
+      "nameZh": "Scope 3纳入类别",
       "ref": "VSME 문단 52 (GHG 프로토콜 15개 범주 참조, 유의적 범주 포함)",
       "key": "scope3.categories"
     }

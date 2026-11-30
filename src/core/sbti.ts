@@ -1,7 +1,7 @@
 import type { SourceRef } from './types.ts';
 import { round } from './emissions.ts';
 
-export interface SbtiCriterion { id: string; group: string; source: string; ref: string; label: string; labelEn: string }
+export interface SbtiCriterion { id: string; group: string; source: string; ref: string; label: string; labelEn: string; labelJa?: string; labelZh?: string }
 export interface SbtiCriteriaSet {
   id: string;
   sources: Record<string, SourceRef>;
@@ -47,6 +47,8 @@ export interface PrecheckItem {
   ref: string;
   label: string;
   labelEn: string;
+  labelJa?: string;
+  labelZh?: string;
   /** Language-neutral evidence, e.g. "2040.5 tCO2e < 10000 tCO2e". */
   observed: string;
   sub?: { id: string; status: PrecheckStatus; observed: string }[];
@@ -64,7 +66,7 @@ const isFalse = (v: boolean | undefined): PrecheckStatus => (v === undefined ? '
  * Scope 3 commitment (FAQ v6.2 Q2, Q46): SMEs need no near-term Scope 3 target but must commit to measure and reduce Scope 3.
  * The tool can show screening and measurement progress; the commitment itself is declared at submission, so the item stays "check".
  */
-function scope3Item(t: SbtiCriteriaSet['thresholds'], i: SbtiPrecheckInput, s12: number): Omit<PrecheckItem, 'id' | 'ref' | 'label' | 'labelEn'> {
+function scope3Item(t: SbtiCriteriaSet['thresholds'], i: SbtiPrecheckInput, s12: number): Omit<PrecheckItem, 'id' | 'ref' | 'label' | 'labelEn' | 'labelJa' | 'labelZh'> {
   const s3 = i.scope3;
   const list = (xs: number[]) => (xs.length ? xs.join(', ') : '—');
   const screened = { id: 'screened', status: (s3?.screeningComplete ? 'met' : 'check') as PrecheckStatus, observed: `${s3?.answered ?? 0}/15` };
@@ -87,7 +89,7 @@ function scope3Item(t: SbtiCriteriaSet['thresholds'], i: SbtiPrecheckInput, s12:
 export function precheckSbtiSme(set: SbtiCriteriaSet, i: SbtiPrecheckInput): PrecheckItem[] {
   const t = set.thresholds;
   const s12 = round(i.scope1 + i.scope2Location, 3);
-  const out: Record<string, Omit<PrecheckItem, 'id' | 'ref' | 'label' | 'labelEn'>> = {};
+  const out: Record<string, Omit<PrecheckItem, 'id' | 'ref' | 'label' | 'labelEn' | 'labelJa' | 'labelZh'>> = {};
   out['elig-emissions'] = { status: s12 < t.emissionsMaxT ? 'met' : 'not-met', observed: `${s12} tCO2e ${s12 < t.emissionsMaxT ? '<' : '≥'} ${t.emissionsMaxT} tCO2e` };
   out['elig-fi-og'] = { status: isFalse(i.fiOrOilGas), observed: i.fiOrOilGas === undefined ? '—' : String(i.fiOrOilGas) };
   out['elig-sector'] = { status: isFalse(i.sectorSpecific), observed: i.sectorSpecific === undefined ? '—' : String(i.sectorSpecific) };
@@ -117,6 +119,6 @@ export function precheckSbtiSme(set: SbtiCriteriaSet, i: SbtiPrecheckInput): Pre
   return set.criteria.map((c) => {
     const r = out[c.id];
     if (!r) throw new Error(`No evaluation for SBTi criterion ${c.id}`);
-    return { id: c.id, ref: c.ref, label: c.label, labelEn: c.labelEn, ...r };
+    return { id: c.id, ref: c.ref, label: c.label, labelEn: c.labelEn, ...(c.labelJa ? { labelJa: c.labelJa } : {}), ...(c.labelZh ? { labelZh: c.labelZh } : {}), ...r };
   });
 }

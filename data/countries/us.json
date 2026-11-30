@@ -2,12 +2,16 @@
   "id": "US",
   "name": "미국",
   "nameEn": "United States",
+  "nameJa": "米国",
+  "nameZh": "美国",
   "currency": "USD",
   "locale": "en-US",
   "money": {
     "mult": 1,
     "ko": "$",
-    "en": "$"
+    "en": "$",
+    "ja": "$",
+    "zh": "$"
   },
   "factorFile": "factors.us.json",
   "defaultProfile": "us-epa-hub-2025",
@@ -24,6 +28,14 @@
       "en": [
         "Electricity",
         "Sum of 12 months of kWh on utility bills."
+      ],
+      "ja": [
+        "電力使用量",
+        "電気料金請求書の使用量（kWh）を12か月分合算します。"
+      ],
+      "zh": [
+        "用电量",
+        "将电费账单上的用电量（kWh）按12个月合计。"
       ]
     },
     {
@@ -37,6 +49,14 @@
       "en": [
         "Natural gas",
         "Sum of 12 months of therms on gas bills."
+      ],
+      "ja": [
+        "天然ガス使用量",
+        "ガス料金請求書のtherm使用量を12か月分合算します。"
+      ],
+      "zh": [
+        "天然气用量",
+        "将燃气账单上的therm用量按12个月合计。"
       ]
     },
     {
@@ -50,6 +70,14 @@
       "en": [
         "Diesel / fuel oil No. 2 (equipment)",
         "Fuel bought for generators and boilers."
+      ],
+      "ja": [
+        "軽油（設備）",
+        "設備用の軽油・暖房用燃料油の購入量です。"
+      ],
+      "zh": [
+        "柴油（设备）",
+        "设备用柴油及取暖油的采购量。"
       ]
     },
     {
@@ -63,6 +91,14 @@
       "en": [
         "Diesel (vehicles)",
         "Diesel gallons from fuel-card statements."
+      ],
+      "ja": [
+        "軽油（車両）",
+        "給油カードの利用明細に記載の軽油給油量です。"
+      ],
+      "zh": [
+        "柴油（车辆）",
+        "加油卡明细中的柴油加注量。"
       ]
     },
     {
@@ -76,6 +112,14 @@
       "en": [
         "Gasoline (vehicles)",
         "Gasoline for company vehicles."
+      ],
+      "ja": [
+        "ガソリン（車両）",
+        "業務用車両のガソリン給油量です。"
+      ],
+      "zh": [
+        "汽油（车辆）",
+        "公务车辆的汽油加注量。"
       ]
     },
     {
@@ -89,6 +133,14 @@
       "en": [
         "Propane",
         "Delivered propane from supplier invoices."
+      ],
+      "ja": [
+        "プロパン",
+        "供給業者の請求書に記載のプロパン供給量です。"
+      ],
+      "zh": [
+        "丙烷",
+        "供应商发票上的丙烷供应量。"
       ]
     },
     {
@@ -102,6 +154,14 @@
       "en": [
         "Kerosene",
         "Kerosene purchased."
+      ],
+      "ja": [
+        "灯油",
+        "灯油の購入量です。"
+      ],
+      "zh": [
+        "煤油",
+        "煤油的采购量。"
       ]
     },
     {
@@ -115,6 +175,14 @@
       "en": [
         "Refrigerant R-410A top-up",
         "Refrigerant recharged, from service records."
+      ],
+      "ja": [
+        "冷媒R-410A補充量",
+        "点検記録に記載の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-410A补充量",
+        "维保记录中的制冷剂充注量。"
       ]
     },
     {
@@ -128,6 +196,14 @@
       "en": [
         "Refrigerant R-134a top-up",
         "Refrigerant recharged in refrigeration equipment."
+      ],
+      "ja": [
+        "冷媒R-134a補充量",
+        "冷凍設備の冷媒充填量です。"
+      ],
+      "zh": [
+        "制冷剂R-134a补充量",
+        "冷冻设备的制冷剂充注量。"
       ]
     }
   ],

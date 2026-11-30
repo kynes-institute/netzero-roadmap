@@ -4,6 +4,8 @@
   "titleEn": "KSSB Sustainability Disclosure Standard No. 2 (climate), GHG metrics",
   "sheet": "KSSB 2호 지표",
   "sheetEn": "KSSB No.2 metrics",
+  "sheetJa": "KSSB第2号指標（韓国サステナビリティ基準）",
+  "sheetZh": "KSSB第2号指标（韩国可持续披露准则）",
   "source": {
     "title": "한국지속가능성기준위원회(KSSB) 지속가능성 공시기준서 제2호 「기후 관련 공시」",
     "url": "https://www.kasb.or.kr/commonFile/fileDownload.do?fileNo=-49992798&fileSeq=2",
@@ -14,6 +16,8 @@
       "id": "29⑴㈎①",
       "name": "스코프 1 온실가스 배출량",
       "nameEn": "Scope 1 GHG emissions",
+      "nameJa": "Scope 1温室効果ガス排出量",
+      "nameZh": "Scope 1温室气体排放量",
       "ref": "문단 29⑴㈎①, B19~B22",
       "unit": "tCO2e",
       "key": "scope1"
@@ -22,6 +26,8 @@
       "id": "29⑴㈎② / 29⑴㈓",
       "name": "스코프 2 온실가스 배출량 (지역기반)",
       "nameEn": "Scope 2 GHG emissions (location-based)",
+      "nameJa": "Scope 2温室効果ガス排出量（ロケーション基準）",
+      "nameZh": "Scope 2温室气体排放量（基于位置）",
       "ref": "문단 29⑴㈎②, 29⑴㈓, B30",
       "unit": "tCO2e",
       "key": "scope2Location"
@@ -30,35 +36,49 @@
       "id": "29⑴㈓ 계약 상품",
       "name": "스코프 2 계약 상품 관련 정보 (종류, 전력량, 발행·공급 연도, 인증서·계약 번호)",
       "nameEn": "Contractual instruments for Scope 2 (type, MWh, vintage, certificate or contract id)",
+      "nameJa": "Scope 2の契約証書に関する情報（種類、電力量、発行・供給年、証書・契約番号）",
+      "nameZh": "Scope 2合同工具相关信息（类型、电量、签发或供应年份、证书或合同编号）",
       "ref": "문단 29⑴㈓, B30~B31",
       "key": "scope2.instruments",
       "note": "계약 수단 대장에 입력한 내역입니다. 계약 상품이 존재하고 이용자의 이해에 도움이 되는 경우에만 공시합니다(문단 B30).",
-      "noteEn": "From the instrument register. Disclosed only when instruments exist and the information helps users (para B30)."
+      "noteEn": "From the instrument register. Disclosed only when instruments exist and the information helps users (para B30).",
+      "noteJa": "契約手段台帳に入力した内容です。契約証書が存在し、利用者の理解に資する場合にのみ開示します（B30項）。",
+      "noteZh": "取自合同工具台账的录入内容。仅在存在合同工具且有助于使用者理解时披露（第B30段）。"
     },
     {
       "id": "B31 시장기반",
       "name": "시장기반 스코프 2 온실가스 배출량 (선택 공시)",
       "nameEn": "Market-based Scope 2 GHG emissions (optional disclosure)",
+      "nameJa": "マーケット基準Scope 2温室効果ガス排出量（任意開示）",
+      "nameZh": "基于市场的Scope 2温室气体排放量（自愿披露）",
       "ref": "문단 B31",
       "unit": "tCO2e",
       "key": "scope2Market",
       "note": "GHG 프로토콜 Scope 2 지침(2015) 방식으로 산정합니다. 한국에는 공식 잔여 배출계수(residual mix)가 없어 계약 수단이 없는 전력에는 위치 기반 계수를 씁니다.",
-      "noteEn": "Calculated under the GHG Protocol Scope 2 Guidance (2015). Korea has no official residual mix, so electricity without instruments uses the location-based factor."
+      "noteEn": "Calculated under the GHG Protocol Scope 2 Guidance (2015). Korea has no official residual mix, so electricity without instruments uses the location-based factor.",
+      "noteJa": "GHGプロトコルScope 2ガイダンス（2015）の方法で算定します。韓国には公式の残余ミックス排出係数（residual mix）がないため、契約手段のない電力にはロケーション基準の係数を用います。",
+      "noteZh": "按GHG Protocol Scope 2指南（2015）的方法核算。韩国没有官方剩余组合排放因子（residual mix），因此无合同工具的电力采用基于位置的排放因子。"
     },
     {
       "id": "29⑴㈎③",
       "name": "스코프 3 온실가스 배출량",
       "nameEn": "Scope 3 GHG emissions",
+      "nameJa": "Scope 3温室効果ガス排出量",
+      "nameZh": "Scope 3温室气体排放量",
       "ref": "문단 29⑴㈎③, 29⑴㈔",
       "unit": "tCO2e",
       "key": "scope3.total",
       "note": "이 도구로 산정한 Scope 3 범주만 합산한 값입니다. 포함한 범주와 산정하지 않은 범주는 Scope 3 선별표를 함께 제출합니다.",
-      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated)."
+      "noteEn": "Sum over the Scope 3 categories calculated with this tool only. Submit together with the Scope 3 screening table (categories included and not calculated).",
+      "noteJa": "本ツールで算定したScope 3カテゴリのみを合計した値です。算定対象としたカテゴリと算定していないカテゴリは、Scope 3スクリーニング表をあわせて提出して示します。",
+      "noteZh": "该值仅为本工具已核算Scope 3类别的合计。已纳入及未核算的类别通过随附提交的Scope 3筛选表说明。"
     },
     {
       "id": "29⑴㈔①",
       "name": "스코프 3 배출량 측정에 포함된 카테고리",
       "nameEn": "Scope 3 categories included in the measurement",
+      "nameJa": "Scope 3排出量の測定に含めたカテゴリ",
+      "nameZh": "Scope 3排放量计量所含类别",
       "ref": "문단 29⑴㈔①, B32~B33",
       "key": "scope3.categories"
     },
@@ -66,6 +86,8 @@
       "id": "29⑴㈔ / B38~B40",
       "name": "스코프 3 측정접근법·투입변수·가정",
       "nameEn": "Scope 3 measurement approach, inputs and assumptions",
+      "nameJa": "Scope 3の測定アプローチ・インプット・仮定",
+      "nameZh": "Scope 3计量方法、输入值和假设",
       "ref": "문단 29⑴㈔, B38~B40 (스코프 3 측정체계)",
       "key": "scope3.method"
     },
@@ -73,6 +95,8 @@
       "id": "29⑴㈏",
       "name": "측정 방법 (GHG 프로토콜(2004) 또는 관할 당국 요구 방법)",
       "nameEn": "Measurement method (GHG Protocol 2004 or a method required by a jurisdictional authority)",
+      "nameJa": "測定方法（GHGプロトコル（2004）または法域の当局が要求する方法）",
+      "nameZh": "计量方法（GHG Protocol（2004）或管辖机构要求的方法）",
       "ref": "문단 29⑴㈏, B23~B25",
       "key": "factorBasis"
     },
@@ -80,6 +104,8 @@
       "id": "29⑴㈐① / B27",
       "name": "측정접근법, 투입변수 및 가정 (조직경계 접근법 포함)",
       "nameEn": "Measurement approach, inputs and assumptions (incl. consolidation approach)",
+      "nameJa": "測定アプローチ、インプット及び仮定（組織境界の設定方法を含む）",
+      "nameZh": "计量方法、输入值和假设（含组织边界方法）",
       "ref": "문단 29⑴㈐①, B26⑴, B27",
       "key": "method"
     },
@@ -87,18 +113,24 @@
       "id": "29⑴㈐②",
       "name": "측정접근법·투입변수·가정을 선택한 이유",
       "nameEn": "Reasons for the chosen approach, inputs and assumptions",
+      "nameJa": "測定アプローチ・インプット・仮定を選択した理由",
+      "nameZh": "选择计量方法、输入值和假设的理由",
       "ref": "문단 29⑴㈐②"
     },
     {
       "id": "29⑴㈐③",
       "name": "보고기간 중 변경 사항과 그 이유",
       "nameEn": "Changes during the reporting period and the reasons",
+      "nameJa": "報告期間中の変更点とその理由",
+      "nameZh": "报告期内的变更及其理由",
       "ref": "문단 29⑴㈐③"
     },
     {
       "id": "B26⑶ / B29",
       "name": "사용한 배출계수",
       "nameEn": "Emission factors used",
+      "nameJa": "使用した排出係数",
+      "nameZh": "所用排放因子",
       "ref": "문단 B26⑶, B29",
       "key": "factorsUsed"
     },
@@ -106,12 +138,16 @@
       "id": "29⑴㈑",
       "name": "연결실체와 기타 피투자자 구분 배출량",
       "nameEn": "Disaggregation: consolidated group vs other investees",
+      "nameJa": "連結グループとその他の投資先に区分した排出量",
+      "nameZh": "按合并集团与其他被投资方分列的排放量",
       "ref": "문단 29⑴㈑"
     },
     {
       "id": "—",
       "name": "재현 확인 코드 (SHA-256 앞 12자리)",
       "nameEn": "Reproducibility code (first 12 hex of SHA-256)",
+      "nameJa": "再現確認コード（SHA-256の先頭12桁）",
+      "nameZh": "复现校验码（SHA-256前12位）",
       "ref": "이 도구의 산정 근거표",
       "key": "fingerprint"
     }

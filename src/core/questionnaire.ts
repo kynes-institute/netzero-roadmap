@@ -47,7 +47,17 @@ export interface QuestionnaireRow {
 }
 
 /** Fill a questionnaire definition from facts. Missing facts stay blank with status "not-calculated". */
-export function fillQuestionnaire(def: QuestionnaireDef, facts: Facts, lang: 'ko' | 'en' = 'ko', vars: Record<string, string> = {}): QuestionnaireRow[] {
+export type QuestionnaireLang = 'ko' | 'en' | 'ja' | 'zh';
+const SUFFIX: Record<QuestionnaireLang, string> = { ko: '', en: 'En', ja: 'Ja', zh: 'Zh' };
+/** Field in the requested language: Korean base key; ja/zh fall back to English, then Korean. */
+export function pickLang(o: object, key: string, lang: QuestionnaireLang): string | undefined {
+  const r = o as Record<string, unknown>;
+  const s = (k: string) => (typeof r[k] === 'string' ? (r[k] as string) : undefined);
+  if (lang === 'ko') return s(key);
+  return s(key + SUFFIX[lang]) ?? s(`${key}En`) ?? s(key);
+}
+
+export function fillQuestionnaire(def: QuestionnaireDef, facts: Facts, lang: QuestionnaireLang = 'ko', vars: Record<string, string> = {}): QuestionnaireRow[] {
   const sub = (s: string) => s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`);
   return def.fields.map((f) => {
     const fact = f.key ? facts[f.key] : undefined;
@@ -55,12 +65,12 @@ export function fillQuestionnaire(def: QuestionnaireDef, facts: Facts, lang: 'ko
     return {
       id: f.id,
       idVerified: f.idVerified !== false,
-      name: lang === 'en' ? f.nameEn : f.name,
+      name: pickLang(f, 'name', lang) ?? f.name,
       ref: f.ref,
       value: has ? fact!.value : null,
-      unit: sub((lang === 'en' ? f.unitEn ?? f.unit : f.unit) ?? ''),
+      unit: sub(pickLang(f, 'unit', lang) ?? ''),
       status: has ? fact!.origin : 'not-calculated',
-      note: (lang === 'en' ? f.noteEn : f.note) ?? '',
+      note: pickLang(f, 'note', lang) ?? '',
     };
   });
 }

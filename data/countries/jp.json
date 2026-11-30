@@ -1,0 +1,250 @@
+{
+  "id": "JP",
+  "name": "일본",
+  "nameEn": "Japan",
+  "nameJa": "日本",
+  "nameZh": "日本",
+  "currency": "JPY",
+  "locale": "ja-JP",
+  "money": {
+    "mult": 1,
+    "ko": "엔",
+    "en": "JPY",
+    "ja": "円",
+    "zh": "日元"
+  },
+  "chartScale": {
+    "div": 1000000.0,
+    "ko": "백만 엔",
+    "en": "JPY m",
+    "ja": "百万円",
+    "zh": "百万日元"
+  },
+  "factorFile": "factors.jp.json",
+  "defaultProfile": "jp-santei-r8-default",
+  "programsFile": null,
+  "packStatus": "complete",
+  "packNote": {
+    "ko": "전력·연료 계수는 일본 산정·보고·공표제도의 CO2 계수입니다(CH4·N2O 제외). 전력 기본값은 대체값이며, 전력회사별·메뉴별 계수는 시장 기반 값이므로 넣지 않았습니다.",
+    "en": "Electricity and fuel factors are the CO2 factors of Japan's mandatory reporting scheme (CH4 and N2O excluded). The electricity default is the scheme's default value (代替値); supplier- and menu-specific factors are market-based and are not bundled.",
+    "ja": "電気・燃料の係数は算定・報告・公表制度のCO2係数です（CH4・N2Oは含みません）。電気の既定値は代替値です。電気事業者別・メニュー別係数はマーケット基準の値のため収録していません。",
+    "zh": "电力和燃料因子为日本核算·报告·公布制度的CO2因子（不含CH4、N2O）。电力默认值为替代值；电力企业别、菜单别因子属于基于市场的数值，未收录。"
+  },
+  "inputs": [
+    {
+      "factorId": "electricity",
+      "unit": "kWh",
+      "toFactor": 0.001,
+      "ko": [
+        "전력 사용량",
+        "전기요금 명세의 사용량(kWh)을 12개월 합산합니다."
+      ],
+      "en": [
+        "Electricity",
+        "Sum of 12 months of kWh on electricity bills."
+      ],
+      "ja": [
+        "電気使用量",
+        "電気料金明細の使用量（kWh）を12か月分合計します。"
+      ],
+      "zh": [
+        "用电量",
+        "电费账单上12个月的用电量（kWh）合计。"
+      ]
+    },
+    {
+      "factorId": "city-gas",
+      "unit": "m³",
+      "toFactor": 0.001,
+      "ko": [
+        "도시가스 사용량",
+        "가스요금 명세의 사용량(m³)을 12개월 합산합니다."
+      ],
+      "en": [
+        "City gas",
+        "Sum of 12 months of m³ on gas bills."
+      ],
+      "ja": [
+        "都市ガス使用量",
+        "ガス料金明細の使用量（m³）を12か月分合計します。"
+      ],
+      "zh": [
+        "城市燃气用量",
+        "燃气账单上12个月的用量（m³）合计。"
+      ]
+    },
+    {
+      "factorId": "diesel-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (설비)",
+        "보일러·발전기용 경유 구매량입니다."
+      ],
+      "en": [
+        "Diesel (equipment)",
+        "Diesel bought for boilers and generators."
+      ],
+      "ja": [
+        "軽油（設備）",
+        "ボイラー・発電機用の軽油購入量です。"
+      ],
+      "zh": [
+        "轻油（设备）",
+        "锅炉、发电机用轻油购入量。"
+      ]
+    },
+    {
+      "factorId": "diesel-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "경유 (차량)",
+        "주유 기록의 경유 주유량입니다."
+      ],
+      "en": [
+        "Diesel (vehicles)",
+        "Diesel litres from fuelling records."
+      ],
+      "ja": [
+        "軽油（車両）",
+        "給油記録の軽油給油量です。"
+      ],
+      "zh": [
+        "轻油（车辆）",
+        "加油记录中的轻油加油量。"
+      ]
+    },
+    {
+      "factorId": "gasoline-mobile",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "휘발유 (차량)",
+        "업무용 차량 휘발유 주유량입니다."
+      ],
+      "en": [
+        "Gasoline (vehicles)",
+        "Gasoline for company vehicles."
+      ],
+      "ja": [
+        "ガソリン（車両）",
+        "社用車のガソリン給油量です。"
+      ],
+      "zh": [
+        "汽油（车辆）",
+        "公司车辆汽油加油量。"
+      ]
+    },
+    {
+      "factorId": "kerosene-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "등유",
+        "난방용 등유 구매량입니다."
+      ],
+      "en": [
+        "Kerosene",
+        "Kerosene bought for heating."
+      ],
+      "ja": [
+        "灯油",
+        "暖房用灯油の購入量です。"
+      ],
+      "zh": [
+        "煤油（灯油）",
+        "供暖用灯油购入量。"
+      ]
+    },
+    {
+      "factorId": "a-heavy-oil-stationary",
+      "unit": "L",
+      "toFactor": 0.001,
+      "ko": [
+        "A중유",
+        "보일러용 A중유 구매량입니다."
+      ],
+      "en": [
+        "Heavy fuel oil A",
+        "Heavy fuel oil A bought for boilers."
+      ],
+      "ja": [
+        "A重油",
+        "ボイラー用A重油の購入量です。"
+      ],
+      "zh": [
+        "A重油",
+        "锅炉用A重油购入量。"
+      ]
+    },
+    {
+      "factorId": "lpg-stationary",
+      "unit": "kg",
+      "toFactor": 0.001,
+      "ko": [
+        "LPG",
+        "공급업체 청구서의 LPG 공급량입니다."
+      ],
+      "en": [
+        "LPG",
+        "Delivered LPG from supplier invoices."
+      ],
+      "ja": [
+        "LPG",
+        "供給事業者の請求書に記載されたLPG供給量です。"
+      ],
+      "zh": [
+        "液化石油气（LPG）",
+        "供应商发票上的LPG供应量。"
+      ]
+    },
+    {
+      "factorId": "refrigerant-r-410a",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-410A 보충량",
+        "점검 기록의 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-410A top-up",
+        "Refrigerant recharged, from service records."
+      ],
+      "ja": [
+        "冷媒 R-410A 充塡量",
+        "点検・整備記録の冷媒充塡量です。"
+      ],
+      "zh": [
+        "制冷剂 R-410A 补充量",
+        "维保记录中的制冷剂充注量。"
+      ]
+    },
+    {
+      "factorId": "refrigerant-hfc-32",
+      "unit": "kg",
+      "toFactor": 1,
+      "ko": [
+        "냉매 R-32 보충량",
+        "점검 기록의 냉매 충전량입니다."
+      ],
+      "en": [
+        "Refrigerant R-32 top-up",
+        "Refrigerant recharged, from service records."
+      ],
+      "ja": [
+        "冷媒 R-32 充塡量",
+        "点検・整備記録の冷媒充塡量です。"
+      ],
+      "zh": [
+        "制冷剂 R-32 补充量",
+        "维保记录中的制冷剂充注量。"
+      ]
+    }
+  ],
+  "helper": [
+    "electricity",
+    "city-gas",
+    "diesel-mobile"
+  ]
+}

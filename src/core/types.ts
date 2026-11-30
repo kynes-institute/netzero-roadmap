@@ -14,6 +14,9 @@ export interface EmissionFactor {
   label: string;
   /** English label (optional). */
   labelEn?: string;
+  /** Japanese and Simplified Chinese labels (optional; UI falls back to English). */
+  labelJa?: string;
+  labelZh?: string;
   /** Activity unit, e.g. "MWh", "thousand Nm3", "kL", "tCO2e". */
   unit: string;
   scope: Scope;

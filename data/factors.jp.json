@@ -1,0 +1,531 @@
+{
+  "dataset": "jp-santei-r8",
+  "version": "R8 (2026)",
+  "license": "PDL-1.0 (CC-BY-4.0 compatible)",
+  "country": "JP",
+  "updated": "2026-11-30",
+  "attribution": "出典：環境省「算定・報告・公表制度における算定方法・排出係数一覧」、環境省・経済産業省「電気事業者別排出係数一覧（令和8年提出用）」「ガス事業者別排出係数一覧（令和8年提出用）」（https://policies.env.go.jp/earth/ghg-santeikohyo/calc.html）を加工して作成（KYNES Institute）。公共データ利用規約（第1.0版）。",
+  "licenseUrl": "https://www.env.go.jp/mail.html",
+  "profiles": {
+    "jp-santei-r8-default": {
+      "label": "일본 산정·보고·공표제도 R8 (전력 대체값)",
+      "labelEn": "Japan reporting scheme R8 (electricity default value)",
+      "labelJa": "算定・報告・公表制度 令和8年提出用（電気：代替値）",
+      "labelZh": "日本核算·报告·公布制度 令和8年（电力：替代值）",
+      "gwp": "AR5 (算定・報告・公表制度 政令第4条)",
+      "factors": [
+        {
+          "id": "electricity",
+          "label": "전력 (대체값, 위치 기반)",
+          "labelEn": "Electricity (default value, location-based)",
+          "labelJa": "電気（代替値・ロケーション基準）",
+          "labelZh": "电力（替代值，基于位置）",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.416,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-DENKI-R8",
+            "title": "電気事業者別排出係数一覧 令和8年提出用 (R6年度実績, 環境省・経済産業省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/r08_denki_coefficient_rev4.pdf",
+            "version": "R8.1.9 公表, R8.8.3 更新 (rev4)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "代替値 0.000416 t-CO2/kWh (R6年度実績 list, used for FY2025 emissions). Supplier- and menu-specific factors (電気事業者別・メニュー別, 基礎/調整後) in the same list are market-based figures under the GHG Protocol and are not bundled; contractual instruments go in the Scope 2 register. CO2 only (t-CO2/kWh as published)."
+        },
+        {
+          "id": "city-gas",
+          "label": "도시가스 (대체값)",
+          "labelEn": "City gas (default value)",
+          "labelJa": "都市ガス（代替値）",
+          "labelZh": "城市燃气（替代值）",
+          "unit": "千m3",
+          "scope": 1,
+          "tco2ePerUnit": 2.05,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-GAS-R8",
+            "title": "ガス事業者別排出係数一覧 令和8年提出用 (R7年度供給実績, 環境省・経済産業省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/r08_gas_coefficient.pdf",
+            "version": "R8.6.30 公表",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "CO2 only. 代替値（省令の排出係数）2.05 t-CO2/千m³. Supplier-specific factors (ガス事業者別排出係数, mostly 2.09) are listed in the same table and are not bundled."
+        },
+        {
+          "id": "diesel-stationary",
+          "label": "경유 (설비)",
+          "labelEn": "Diesel (stationary equipment)",
+          "labelJa": "軽油（設備）",
+          "labelZh": "轻油（设备）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.619466667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.0,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0188,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 軽油 38.0 GJ/kl × 別表2 0.0188 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "diesel-mobile",
+          "label": "경유 (차량)",
+          "labelEn": "Diesel (vehicles)",
+          "labelJa": "軽油（車両）",
+          "labelZh": "轻油（车辆）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.619466667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.0,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0188,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 軽油 38.0 GJ/kl × 別表2 0.0188 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "gasoline-mobile",
+          "label": "휘발유 (차량)",
+          "labelEn": "Gasoline (vehicles)",
+          "labelJa": "ガソリン（揮発油・車両）",
+          "labelZh": "汽油（车辆）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.290126667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 33.4,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0187,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 揮発油 33.4 GJ/kl × 別表2 0.0187 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "kerosene-stationary",
+          "label": "등유",
+          "labelEn": "Kerosene",
+          "labelJa": "灯油",
+          "labelZh": "煤油（灯油）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.502683333,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 36.5,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0187,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 灯油 36.5 GJ/kl × 別表2 0.0187 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "a-heavy-oil-stationary",
+          "label": "A중유",
+          "labelEn": "Heavy fuel oil A",
+          "labelJa": "A重油",
+          "labelZh": "A重油",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.752823333,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.9,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0193,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 A重油 38.9 GJ/kl × 別表2 0.0193 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "lpg-stationary",
+          "label": "LPG",
+          "labelEn": "LPG",
+          "labelJa": "液化石油ガス（LPG）",
+          "labelZh": "液化石油气（LPG）",
+          "unit": "t",
+          "scope": 1,
+          "tco2ePerUnit": 2.99431,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 50.1,
+            "heatValueUnit": "GJ/t",
+            "carbonPerGJ": 0.0163,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 液化石油ガス（LPG） 50.1 GJ/t × 別表2 0.0163 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "refrigerant-r-410a",
+          "label": "냉매 R-410A",
+          "labelEn": "Refrigerant R-410A",
+          "labelJa": "冷媒 R-410A",
+          "labelZh": "制冷剂 R-410A",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.9235,
+          "status": "derived",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 1923.5 = 50% HFC-32 (677) + 50% HFC-125 (3,170), GWPs from the scheme table (政令第4条, AR5); composition from the BLEND source. フロン排出抑制法 算定漏えい量 uses a different GWP list (R-410A 2,090)."
+        },
+        {
+          "id": "refrigerant-hfc-32",
+          "label": "냉매 R-32",
+          "labelEn": "Refrigerant R-32 (HFC-32)",
+          "labelJa": "冷媒 R-32（HFC-32）",
+          "labelZh": "制冷剂 R-32（HFC-32）",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 0.677,
+          "status": "verified",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 677 (地球温暖化係数, 政令第4条)."
+        },
+        {
+          "id": "refrigerant-hfc-134a",
+          "label": "냉매 R-134a",
+          "labelEn": "Refrigerant R-134a",
+          "labelJa": "冷媒 R-134a（HFC-134a）",
+          "labelZh": "制冷剂 R-134a（HFC-134a）",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.3,
+          "status": "verified",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 1,300 (地球温暖化係数, 政令第4条)."
+        }
+      ]
+    },
+    "jp-santei-r8-national": {
+      "label": "일본 산정·보고·공표제도 R8 (전력 전국평균계수)",
+      "labelEn": "Japan reporting scheme R8 (electricity national average)",
+      "labelJa": "算定・報告・公表制度 令和8年提出用（電気：全国平均係数）",
+      "labelZh": "日本核算·报告·公布制度 令和8年（电力：全国平均系数）",
+      "gwp": "AR5 (算定・報告・公表制度 政令第4条)",
+      "factors": [
+        {
+          "id": "electricity",
+          "label": "전력 (전국평균계수, 위치 기반)",
+          "labelEn": "Electricity (national average, location-based)",
+          "labelJa": "電気（全国平均係数・ロケーション基準）",
+          "labelZh": "电力（全国平均系数，基于位置）",
+          "unit": "MWh",
+          "scope": 2,
+          "tco2ePerUnit": 0.423,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-DENKI-R8",
+            "title": "電気事業者別排出係数一覧 令和8年提出用 (R6年度実績, 環境省・経済産業省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/r08_denki_coefficient_rev4.pdf",
+            "version": "R8.1.9 公表, R8.8.3 更新 (rev4)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "全国平均係数 0.000423 t-CO2/kWh, published in the same list for non-fossil certificate adjustments and used by general transmission operators. Supplier- and menu-specific factors (電気事業者別・メニュー別, 基礎/調整後) in the same list are market-based figures under the GHG Protocol and are not bundled; contractual instruments go in the Scope 2 register. CO2 only (t-CO2/kWh as published)."
+        },
+        {
+          "id": "city-gas",
+          "label": "도시가스 (대체값)",
+          "labelEn": "City gas (default value)",
+          "labelJa": "都市ガス（代替値）",
+          "labelZh": "城市燃气（替代值）",
+          "unit": "千m3",
+          "scope": 1,
+          "tco2ePerUnit": 2.05,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-GAS-R8",
+            "title": "ガス事業者別排出係数一覧 令和8年提出用 (R7年度供給実績, 環境省・経済産業省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/r08_gas_coefficient.pdf",
+            "version": "R8.6.30 公表",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "CO2 only. 代替値（省令の排出係数）2.05 t-CO2/千m³. Supplier-specific factors (ガス事業者別排出係数, mostly 2.09) are listed in the same table and are not bundled."
+        },
+        {
+          "id": "diesel-stationary",
+          "label": "경유 (설비)",
+          "labelEn": "Diesel (stationary equipment)",
+          "labelJa": "軽油（設備）",
+          "labelZh": "轻油（设备）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.619466667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.0,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0188,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 軽油 38.0 GJ/kl × 別表2 0.0188 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "diesel-mobile",
+          "label": "경유 (차량)",
+          "labelEn": "Diesel (vehicles)",
+          "labelJa": "軽油（車両）",
+          "labelZh": "轻油（车辆）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.619466667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.0,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0188,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 軽油 38.0 GJ/kl × 別表2 0.0188 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "gasoline-mobile",
+          "label": "휘발유 (차량)",
+          "labelEn": "Gasoline (vehicles)",
+          "labelJa": "ガソリン（揮発油・車両）",
+          "labelZh": "汽油（车辆）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.290126667,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 33.4,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0187,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 揮発油 33.4 GJ/kl × 別表2 0.0187 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "kerosene-stationary",
+          "label": "등유",
+          "labelEn": "Kerosene",
+          "labelJa": "灯油",
+          "labelZh": "煤油（灯油）",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.502683333,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 36.5,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0187,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 灯油 36.5 GJ/kl × 別表2 0.0187 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "a-heavy-oil-stationary",
+          "label": "A중유",
+          "labelEn": "Heavy fuel oil A",
+          "labelJa": "A重油",
+          "labelZh": "A重油",
+          "unit": "kL",
+          "scope": 1,
+          "tco2ePerUnit": 2.752823333,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 38.9,
+            "heatValueUnit": "GJ/kl",
+            "carbonPerGJ": 0.0193,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 A重油 38.9 GJ/kl × 別表2 0.0193 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "lpg-stationary",
+          "label": "LPG",
+          "labelEn": "LPG",
+          "labelJa": "液化石油ガス（LPG）",
+          "labelZh": "液化石油气（LPG）",
+          "unit": "t",
+          "scope": 1,
+          "tco2ePerUnit": 2.99431,
+          "status": "partial",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "components": {
+            "heatValue": 50.1,
+            "heatValueUnit": "GJ/t",
+            "carbonPerGJ": 0.0163,
+            "carbonUnit": "tC/GJ",
+            "co2PerC": "44/12"
+          },
+          "note": "CO2 only. 別表1 液化石油ガス（LPG） 50.1 GJ/t × 別表2 0.0163 tC/GJ × 44/12. The scheme calculates CH4·N2O from fuel use by equipment type; they are not included. (参考1 rounded value differs only by rounding.)"
+        },
+        {
+          "id": "refrigerant-r-410a",
+          "label": "냉매 R-410A",
+          "labelEn": "Refrigerant R-410A",
+          "labelJa": "冷媒 R-410A",
+          "labelZh": "制冷剂 R-410A",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.9235,
+          "status": "derived",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 1923.5 = 50% HFC-32 (677) + 50% HFC-125 (3,170), GWPs from the scheme table (政令第4条, AR5); composition from the BLEND source. フロン排出抑制法 算定漏えい量 uses a different GWP list (R-410A 2,090)."
+        },
+        {
+          "id": "refrigerant-hfc-32",
+          "label": "냉매 R-32",
+          "labelEn": "Refrigerant R-32 (HFC-32)",
+          "labelJa": "冷媒 R-32（HFC-32）",
+          "labelZh": "制冷剂 R-32（HFC-32）",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 0.677,
+          "status": "verified",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 677 (地球温暖化係数, 政令第4条)."
+        },
+        {
+          "id": "refrigerant-hfc-134a",
+          "label": "냉매 R-134a",
+          "labelEn": "Refrigerant R-134a",
+          "labelJa": "冷媒 R-134a（HFC-134a）",
+          "labelZh": "制冷剂 R-134a（HFC-134a）",
+          "unit": "kg",
+          "scope": 1,
+          "tco2ePerUnit": 1.3,
+          "status": "verified",
+          "source": {
+            "id": "MOEJP-ICHIRAN",
+            "title": "算定・報告・公表制度における算定方法・排出係数一覧 (環境省)",
+            "url": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/ichiran_2025r.pdf",
+            "version": "ichiran_2025r (PDF 2026-06-19)",
+            "license": "公共データ利用規約 第1.0版 (PDL1.0, CC BY 4.0 compatible)"
+          },
+          "note": "GWP 1,300 (地球温暖化係数, 政令第4条)."
+        }
+      ]
+    }
+  }
+}

@@ -17,7 +17,7 @@ export type Relevance = 'relevant' | 'not-relevant' | 'unknown';
 export const RELEVANCE: Relevance[] = ['unknown', 'relevant', 'not-relevant'];
 export type Scope3Method = 'distance-based' | 'fuel-based' | 'waste-type-specific' | 'average-data' | 'spend-based';
 
-export interface Scope3Category { n: number; stream: 'upstream' | 'downstream'; name: string; nameEn: string; description: string; descriptionEn: string }
+export interface Scope3Category { n: number; stream: 'upstream' | 'downstream'; name: string; nameEn: string; description: string; descriptionEn: string; nameJa?: string; nameZh?: string; descriptionJa?: string; descriptionZh?: string }
 
 export interface Scope3Factor {
   id: string;
@@ -26,6 +26,8 @@ export interface Scope3Factor {
   method: Exclude<Scope3Method, 'spend-based'>;
   label: string;
   labelEn?: string;
+  labelJa?: string;
+  labelZh?: string;
   unit: string;
   tco2ePerUnit: number;
   /** "proxy" = a factor from another country's official set, chosen explicitly by the user. */
@@ -54,10 +56,10 @@ export interface Scope3Data {
   version: string;
   sources: Record<string, SourceRef & { id: string; license?: string }>;
   categories: Scope3Category[];
-  methods: Record<Scope3Method, { ref: string; label: string; labelEn: string }>;
-  screeningCriteria: { ref: string; items: { id: string; label: string; labelEn: string }[] };
+  methods: Record<Scope3Method, { ref: string; label: string; labelEn: string; labelJa?: string; labelZh?: string }>;
+  screeningCriteria: { ref: string; items: { id: string; label: string; labelEn: string; labelJa?: string; labelZh?: string }[] };
   fuelBased: { fuels: { factorId: string; categories: number[] }[] };
-  proxies: Record<string, { from: string; label: string; labelEn: string; note: string; noteEn: string }>;
+  proxies: Record<string, { from: string; label: string; labelEn: string; labelJa?: string; labelZh?: string; note: string; noteEn: string }>;
   packs: Record<string, Scope3FactorData[]>;
 }
 
@@ -148,14 +150,15 @@ export function buildScope3Factors(data: Scope3Data, country: string, profileFac
   const own = (data.packs[country] ?? []).map(strip);
   const proxy = data.proxies[country];
   const proxied = proxy
-    ? (data.packs[proxy.from] ?? []).map((f) => ({ ...strip(f), status: 'proxy' as const, proxyOf: proxy.from, label: `[${proxy.label}] ${f.label}`, labelEn: `[${proxy.labelEn}] ${f.labelEn ?? f.label}` }))
+    ? (data.packs[proxy.from] ?? []).map((f) => ({ ...strip(f), status: 'proxy' as const, proxyOf: proxy.from, label: `[${proxy.label}] ${f.label}`, labelEn: `[${proxy.labelEn}] ${f.labelEn ?? f.label}`,
+        labelJa: `[${proxy.labelJa ?? proxy.labelEn}] ${f.labelJa ?? f.labelEn ?? f.label}`, labelZh: `[${proxy.labelZh ?? proxy.labelEn}] ${f.labelZh ?? f.labelEn ?? f.label}` }))
     : [];
   const fuel: Scope3Factor[] = [];
   for (const fb of data.fuelBased.fuels) {
     const f = profileFactors.find((x) => x.id === fb.factorId);
     if (!f) continue;
     fuel.push({
-      id: `fuel:${f.id}`, categories: [...fb.categories], method: 'fuel-based', label: f.label, labelEn: f.labelEn, unit: f.unit,
+      id: `fuel:${f.id}`, categories: [...fb.categories], method: 'fuel-based', label: f.label, labelEn: f.labelEn, labelJa: f.labelJa, labelZh: f.labelZh, unit: f.unit,
       tco2ePerUnit: f.tco2ePerUnit, status: f.status === 'unverified' ? 'partial' : f.status, gwp: profileGwp, source: f.source,
       ref: `Scope 1 factor ${f.id}`, note: f.note,
     });
