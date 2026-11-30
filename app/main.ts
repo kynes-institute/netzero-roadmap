@@ -1,6 +1,7 @@
 import './styles.css';
-import { computeEmissions, computeTarget, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme } from '../src/core/index.ts';
-import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES } from '../src/core/index.ts';
+import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult, Instrument, InstrumentType, EnergyContentData } from '../src/core/index.ts';
+import energyData from '../data/energy-content.json' with { type: 'json' };
 import qGeneric from '../data/questionnaires/generic-supplier.json' with { type: 'json' };
 import qVsme from '../data/questionnaires/vsme-b3.json' with { type: 'json' };
 import qKssb from '../data/questionnaires/kssb-s2.json' with { type: 'json' };
@@ -11,17 +12,22 @@ import measureTemplates from '../data/measures.kr.json' with { type: 'json' };
 import sample from '../design/sample-company.json' with { type: 'json' };
 import pkg from '../package.json' with { type: 'json' };
 import { hbar, lines, columns, esc } from './charts.ts';
-import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet } from './export.ts';
+import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet, instrumentSheet, energySheet } from './export.ts';
 import { DICT, detectLang, type Lang } from './i18n.ts';
 import { COUNTRIES, countryList, type Country } from './countries.ts';
 
 export interface UIMeasure { id: string; name: string; startYear: number; reductionT: number; capex: number; saving: number }
+export interface UIInstrument extends Instrument { id: string }
 export interface State {
   v: 2; step: number; isSample: boolean; country: string; profile: string; ruleId: string;
   company: { name: string; sector: string; sites: number; baseYear: number; employees?: number; revenue?: number; assets?: number; eurRate?: number; boundary?: string };
   sbti?: Partial<Record<'fiOg' | 'sector' | 'subsidiary' | 'flag', string>>;
-  /** Market-based Scope 2 entered by the user; not calculated by the tool. */
+  /** Legacy (v0.4.0-dev round 1): market-based Scope 2 typed in by the user. No longer used; kept so old work files load. */
   scope2Market?: number;
+  /** Scope 2 contractual instrument register. */
+  instruments?: UIInstrument[];
+  /** Near-term target year when the rule has a table (SBTi Checklist v4.1 Table 1). */
+  targetYear?: number;
   activity: Record<string, number>; measures: UIMeasure[]; subsidyPct: number; growthPct: number; longTerm?: boolean;
   prices?: Record<string, number | undefined>;
   helper?: { row: number; changes: Record<string, number>; elecAdd: number };
@@ -31,6 +37,8 @@ const KEY = 'kynes-roadmap-v1';
 const rules = rulesData as (TargetRule & { labelEn?: string; noteEn?: string })[];
 const QUESTIONNAIRES = [qGeneric, qVsme, qKssb, qCdp] as QuestionnaireDef[];
 const sbtiSet = sbtiData as SbtiCriteriaSet;
+const ENERGY = energyData as unknown as EnergyContentData;
+const BASE_YEARS = Array.from({ length: 11 }, (_, i) => 2015 + i);
 let L: Lang = detectLang();
 let T = DICT[L];
 
@@ -87,8 +95,15 @@ function calcInputs(): ActivityInput[] {
 }
 function spec(): CalculationSpec {
   const c = C();
-  return { engineVersion: pkg.version, country: c.id, profile: C().profiles[S.profile] ? S.profile : c.defaultProfile, gwp: profile().gwp ?? '', dataset: { id: c.datasetId, version: c.datasetVersion }, baseYear: S.company.baseYear, inputs: calcInputs() };
+  return { engineVersion: pkg.version, country: c.id, profile: C().profiles[S.profile] ? S.profile : c.defaultProfile, gwp: profile().gwp ?? '', dataset: { id: c.datasetId, version: c.datasetVersion }, baseYear: S.company.baseYear, inputs: calcInputs(), instruments: instrumentsForCalc() };
 }
+
+/** Instruments without UI ids; rows with no amount are ignored. */
+function instrumentsForCalc(): Instrument[] {
+  return (S.instruments ?? []).filter((i) => Number.isFinite(i.mwh) && i.mwh > 0).map(({ id: _id, ...rest }) => rest);
+}
+const targetYearOf = (r: TargetRule) => { const ys = targetYearsFor(r, S.company.baseYear); return S.targetYear !== undefined && ys.includes(S.targetYear) ? S.targetYear : r.targetYear; };
+const factorValue = (id: string) => factors().find((f) => f.id === id)?.tco2ePerUnit ?? 0;
 
 export function calc() {
   const c = C();
@@ -96,7 +111,7 @@ export function calc() {
   const em = computeEmissions(inputs, factors());
   em.lines.forEach((l) => { const f = factors().find((x) => x.id === l.factorId); if (f) l.label = flabel(f); });
   let target = null; let targetError = '';
-  try { target = computeTarget(rule(), S.company.baseYear, em.total); } catch (e) { targetError = (e as Error).message; }
+  try { target = computeTarget(rule(), S.company.baseYear, em.total, targetYearOf(rule())); } catch (e) { targetError = (e as Error).message; }
   const mult = c.money.mult;
   const measures: Measure[] = S.measures.map((m) => ({ id: m.id, name: m.name, startYear: m.startYear, reductionT: m.reductionT, capex: m.capex * mult, annualSaving: m.saving * mult, origin: 'user' }));
   const nzRule = rules.find((r) => r.id === 'sbti-sme-net-zero-2050');
@@ -106,7 +121,9 @@ export function calc() {
   const path = target ? buildMilestonePathway(target.baseYear, em.total, milestones, measures, S.growthPct) : null;
   const nearGap = path && target ? Math.max(0, (path.points.find((p) => p.year === target.targetYear)?.plannedPath ?? 0) - target.targetEmissions) : 0;
   const cf = target ? cashflow(measures, target.baseYear + 1, target.targetYear + 5, S.subsidyPct) : [];
-  return { em, target, longTarget, targetError, measures, path, nearGap, cf, be: breakEvenYear(cf) };
+  const market = computeMarketBased(em.lines, instrumentsForCalc(), { reportingYear: S.company.baseYear, factorValue });
+  const energy = energyBreakdown(em.lines, ENERGY, c.id, { onsiteRenewableMWh: market.onsiteRenewableMWh, purchasedRenewableMWh: market.claimedMWh });
+  return { em, target, longTarget, targetError, measures, path, nearGap, cf, be: breakEvenYear(cf), market, energy };
 }
 
 const ledger = (em = calc().em) => buildLedger(em.lines, factors(), { profile: spec().profile, gwp: profile().gwp ?? '' });
@@ -126,18 +143,28 @@ async function fingerprintAsync(): Promise<string> { return (await computeFinger
 const toEur = (v?: number) => (v && S.company.eurRate && S.company.eurRate > 0 ? (v * C().money.mult) / S.company.eurRate : undefined);
 
 function questionnaireFacts(fp: string) {
-  const { em, target } = calc(); const c = S.company; const prof = profile();
+  const { em, target, market, energy } = calc(); const c = S.company; const prof = profile();
   const rows = ledger(em);
   const boundary = c.boundary ? T.extra.boundaryOpts[c.boundary] : '';
   return buildFacts({
     companyName: c.name, period: T.q.period(c.baseYear), baseYear: c.baseYear, boundary: boundary || undefined, emissions: em,
-    scope2Market: S.scope2Market, revenue: c.revenue ? c.revenue * C().money.mult : undefined, turnoverEur: toEur(c.revenue),
+    market, marketMethod: marketMethodText(market), instrumentsText: instrumentsText(market) || undefined, energy, revenue: c.revenue ? c.revenue * C().money.mult : undefined, turnoverEur: toEur(c.revenue),
     target: target ? { text: `${T.q.targetText(target.baseYear, target.targetYear, target.reductionPct)} (${rlabel(rule())})`, emissions: target.targetEmissions } : undefined,
     factorBasis: `${flabel(prof)} · ${C().dataset}`, gwp: prof.gwp ?? '',
     factorsUsed: rows.map((r) => `${r.factorId}: ${r.factorValue} ${r.factorUnit} (${r.sourceTitle}, ${r.sourceVersion})`).join('; '),
     method: T.q.method(boundary, flabel(prof)), initiatives: S.measures.map((m) => m.name).join('; ') || undefined,
     fingerprint: fp || undefined, tool: T.q.tool(pkg.version),
   });
+}
+
+const pct1 = (v: number) => plainNumber(Math.round(v * 1000) / 10);
+function marketMethodText(m: ReturnType<typeof calc>['market']): string {
+  const types = [...new Set(m.instruments.filter((r) => r.status === 'applied').map((r) => T.s2.types[r.type]))].join(', ');
+  const f = [...new Set(m.ledger.map((r) => `${plainNumber(r.factorValue)} tCO2e/MWh`))].join(', ');
+  return T.s2.method(types, pct1(m.coveredShare), f);
+}
+function instrumentsText(m: ReturnType<typeof calc>['market']): string {
+  return m.instruments.map((r) => `${T.s2.item(T.s2.types[r.type], plainNumber(r.mwh), r.vintage ? String(r.vintage) : '', r.ref)} — ${T.s2.status[r.status]}`).join('; ');
 }
 
 function precheck(): PrecheckItem[] {
@@ -171,7 +198,7 @@ function ledgerTable(): string {
   if (!rows.length) return `<p class="empty">${T.em.empty}</p>`;
   const th = T.lg.th;
   return `<div class="table-wrap"><table class="table table--ledger" id="ledger"><thead><tr><th>${th.src}</th><th>${th.scope}</th><th>${th.formula}</th><th>${th.gwp}</th><th>${th.status}</th><th>${th.source}</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td>Scope ${r.scope}</td><td class="tab formula">${esc(r.formula)}</td><td>${esc(r.gwp)}</td><td><span class="st st--${r.factorStatus}">${T.status[r.factorStatus]}</span></td><td class="src"><a href="${r.sourceUrl}" target="_blank" rel="noopener">${esc(r.sourceTitle)}</a><br>${esc(r.sourceVersion)}</td></tr>`).join('')}
+    ${rows.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td>Scope&nbsp;${r.scope}</td><td class="tab formula">${esc(r.formula)}</td><td>${esc(r.gwp)}</td><td><span class="st st--${r.factorStatus}">${T.status[r.factorStatus]}</span></td><td class="src"><a href="${r.sourceUrl}" target="_blank" rel="noopener">${esc(r.sourceTitle)}</a><br>${esc(r.sourceVersion)}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
@@ -213,9 +240,13 @@ async function saveVerificationPackage() {
 
 async function saveXlsx() {
   const fp = await fingerprintAsync();
-  const { em } = calc(); const facts = questionnaireFacts(fp);
+  const { em, market, energy } = calc(); const facts = questionnaireFacts(fp);
+  const fb = [...new Set(market.ledger.map((r) => `${plainNumber(r.factorValue)} tCO2e/MWh`))].join(', ');
+  const eSources = Object.values(ENERGY.sources).map((x) => `${x.title} (${x.version ?? ''}) ${x.url}`);
   const extra = [
     ledgerSheet(ledger(em), T, { meta: T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version), fp, total: em.total }),
+    instrumentSheet(market, T, (x) => T.s2.types[x], [T.s2.zero, T.s2.fallback(fb), T.s2.revision]),
+    energySheet(energy, T, eSources),
     ...QUESTIONNAIRES.map((d) => ({ name: L === 'en' ? d.sheetEn : d.sheet, rows: questionnaireSheet(d, fillQuestionnaire(d, facts, L, { currency: C().currency }), T, L, fp) })),
     { name: T.sb.sheet, rows: precheckSheet(precheck(), T, L, sbtiSet, (id) => SUB_LABEL[id](sbtiSet.thresholds)) },
   ];
@@ -225,6 +256,55 @@ async function saveXlsx() {
 async function saveLedgerCsv() {
   const fp = await fingerprintAsync();
   downloadText(ledgerCsv(ledger(), T, { meta: T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version), fp, total: calc().em.total }), 'text/csv;charset=utf-8', fileName(T.lg.file, 'csv'));
+}
+
+function scope2Panel(full = false): string {
+  const { market: m } = calc();
+  const t = T.s2;
+  const fbFactor = [...new Set(m.ledger.map((r) => `${plainNumber(r.factorValue)} tCO2e/MWh`))].join(', ');
+  const rows = m.instruments.map((r) => `<tr data-ins-status="${r.status}"><td>${esc(t.types[r.type])}</td><td class="r tab">${n(r.mwh, 3)}</td><td>${r.vintage ?? '—'}</td><td>${esc(r.ref || '—')}</td><td><span class="st st--${r.status === 'applied' ? 'verified' : r.status === 'onsite' ? 'partial' : 'bad'}">${t.status[r.status]}</span></td><td class="r tab">${n(r.claimedMWh, 3)}</td><td class="src">${r.flags.map((f) => esc(t.flags[f])).join('<br>') || '—'}</td></tr>`).join('');
+  return `<div class="s2-summary" id="scope2-market">
+    <dl class="vlist"><dt>${t.loc}</dt><dd data-s2="location"><strong>${n(m.scope2Location, 1)}</strong> tCO2e</dd><dt>${t.mkt}</dt><dd data-s2="market"><strong>${n(m.scope2Market, 1)}</strong> tCO2e</dd>
+    <dt>${t.grid}</dt><dd>${n(m.gridMWh, 3)} MWh</dd><dt>${t.covered}</dt><dd>${n(m.claimedMWh, 3)} MWh (${pct1(m.coveredShare)}%)</dd>${m.onsiteRenewableMWh ? `<dt>${t.onsite}</dt><dd>${n(m.onsiteRenewableMWh, 3)} MWh</dd>` : ''}</dl>
+    ${full && rows ? `<div class="table-wrap"><table class="table" id="instrument-table"><thead><tr><th>${t.th.type}</th><th class="r">${t.th.mwh}</th><th>${t.th.vintage}</th><th>${t.th.ref}</th><th>${t.th.status}</th><th class="r">${t.th.claimed}</th><th>${t.th.flags}</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
+    <p class="src">${esc(t.zero)} ${esc(t.fallback(fbFactor))}</p><p class="src">${esc(t.revision)}</p></div>`;
+}
+
+function energyTable(): string {
+  const { energy: e } = calc(); const t = T.ener;
+  const v = (x: number | null) => (x === null ? `<span class="na">${t.na}</span>` : n(x, 3));
+  const row = (label: string, r: { renewable: number | null; nonRenewable: number | null; total: number | null }) => `<tr><td>${label}</td><td class="r tab">${v(r.renewable)}</td><td class="r tab">${v(r.nonRenewable)}</td><td class="r tab">${v(r.total)}</td></tr>`;
+  return `<div class="table-wrap"><table class="table" id="energy-table"><thead><tr><th>${t.th.item}</th><th class="r">${t.th.ren}</th><th class="r">${t.th.non}</th><th class="r">${t.th.total}</th></tr></thead><tbody>${row(t.elec, e.electricity)}${row(t.fuels, e.fuels)}${row(t.total, e.total)}</tbody></table></div>`;
+}
+
+function energyLedger(): string {
+  const { energy: e } = calc(); const rows = e.rows.filter((r) => r.formula && r.unit !== 'MWh');
+  if (!rows.length) return '';
+  const src = [...new Set((ENERGY.fuels[C().id] ?? []).filter((f) => rows.some((r) => r.factorId === f.factorId) && f.source).map((f) => f.source))].map((k) => ENERGY.sources[k]).filter(Boolean);
+  return `<h3>${T.ener.ledgerH}</h3><div class="table-wrap"><table class="table table--ledger" id="energy-ledger"><tbody>${rows.map((r) => `<tr><td>${esc(r.factorId)}</td><td class="tab formula">${esc(r.formula)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="src">${T.ener.src}: ${src.map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ')}</p>`;
+}
+
+function marketLedger(): string {
+  const { market: m } = calc();
+  if (!m.ledger.length) return '';
+  return `<h3>${T.s2.ledgerH}</h3><div class="table-wrap"><table class="table table--ledger" id="market-ledger"><tbody>${m.ledger.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td class="tab formula">${esc(r.formula)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function instrumentRegister(): string {
+  const t = T.s2; const list = S.instruments ?? [];
+  const rows = list.map((ins, i) => `<tr><td><select data-ins="${i}" data-k="type" aria-label="${t.th.type}">${INSTRUMENT_TYPES.map((x) => `<option value="${x}" ${x === ins.type ? 'selected' : ''}>${esc(t.types[x])}</option>`).join('')}</select></td>
+    <td class="r"><input type="number" min="0" step="any" class="num-input" data-ins="${i}" data-k="mwh" value="${Number.isFinite(ins.mwh) && ins.mwh ? ins.mwh : ''}" aria-label="${t.th.mwh}"></td>
+    <td><input type="number" min="2000" max="2100" step="1" class="num-input sm" data-ins="${i}" data-k="vintage" value="${ins.vintage ?? ''}" aria-label="${t.th.vintage}"></td>
+    <td><input class="txt-input" data-ins="${i}" data-k="ref" value="${esc(ins.ref ?? '')}" aria-label="${t.th.ref}"></td>
+    <td class="c">${ins.type === 'onsite' ? '—' : `<input type="checkbox" data-ins="${i}" data-k="qualityConfirmed" ${ins.qualityConfirmed ? 'checked' : ''} aria-label="${t.th.confirmed}">`}</td>
+    <td class="c">${ins.type === 'onsite' ? `<input type="checkbox" data-ins="${i}" data-k="certificatesRetained" ${ins.certificatesRetained ? 'checked' : ''} aria-label="${t.th.retained}">` : '—'}</td>
+    <td><input class="txt-input" data-ins="${i}" data-k="note" value="${esc(ins.note ?? '')}" aria-label="${t.th.note}"></td>
+    <td><button class="icon-btn" data-del-ins="${i}" aria-label="${t.del}">${t.del}</button></td></tr>`).join('');
+  return `<section class="card register" id="instrument-register"><h2>${t.h}</h2><p class="hint">${t.hint}</p><p class="hint">${t.quality}</p>
+    <div class="table-wrap"><table class="table table--form"><thead><tr><th>${t.th.type}</th><th class="r">${t.th.mwh}</th><th>${t.th.vintage}</th><th>${t.th.ref}</th><th>${t.th.confirmed}</th><th>${t.th.retained}</th><th>${t.th.note}</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="empty">${t.empty}</td></tr>`}</tbody></table></div>
+    <div class="form form--inline"><button class="btn" data-act="add-ins">${t.add}</button></div>
+    ${calc().em.total ? scope2Panel(true) : ''}</section>`;
 }
 
 const head = () => `<div class="step-head"><div class="step-meta"><span class="step-count">${T.stepCount(S.step, T.steps.length - 1)}</span>${S.isSample ? `<span class="badge badge--sample">${esc(T.sampleBadge(S.company.name))}</span>` : ''}</div><h1 class="step-title">${T.stepTitle[S.step]}</h1><p class="step-desc">${T.stepDesc[S.step]}</p></div>`;
@@ -251,7 +331,7 @@ function viewCompany(): string {
     <label>${T.company.name}<input data-bind="company.name" value="${esc(c.name)}" placeholder="${esc(T.company.namePh)}"></label>
     <label>${T.company.sector}<input data-bind="company.sector" value="${esc(c.sector)}" placeholder="${esc(T.company.sectorPh)}"></label>
     <label>${T.company.sites}<input type="number" min="1" data-bind="company.sites" value="${c.sites}"></label>
-    <label>${T.company.baseYear}<select data-bind="company.baseYear">${[2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map((y) => `<option ${y === c.baseYear ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
+    <label>${T.company.baseYear}<select data-bind="company.baseYear">${BASE_YEARS.map((y) => `<option ${y === c.baseYear ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     <label>${T.company.profile}<select data-bind="profile">${Object.entries(co.profiles).map(([id, p]) => `<option value="${id}" ${id === S.profile ? 'selected' : ''}>${esc(flabel(p))}</option>`).join('')}</select></label>
   </div><p class="hint">${T.company.hint}</p>
   <section class="card extra"><h2>${T.extra.h}</h2><p class="hint">${T.extra.hint}</p><div class="form">
@@ -260,7 +340,6 @@ function viewCompany(): string {
     ${optNum('company.revenue', T.extra.revenue(moneyUnit()), c.revenue)}
     ${optNum('company.assets', T.extra.assets(moneyUnit()), c.assets)}
     ${optNum('company.eurRate', T.extra.eurRate(co.currency), c.eurRate)}
-    ${optNum('scope2Market', T.extra.s2m, S.scope2Market)}
   </div><p class="hint">${T.extra.s2mHint}</p></section>`;
 }
 const optNum = (bind: string, label: string, v: number | undefined) => `<label>${label}<input type="number" min="0" step="any" data-bind="${bind}" value="${v ?? ''}"></label>`;
@@ -272,7 +351,8 @@ function viewEnergy(): string {
   ${C().inputs.map((i) => { const fac = f.find((x) => x.id === i.factorId)!; const [label, help] = L === 'en' ? i.en : i.ko; return `<tr><td><div class="cell-title">${label}</div><div class="cell-help">${help}</div></td>
     <td class="r"><input type="number" min="0" step="any" class="num-input" data-act-input="${i.factorId}" value="${S.activity[i.factorId] ?? ''}" aria-label="${esc(label)}"></td><td>${i.unit}</td>
     <td class="src">${fac.tco2ePerUnit} tCO2e/${fac.unit} · <span class="st st--${fac.status}">${T.status[fac.status]}</span><br><a href="${fac.source.url}" target="_blank" rel="noopener">${esc(fac.source.title)}</a></td></tr>`; }).join('')}
-  </tbody></table></div>`;
+  </tbody></table></div>
+  ${instrumentRegister()}`;
 }
 
 function viewEmissions(): string {
@@ -280,8 +360,9 @@ function viewEmissions(): string {
   if (!em.total) return `${head()}<p class="empty">${T.em.empty}</p>`;
   const items = [...em.lines].sort((a, b) => b.tco2e - a.tco2e).map((l) => ({ label: l.label, value: l.tco2e, tag: `Scope ${l.scope}` }));
   const top = items[0];
-  return `${head()}<div class="kpis">${card(T.em.total, `${n(em.total)} <small>tCO2e</small>`, T.em.yearScope(S.company.baseYear))}${card(T.em.s1, `${n(em.scope1)} <small>tCO2e</small>`, `${n((em.scope1 / em.total) * 100)}%`)}${card(T.em.s2, `${n(em.scope2)} <small>tCO2e</small>`, `${n((em.scope2 / em.total) * 100)}%`)}${card(T.em.top, esc(top.label.split(' (')[0]), `${n((top.value / em.total) * 100)}%`)}</div>
+  return `${head()}<div class="kpis">${card(T.em.total, `${n(em.total)} <small>tCO2e</small>`, T.em.yearScope(S.company.baseYear))}${card(T.em.s1, `${n(em.scope1)} <small>tCO2e</small>`, `${n((em.scope1 / em.total) * 100)}%`)}${card(T.em.s2, `${n(em.scope2)} <small>tCO2e</small>`, `${n((em.scope2 / em.total) * 100)}% · ${T.s2.mkt} ${n(calc().market.scope2Market)} t`)}${card(T.em.top, esc(top.label.split(' (')[0]), `${n((top.value / em.total) * 100)}%`)}</div>
   <div class="panel"><div class="panel__head"><span>${T.em.bySource}</span></div>${hbar(items, { unit: 'tCO2e' })}</div>
+  <section class="card energy" id="energy-mwh"><h2>${T.ener.h}</h2><p class="hint">${T.ener.hint}</p>${energyTable()}</section>
   ${em.warnings.length ? `<p class="warn">${esc(T.em.warn(em.warnings.map((id) => { const f = factors().find((x) => x.id === id); return f ? flabel(f) : id; }).join(', ')))}</p>` : ''}`;
 }
 
@@ -290,9 +371,12 @@ function viewTarget(): string {
   const r = rule();
   const nz = rules.find((x) => x.id === 'sbti-sme-net-zero-2050');
   const lt = S.longTerm && nz ? (() => { try { return computeTarget(nz, S.company.baseYear, em.total); } catch { return null; } })() : null;
-  return `${head()}<div class="form card"><label>${T.tg.rule}<select data-bind="ruleId">${rules.filter((x) => x.targetYear <= 2030).map((x) => `<option value="${x.id}" ${x.id === S.ruleId ? 'selected' : ''}>${esc(rlabel(x))}</option>`).join('')}</select></label></div>
+  const years = targetYearsFor(r, S.company.baseYear); const ty = targetYearOf(r);
+  return `${head()}<div class="form card"><label>${T.tg.rule}<select data-bind="ruleId">${rules.filter((x) => x.targetYear <= 2030).map((x) => `<option value="${x.id}" ${x.id === S.ruleId ? 'selected' : ''}>${esc(rlabel(x))}</option>`).join('')}</select></label>
+  ${years.length > 1 ? `<label>${T.tg2.year}<select data-bind="targetYear">${years.map((y) => `<option ${y === ty ? 'selected' : ''}>${y}</option>`).join('')}</select></label>` : ''}</div>
+  ${years.length > 1 ? `<p class="hint">${T.tg2.yearHint}</p>` : ''}
   ${target ? `<div class="kpis kpis--3">${card(T.tg.base, `${n(em.total)} <small>tCO2e</small>`, String(target.baseYear))}${card(T.tg.rate, `${target.reductionPct}%`, target.confirmed ? T.tg.confirmed : `<span class="st st--partial">${T.tg.toConfirm}</span>`)}${card(T.tg.targetAt(target.targetYear), `${n(target.targetEmissions)} <small>tCO2e</small>`, T.tg.need(n(em.total - target.targetEmissions)))}</div>` : `<p class="warn">${esc(targetError)}</p>`}
-  <p class="hint">${esc(rnote(r))}</p><p class="src">${T.tg.source}: <a href="${r.source.url}" target="_blank" rel="noopener">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p>
+  <p class="hint">${esc(rnote(r))}</p><p class="src">${T.tg.source}: <a href="${r.source.url}" target="_blank" rel="noopener">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p><p class="src" id="sbti-version">${esc(T.tg2.std)}</p>
   ${nz ? `<div class="card longterm"><label class="check"><input type="checkbox" data-bind="longTerm" ${S.longTerm ? 'checked' : ''}> ${T.tg.longToggle}</label>
     ${lt ? `<p>${T.tg.longLine(lt.targetYear, n(lt.targetEmissions), lt.reductionPct)}</p>` : ''}
     <p class="hint">${esc(rnote(nz))}</p><p class="src">${T.tg.source}: <a href="${nz.source.url}" target="_blank" rel="noopener">${esc(nz.source.title)}</a> (${esc(nz.source.version ?? '')})</p></div>` : ''}
@@ -359,11 +443,18 @@ function viewPrograms(): string {
 function viewReport(): string {
   const { em, target, longTarget, path, nearGap, measures, be } = calc();
   const c = S.company; const mu = moneyUnit();
-  return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button><button class="btn" data-act="ledger-csv">${T.lg.csv}</button><button class="btn" data-act="vp-save">${T.vp.save}</button><button class="btn" data-act="vp-check">${T.vp.check}</button></div>
-  <p class="hint no-print">${T.q.intro} ${T.vp.hint}</p>${verifyPanel()}
+  const { market } = calc();
+  const facts = questionnaireFacts(fpCache.hex.slice(0, 12));
+  const qRows = QUESTIONNAIRES.map((d) => { const rows = fillQuestionnaire(d, facts, L, { currency: C().currency }); return `<tr><td>${esc(L === 'en' ? d.sheetEn : d.sheet)}</td><td class="src"><a href="${d.source.url}" target="_blank" rel="noopener">${esc(d.source.title)}</a> (${esc(d.source.version ?? '')})</td><td class="r tab">${rows.length}</td><td class="r tab">${rows.filter((r) => r.status !== 'not-calculated').length}</td></tr>`; }).join('');
+  return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button><button class="btn" data-act="ledger-csv">${T.lg.csv}</button></div>
+  <nav class="report-nav no-print" aria-label="${T.jump.h}"><span>${T.jump.h}</span><a href="#ledger-section">${T.jump.ledger}</a><a href="#scope2-section">${T.jump.s2}</a><a href="#questionnaires">${T.jump.q}</a><a href="#verification">${T.jump.vp}</a></nav>
+  <section class="card qsec no-print" id="questionnaires"><h2>${T.q.h}</h2><p class="hint">${T.q.intro}</p><div class="table-wrap"><table class="table"><thead><tr><th>${T.q.th2.sheet}</th><th>${T.q.th2.source}</th><th class="r">${T.q.th2.n}</th><th class="r">${T.q.th2.filled}</th></tr></thead><tbody>${qRows}<tr><td>${T.sb.sheet}</td><td class="src">${Object.values(sbtiSet.sources).map((x) => esc(`${x.title} (${x.version ?? ''})`)).join('; ')}</td><td class="r tab">${sbtiSet.criteria.length}</td><td></td></tr></tbody></table></div></section>
+  <section class="card vsec no-print" id="verification"><h2>${T.vp.section}</h2><p class="hint">${T.vp.hint}</p><div class="report-actions"><button class="btn" data-act="vp-save">${T.vp.save}</button><button class="btn" data-act="vp-check">${T.vp.check}</button></div>${verifyPanel()}</section>
   <article class="report"><header class="report__cover"><div class="report__eyebrow">${T.rp.title} ${S.isSample ? T.rp.sampleTag : ''}</div><h1>${esc(c.name || T.rp.noName)}</h1><p>${esc(T.rp.meta(c.sector, c.baseYear, new Date().toISOString().slice(0, 10)))}</p><p class="fp-line">${T.fp.label} ${fpTag()}</p></header>
-  <h2>${T.rp.h1}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.src}</th><th>${T.rp.th.scope}</th><th class="r">${T.rp.th.act}</th><th class="r">${T.rp.th.t}</th><th>${T.rp.th.fsrc}</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope ${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${T.status[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">${T.rp.sum(n(em.scope1), n(em.scope2))}</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr></tbody></table></div>
-  <h2>${T.lg.h}</h2><p class="small">${T.lg.hint}</p><p class="small">${esc(T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version))}</p>${ledgerTable()}
+  <h2>${T.rp.h1}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.src}</th><th>${T.rp.th.scope}</th><th class="r">${T.rp.th.act}</th><th class="r">${T.rp.th.t}</th><th>${T.rp.th.fsrc}</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope&nbsp;${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${T.status[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">${T.rp.sum(n(em.scope1), n(em.scope2))}</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr><tr class="s2m"><td colspan="3">${T.s2.mkt}</td><td class="r tab">${n(market.scope2Market, 1)}</td><td class="src">${esc(T.csv.s2mb)}</td></tr></tbody></table></div>
+  <section id="scope2-section"><h3>${T.s2.loc} · ${T.s2.mkt}</h3>${scope2Panel(true)}</section>
+  <h3>${T.ener.h}</h3>${energyTable()}
+  <h2 id="ledger-section">${T.lg.h}</h2><p class="small">${T.lg.hint}</p><p class="small">${esc(T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version))}</p>${ledgerTable()}${marketLedger()}${energyLedger()}
   <p class="small">${T.fp.label} ${fpTag()} — ${T.fp.hint}</p>
   ${target ? `<h2>${T.rp.h2}</h2><p>${esc(T.rp.target(rlabel(rule()), target.baseYear, target.targetYear, target.reductionPct, n(target.targetEmissions), target.confirmed))}</p>` : ''}
   <h2>${T.rp.h3}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.m}</th><th class="r">${T.rp.th.start}</th><th class="r">${T.rp.th.red}</th><th class="r">${esc(T.rp.th.capex(mu))}</th><th class="r">${esc(T.rp.th.saving(mu))}</th></tr></thead><tbody>${S.measures.map((m) => `<tr><td>${esc(m.name)}</td><td class="r">${m.startYear}</td><td class="r tab">${n(m.reductionT)}</td><td class="r tab">${n(m.capex)}</td><td class="r tab">${n(m.saving)}</td></tr>`).join('')}</tbody></table></div>
@@ -382,11 +473,18 @@ function aside(): string {
   const msg = !em.total ? T.side.msgEmpty : !path || !target ? T.side.msgRule : nearGap > 0 ? T.side.msgGap(target.targetYear, n(nearGap)) : T.side.msgOk(target.targetYear) + (longTarget ? T.side.msgLt(n(path.gapT)) : '');
   return `<aside class="side no-print"><section class="sum card"><div class="sum__head"><span>${T.side.sum}</span><span>${esc(S.company.name || T.rp.noName)}</span></div>
     ${row(T.side.base(S.company.baseYear), `${n(em.total)} <small>tCO2e</small>`)}
+    ${em.total ? row(T.s2.mkt, `${n(calc().market.scope2Market)} <small>tCO2e</small>`) : ''}
     ${target ? row(T.side.target(target.targetYear), `${n(target.targetEmissions)} <small>tCO2e</small>`) : ''}
     ${plan !== undefined && target ? row(T.side.plan(target.targetYear), `${n(plan)} <small>tCO2e</small>`) : ''}
     ${path ? row(T.side.gap, `${n(nearGap)} <small>tCO2e</small>`) : ''}
     ${longTarget ? row(T.side.nz(longTarget.targetYear), `${n(longTarget.targetEmissions)} <small>tCO2e</small>`) : ''}
     <div class="sum__msg">${msg}</div></section>
+    <nav class="card jump" aria-label="${T.jump.h}"><h3>${T.jump.h}</h3><ul>
+      <li><button class="linkbtn" data-jump="2" data-anchor="instrument-register">${T.jump.s2}</button></li>
+      <li><button class="linkbtn" data-jump="4" data-anchor="sbti-precheck">${T.jump.precheck}</button></li>
+      <li><button class="linkbtn" data-jump="8" data-anchor="ledger-section">${T.jump.ledger}</button></li>
+      <li><button class="linkbtn" data-jump="8" data-anchor="questionnaires">${T.jump.q}</button></li>
+      <li><button class="linkbtn" data-jump="8" data-anchor="verification">${T.jump.vp}</button></li></ul></nav>
     <section class="card store"><h3><span class="dot"></span>${T.side.store}</h3><p>${T.side.storeText}</p><div class="store__btns"><button class="btn btn--sm" data-act="save-file">${T.side.saveFile}</button><button class="btn btn--sm" data-act="load-file">${T.side.loadFile}</button><button class="btn btn--sm btn--quiet" data-act="clear">${T.side.clear}</button></div></section></aside>`;
 }
 
@@ -421,6 +519,7 @@ function setPath(path: string, raw: string) {
     const c = COUNTRIES[raw]; S = { ...S, country: c.id, profile: c.defaultProfile, activity: {}, measures: [], prices: {}, helper: undefined, isSample: false };
   } else if (path === 'profile') S.profile = raw;
   else if (path === 'ruleId') S.ruleId = raw;
+  else if (path === 'targetYear') S.targetYear = num(raw);
   else if (path === 'subsidyPct') S.subsidyPct = Math.min(100, Math.max(0, num(raw)));
   else if (path === 'growthPct') S.growthPct = num(raw);
   else if (path === 'longTerm') S.longTerm = raw === 'true';
@@ -430,7 +529,6 @@ function setPath(path: string, raw: string) {
   else if (path.startsWith('helper.')) { const h = helperState(); S.helper = { ...h, changes: { ...h.changes, [path.slice(7)]: num(raw) } }; }
   else if (path === 'company.boundary') { if (raw) S.company.boundary = raw; else delete S.company.boundary; }
   else if (['company.employees', 'company.revenue', 'company.assets', 'company.eurRate'].includes(path)) { const k = path.split('.')[1] as 'employees'; const v = Number(raw); if (raw === '' || !Number.isFinite(v) || v < 0) delete S.company[k]; else S.company[k] = v; }
-  else if (path === 'scope2Market') { const v = Number(raw); if (raw === '' || !Number.isFinite(v) || v < 0) delete S.scope2Market; else S.scope2Market = v; }
   else if (path.startsWith('sbti.')) { S.sbti = { ...(S.sbti ?? {}), [path.slice(5)]: raw }; }
   else if (path.startsWith('company.')) { const k = path.split('.')[1] as keyof State['company']; (S.company as any)[k] = k === 'name' || k === 'sector' ? raw : num(raw); }
 }
@@ -451,11 +549,14 @@ document.addEventListener('click', (e) => {
   else if (act === 'save-file') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = fileName(T.side.fileSuffix, 'json'); a.click(); return; }
   else if (act === 'load-file') { (document.getElementById('file-input') as HTMLInputElement).click(); return; }
   else if (act === 'print') { window.print(); return; }
-  else if (act === 'csv') { void fingerprintAsync().then((fp) => downloadCsv(S, calc(), T, fileName(T.csv.file, 'csv'), pkg.version, fp)); return; }
+  else if (act === 'csv') { void fingerprintAsync().then((fp) => downloadCsv({ ...S, ruleLabel: rlabel(rule()) }, calc(), T, fileName(T.csv.file, 'csv'), pkg.version, fp, calc().market.scope2Market)); return; }
   else if (act === 'xlsx') { void saveXlsx(); return; }
   else if (act === 'ledger-csv') { void saveLedgerCsv(); return; }
   else if (act === 'vp-save') { void saveVerificationPackage(); return; }
   else if (act === 'vp-check') { (document.getElementById('verify-input') as HTMLInputElement).click(); return; }
+  else if (act === 'add-ins') (S.instruments ??= []).push({ id: `i${Date.now()}`, type: 'rec', mwh: 0, vintage: S.company.baseYear, qualityConfirmed: false });
+  else if (t.dataset.delIns) S.instruments?.splice(+t.dataset.delIns, 1);
+  else if (t.dataset.jump && t.dataset.anchor) { S.step = +t.dataset.jump; save(); render(); document.getElementById(t.dataset.anchor)?.scrollIntoView({ block: 'start' }); return; }
   else if (t.dataset.go) S.step = +t.dataset.go;
   else if (t.dataset.goRel) S.step = Math.min(T.steps.length - 1, Math.max(1, S.step + +t.dataset.goRel));
   else if (t.dataset.del) S.measures.splice(+t.dataset.del, 1);
@@ -467,6 +568,14 @@ document.addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement | HTMLSelectElement;
   if (el.dataset.bind) setPath(el.dataset.bind, (el as HTMLInputElement).type === 'checkbox' ? String((el as HTMLInputElement).checked) : el.value);
   else if (el.dataset.actInput) { const v = el.value === '' ? 0 : Math.max(0, Number(el.value)); if (v) S.activity[el.dataset.actInput] = v; else delete S.activity[el.dataset.actInput]; }
+  else if (el.dataset.ins !== undefined) {
+    const ins = S.instruments?.[+el.dataset.ins]; if (!ins) return; const k = el.dataset.k!;
+    if (k === 'qualityConfirmed' || k === 'certificatesRetained') ins[k] = (el as HTMLInputElement).checked;
+    else if (k === 'mwh') { const v = Number(el.value); ins.mwh = el.value === '' || !Number.isFinite(v) || v < 0 ? 0 : v; }
+    else if (k === 'vintage') { const v = Number(el.value); if (el.value === '' || !Number.isInteger(v)) delete ins.vintage; else ins.vintage = v; }
+    else if (k === 'type') ins.type = el.value as InstrumentType;
+    else if (k === 'ref' || k === 'note') ins[k] = el.value;
+  }
   else if (el.dataset.m) { const m = S.measures[+el.dataset.m] as any; const k = el.dataset.k!; m[k] = k === 'name' ? el.value : Number(el.value || 0); }
   else if ((el as HTMLSelectElement).hasAttribute('data-act-add') && el.value) { S.measures.push({ id: `m${Date.now()}`, name: el.value, startYear: S.company.baseYear + 1, reductionT: 0, capex: 0, saving: 0 }); }
   else return;

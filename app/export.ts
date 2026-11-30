@@ -1,7 +1,7 @@
 import writeXlsxFile from 'write-excel-file';
 import type { Dict } from './i18n.ts';
 import { toCsv } from '../src/core/index.ts';
-import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet } from '../src/core/index.ts';
+import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet, MarketBasedResult, EnergyBreakdown } from '../src/core/index.ts';
 
 type Cell = { value: string | number; fontWeight?: 'bold'; wrap?: boolean } | null;
 export interface Sheet { name: string; rows: Cell[][] }
@@ -20,14 +20,16 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 /** Flat key-value CSV that maps onto typical customer questionnaire items. */
 export function downloadText(text: string, type: string, name: string) { save(new Blob([text], { type }), name); }
 
-export function downloadCsv(S: any, r: Calc, T: Dict, name: string, version: string, fp = '') {
+export function downloadCsv(S: any, r: Calc, T: Dict, name: string, version: string, fp = '', scope2Market?: number) {
   const c = T.csv;
   const rows: (string | number)[][] = [[c.item, c.value, c.unit, c.basis]];
   rows.push([c.company, S.company.name, '', ''], [c.baseYear, S.company.baseYear, '', '']);
-  rows.push([c.s1, r1(r.em.scope1), 'tCO2e', c.s1b], [c.s2, r1(r.em.scope2), 'tCO2e', c.s2b], [c.total, r1(r.em.total), 'tCO2e', '']);
+  rows.push([c.s1, r1(r.em.scope1), 'tCO2e', c.s1b], [c.s2, r1(r.em.scope2), 'tCO2e', c.s2b]);
+  if (scope2Market !== undefined) rows.push([c.s2m, r1(scope2Market), 'tCO2e', c.s2mb]);
+  rows.push([c.total, r1(r.em.total), 'tCO2e', '']);
   for (const l of r.em.lines) rows.push([c.src(l.label), r1(l.tco2e), 'tCO2e', `${l.amount} ${l.unit}; ${l.source.title}`]);
   if (r.target) {
-    rows.push([c.ruleBasis, 'SBTi SME', '', r.target.confirmed ? '' : c.toConfirm]);
+    rows.push([c.ruleBasis, S.ruleLabel ?? 'SBTi SME', '', r.target.confirmed ? '' : c.toConfirm]);
     rows.push([c.target, c.targetText(r.target.baseYear, r.target.targetYear, r.target.reductionPct), '', ''], [c.targetE, r1(r.target.targetEmissions), 'tCO2e', '']);
   }
   if (r.path) rows.push([c.gap, r1(r.nearGap), 'tCO2e', c.gapB]);
@@ -89,4 +91,29 @@ export function precheckSheet(items: PrecheckItem[], T: Dict, lang: 'ko' | 'en',
     for (const s of it.sub ?? []) out.push([V(`  – ${subLabel(s.id)}`), V(T.sb.status[s.status]), V(s.observed), null]);
   }
   return out;
+}
+
+/** Scope 2 market-based sheet: totals, the instrument register with status and checks, the formula per line and the disclosures. */
+export function instrumentSheet(m: MarketBasedResult, T: Dict, typeLabel: (t: string) => string, notes: string[]): Sheet {
+  const t = T.s2.th;
+  return { name: T.csv.sheets[4], rows: [
+    [H(T.s2.h)], [V(T.s2.loc), V(m.scope2Location), V('tCO2e')], [V(T.s2.mkt), V(m.scope2Market), V('tCO2e')],
+    [V(T.s2.grid), V(m.gridMWh), V('MWh')], [V(T.s2.covered), V(m.claimedMWh), V('MWh')], [V(T.s2.onsite), V(m.onsiteRenewableMWh), V('MWh')], [],
+    [t.type, t.mwh, t.vintage, t.ref, t.status, t.claimed, t.flags, t.note].map(H),
+    ...m.instruments.map((r) => [V(typeLabel(r.type)), V(r.mwh), V(r.vintage), V(r.ref), V(T.s2.status[r.status]), V(r.claimedMWh), V(r.flags.map((f) => T.s2.flags[f]).join('; ')), V(r.note)]),
+    [], [H(T.s2.ledgerH)], ...m.ledger.map((l) => [V(l.label), V(l.factorId), V(l.formula), V(l.tco2e)]),
+    [], ...notes.map((x) => [V(x)]),
+  ] };
+}
+
+/** Energy sheet (VSME B3 para 29 layout) with the conversion formula per source. */
+export function energySheet(e: EnergyBreakdown, T: Dict, sources: string[]): Sheet {
+  const t = T.ener;
+  const row = (label: string, r: { renewable: number | null; nonRenewable: number | null; total: number | null }) => [V(label), r.renewable === null ? V(t.na) : V(r.renewable), r.nonRenewable === null ? V(t.na) : V(r.nonRenewable), r.total === null ? V(t.na) : V(r.total)];
+  return { name: T.csv.sheets[5], rows: [
+    [H(t.h)], [V(t.hint)], [], [t.th.item, t.th.ren, t.th.non, t.th.total].map(H),
+    row(t.elec, e.electricity), row(t.fuels, e.fuels), row(t.total, e.total), [],
+    [H(t.ledgerH)], ...e.rows.filter((r) => r.formula).map((r) => [V(r.factorId), V(r.formula), V(r.mwh)]),
+    [], ...sources.map((x) => [V(t.src), V(x)]),
+  ] };
 }

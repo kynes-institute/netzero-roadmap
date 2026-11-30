@@ -81,3 +81,17 @@ code.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;b
 .vlist{display:grid;grid-template-columns:minmax(220px,auto) 1fr;gap:6px 14px;margin:10px 0;font-size:14px}.vlist dt{color:var(--sub)}.vlist dd{margin:0}
 @media print{.table--ledger{font-size:9.5px}.table--ledger td.formula{white-space:normal;font-size:9.5px}}
 .st{white-space:nowrap;display:inline-block}.table--ledger td.formula{white-space:normal;min-width:260px}
+
+/* v0.4 round 2: Scope 2 register, energy table, quick links */
+.register,.energy,.qsec,.vsec{padding:18px 20px;margin-top:18px}.register h2,.energy h2,.qsec h2,.vsec h2{font-size:17px}
+.register .txt-input{width:160px}.table td.c{text-align:center}.na{color:var(--mute);font-size:12.5px}
+.s2-summary{margin-top:12px}.s2-summary .vlist strong{color:var(--ink)}
+.table tr.s2m td{color:var(--sub)}
+.jump{padding:14px 16px}.jump h3{font-size:14px;margin-bottom:6px}.jump ul{list-style:none;margin:0;padding:0}.jump li{margin:2px 0}
+.linkbtn{font:inherit;font-size:13.5px;color:var(--blue);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.report-nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;margin:0 0 14px}.report-nav span{color:var(--sub);font-weight:700}
+.report h3{font-size:15px;margin-top:18px}
+@media print{.report .table td,.report .table th{padding:5px 6px;word-break:keep-all}.report .table td.r,.report .table th.r,.report .table td.tab:not(.formula){white-space:nowrap}
+.report .table td.src,.report .table .cell-help{overflow-wrap:anywhere;word-break:normal}.report .src{font-size:9.5px}.report .table--ledger td:nth-child(2){white-space:nowrap}
+.s2-summary .vlist{grid-template-columns:auto 1fr;font-size:11.5px}#instrument-table{font-size:9.5px}#instrument-table td:nth-child(4){overflow-wrap:anywhere;word-break:normal}}
+@media print{.report h3{break-after:avoid}.report .table-wrap:has(#energy-table),.report .table-wrap:has(#instrument-table),.report .table-wrap:has(#market-ledger),.report .table-wrap:has(#energy-ledger),.s2-summary .vlist{break-inside:avoid}}
