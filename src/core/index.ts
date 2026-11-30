@@ -1,11 +1,11 @@
 export * from './types.ts';
 export { computeEmissions, round } from './emissions.ts';
 export { computeTarget, targetYearsFor } from './target.ts';
-export { buildPathway, buildMilestonePathway, simplePayback, cashflow, breakEvenYear } from './pathway.ts';
+export { buildPathway, buildMilestonePathway, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from './pathway.ts';
 export type { Milestone } from './pathway.ts';
 export { estimateFromEnergy } from './measures.ts';
 export type { EnergyChange, UnitPrices, MeasureEstimate } from './measures.ts';
-export { buildLedger, formulaText, plainNumber, toCsv } from './ledger.ts';
+export { buildLedger, formulaText, plainNumber, toCsv, csvText } from './ledger.ts';
 export type { LedgerRow, LedgerMeta } from './ledger.ts';
 export { canonicalJson, sha256Hex, computeFingerprint, fingerprintPayload, normaliseInputs, usedFactors, buildVerificationPackage, verifyPackage, diffFactors, FINGERPRINT_SCHEMA, PACKAGE_SCHEMA } from './fingerprint.ts';
 export type { CalculationSpec, Fingerprint, VerificationPackage, VerificationResult, FactorDiff, PackageResults } from './fingerprint.ts';

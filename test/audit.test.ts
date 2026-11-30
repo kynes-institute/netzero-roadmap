@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  computeEmissions, buildLedger, formulaText, plainNumber, toCsv,
+  computeEmissions, buildLedger, formulaText, plainNumber, toCsv, csvText,
   canonicalJson, sha256Hex, computeFingerprint, buildVerificationPackage, verifyPackage, diffFactors,
 } from '../src/core/index.ts';
 import type { CalculationSpec, EmissionFactor } from '../src/core/index.ts';
@@ -42,6 +42,12 @@ test('ledger: formula text has no floating noise or locale separators', () => {
 
 test('csv: quotes, BOM and CRLF', () => {
   assert.equal(toCsv([['a', 'b"c'], [1, null]]), '﻿"a","b""c"\r\n"1",""');
+  // CSV injection: text that a spreadsheet would evaluate gets a leading apostrophe; numbers and numeric text do not.
+  assert.equal(csvText('=HYPERLINK("http://x","y")'), `'=HYPERLINK("http://x","y")`);
+  for (const t of ['+1+2', '-2+3', '@SUM(A1)', '\tx', '\rx']) assert.equal(csvText(t), `'${t}`);
+  for (const t of ['-12.5', '+3', '1e-3', 'ACME', '(120 − 0) MWh', '—', '']) assert.equal(csvText(t), t);
+  assert.equal(csvText(-12.5), '-12.5');
+  assert.equal(toCsv([['=1+1', -2]]), '﻿"\'=1+1","-2"');
 });
 
 test('canonical JSON: key order does not matter, arrays keep order, undefined dropped', () => {

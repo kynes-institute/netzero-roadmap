@@ -95,28 +95,31 @@ export function c21(sites: MetricSite[], e?: MetricEntry, def?: MetricDefCore) {
  * C3.0: withdrawal and consumption from water-scarce areas.
  * withdrawal = Σ_s withdrawal_s × scarce_s; consumption = Σ_s (withdrawal_s − discharge_s) × scarce_s (Annex 1 fn 75).
  * Sites without a stress value are left out and listed; consumption is null when a scarce site has no discharge.
+ * When no site with withdrawal has a stress value, both values are null (not determined) rather than 0.
  */
 export function c30(sites: MetricSite[]) {
   const withW = sites.filter((s) => fin(s.withdrawalM3));
   const undetermined = withW.filter((s) => s.waterScarce === null).map((s) => s.id);
+  // Sites with withdrawal and a stress value; with none, the metric cannot be determined (not reported as 0).
+  const determined = withW.filter((s) => s.waterScarce !== null);
   const scarce = withW.filter((s) => s.waterScarce === true);
-  const withdrawal = withW.length ? sum(scarce.map((s) => s.withdrawalM3!)) : null;
+  const withdrawal = determined.length ? sum(scarce.map((s) => s.withdrawalM3!)) : null;
   const missingDischarge = scarce.filter((s) => !fin(s.dischargeM3)).map((s) => s.id);
-  const consumption = withW.length && !missingDischarge.length ? sum(scarce.map((s) => s.withdrawalM3! - s.dischargeM3!)) : null;
+  const consumption = determined.length && !missingDischarge.length ? sum(scarce.map((s) => s.withdrawalM3! - s.dischargeM3!)) : null;
   const notes: MetricNote[] = [];
   if (undetermined.length) notes.push('undetermined-sites');
   if (missingDischarge.length) notes.push('missing-discharge');
   if (consumption !== null && consumption < 0) notes.push('negative-consumption');
-  if (withW.length && !scarce.length) notes.push('no-scarce-sites');
+  if (determined.length && !scarce.length) notes.push('no-scarce-sites');
   const flag = (s: MetricSite) => (s.waterScarce === true ? 1 : 0);
-  const formula = withW.length
-    ? `Σ ${withW.filter((s) => s.waterScarce !== null).map((s) => `${fmt(s.withdrawalM3!)} × ${flag(s)}`).join(' + ') || '0'} = ${fmt(withdrawal!)} m³`
+  const formula = determined.length
+    ? `Σ ${determined.map((s) => `${fmt(s.withdrawalM3!)} × ${flag(s)}`).join(' + ')} = ${fmt(withdrawal!)} m³`
       + (consumption !== null && scarce.length ? `; Σ ${scarce.map((s) => `(${fmt(s.withdrawalM3!)} − ${fmt(s.dischargeM3!)})`).join(' + ')} = ${fmt(consumption)} m³` : '')
     : '';
   const sources = [...new Set(scarce.map((s) => s.waterSource).filter((x): x is WaterSource => !!x))].sort((a, b) => WATER_SOURCES.indexOf(a) - WATER_SOURCES.indexOf(b));
   return {
     parts: [{ key: 'withdrawal', value: withdrawal, unit: 'm³', origin: 'calculated' as const }, { key: 'consumption', value: consumption, unit: 'm³', origin: 'calculated' as const }],
-    value: withdrawal, formula, notes, noteSites: [...undetermined, ...missingDischarge], sources, calculated: withW.length > 0,
+    value: withdrawal, formula, notes, noteSites: [...undetermined, ...missingDischarge], sources, calculated: determined.length > 0,
   };
 }
 

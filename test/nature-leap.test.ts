@@ -87,6 +87,14 @@ test('C3.0: Σ withdrawal × water-scarce flag; consumption = withdrawal − dis
   assert.deepEqual(mixed.noteSites, ['u', 's']);
   assert.deepEqual(c30([{ id: 's', withdrawalM3: 5, dischargeM3: 8, waterScarce: true }]).notes, ['negative-consumption']);
   assert.equal(c30([{ id: 'x', waterScarce: true }]).calculated, false);
+  // No site with withdrawal has a stress value: not determined (null), not 0, and no "no scarce sites" note.
+  const undetermined = c30([{ id: 'u1', withdrawalM3: 10, dischargeM3: 4, waterScarce: null }, { id: 'u2', withdrawalM3: 7, waterScarce: null }]);
+  assert.equal(undetermined.value, null);
+  assert.deepEqual(undetermined.parts.map((p) => p.value), [null, null]);
+  assert.equal(undetermined.calculated, false);
+  assert.equal(undetermined.formula, '');
+  assert.deepEqual(undetermined.notes, ['undetermined-sites']);
+  assert.deepEqual(undetermined.noteSites, ['u1', 'u2']);
 });
 
 test('computeCoreMetrics: statuses — calculated, user input, not calculated, not applicable; GHG from the climate results', () => {

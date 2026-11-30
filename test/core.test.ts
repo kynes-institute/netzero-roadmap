@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeEmissions, computeTarget, buildPathway, simplePayback, cashflow, breakEvenYear } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, buildPathway, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from '../src/core/index.ts';
 import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
 
 const F = JSON.parse(readFileSync(new URL('../data/factors.kr.json', import.meta.url), 'utf8'));
@@ -25,7 +25,10 @@ test('emissions: scope split, zero lines skipped, partial factors warned', () =>
   ], factors);
   assert.equal(r.lines.length, 3);
   assert.equal(r.scope2, 1454.08);
-  assert.ok(r.scope1 > 500 && r.scope1 < 600);
+  // 210 천Nm3 × 2.161852 = 453.989; 40 kL × 2.661299 = 106.452 (each line rounded to 3 decimals, then summed).
+  assert.deepEqual(r.lines.map((l) => l.tco2e), [1454.08, 453.989, 106.452]);
+  assert.equal(r.scope1, 560.441);
+  assert.equal(r.total, 2014.521);
   assert.deepEqual(r.warnings, ['diesel-mobile']);
 });
 
@@ -71,6 +74,21 @@ test('finance: payback with and without subsidy; no saving → null', () => {
   assert.equal(simplePayback(100, 50), 2);
   assert.equal(simplePayback(100, 50, 50), 1);
   assert.equal(simplePayback(100, 0), null);
+  assert.throws(() => simplePayback(100, 50, 120), /between 0 and 100/);
+  assert.throws(() => simplePayback(100, 50, -5), /between 0 and 100/);
+  assert.throws(() => cashflow(measures, 2026, 2030, 101), /between 0 and 100/);
+});
+
+test('finance: a measure started in or before the base year keeps its investment in the cash flow', () => {
+  const early: Measure[] = [{ id: 'e', name: 'early', startYear: 2025, reductionT: 10, capex: 100, annualSaving: 40, origin: 'user' }];
+  assert.equal(cashflowStartYear(2025, early), 2025);
+  assert.equal(cashflowStartYear(2025, []), 2026);
+  assert.equal(cashflowStartYear(2025, [{ startYear: 2028 }]), 2026);
+  const cf = cashflow(early, cashflowStartYear(2025, early), 2030);
+  assert.deepEqual(cf.map((p) => p.cumulative), [-100, -60, -20, 20, 60, 100]);
+  assert.equal(breakEvenYear(cf), 2028);
+  // Starting the table after the base year would drop the investment and show no break-even at all.
+  assert.equal(breakEvenYear(cashflow(early, 2026, 2030)), null);
 });
 
 test('finance: cumulative cash flow and break-even year', () => {

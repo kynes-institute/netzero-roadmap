@@ -63,8 +63,18 @@ export function buildLedger(lines: EmissionLine[], factors: EmissionFactor[], me
   });
 }
 
-/** RFC 4180 CSV with a UTF-8 BOM so spreadsheet software opens Korean text correctly. */
+/**
+ * Text of one CSV cell. A text value that a spreadsheet would read as a formula (starting with =, +, -, @, tab or
+ * carriage return, and not a plain number) gets a leading apostrophe (OWASP "CSV injection"). Numbers are unchanged.
+ */
+export function csvText(x: string | number | null | undefined): string {
+  const s = String(x ?? '');
+  if (typeof x !== 'string' || !/^[=+\-@\t\r]/.test(s) || /^[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?$/i.test(s)) return s;
+  return `'${s}`;
+}
+
+/** RFC 4180 CSV with a UTF-8 BOM so spreadsheet software opens Korean text correctly; every cell quoted. */
 export function toCsv(rows: (string | number | null | undefined)[][]): string {
-  const cell = (x: string | number | null | undefined) => `"${String(x ?? '').replace(/"/g, '""')}"`;
+  const cell = (x: string | number | null | undefined) => `"${csvText(x).replace(/"/g, '""')}"`;
   return '﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n');
 }

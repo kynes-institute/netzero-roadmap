@@ -48,8 +48,13 @@ export function buildPathway(target: TargetResult, measures: Measure[], bauGrowt
   return buildMilestonePathway(target.baseYear, target.baseEmissions, [{ year: target.targetYear, emissions: target.targetEmissions }], measures, bauGrowthPct);
 }
 
-/** Simple payback in years; null when there is no saving. */
+const checkSubsidy = (pct: number) => {
+  if (!(pct >= 0 && pct <= 100)) throw new Error('Subsidy must be between 0 and 100%');
+};
+
+/** Simple payback in years; null when there is no saving. Throws when the subsidy is outside 0–100%. */
 export function simplePayback(capex: number, annualSaving: number, subsidyPct = 0): number | null {
+  checkSubsidy(subsidyPct);
   if (annualSaving <= 0) return null;
   return round((capex * (1 - subsidyPct / 100)) / annualSaving, 2);
 }
@@ -65,6 +70,7 @@ export function cashflow(
   subsidyPct = 0,
   savingLagYears = 1,
 ): CashflowPoint[] {
+  checkSubsidy(subsidyPct);
   const out: CashflowPoint[] = [];
   let cumulative = 0;
   for (let year = fromYear; year <= toYear; year++) {
@@ -79,6 +85,15 @@ export function cashflow(
     out.push({ year, investment: Math.round(investment), saving: Math.round(saving), net: Math.round(net), cumulative: Math.round(cumulative) });
   }
   return out;
+}
+
+/**
+ * First year of a cash-flow table that starts after the base year: the year after the base year, or the earliest
+ * measure start year when that is earlier, so that every measure's investment falls inside the table.
+ */
+export function cashflowStartYear(baseYear: number, measures: Pick<Measure, 'startYear'>[]): number {
+  const starts = measures.map((m) => m.startYear).filter((y) => Number.isInteger(y));
+  return Math.min(baseYear + 1, ...starts);
 }
 
 /**
