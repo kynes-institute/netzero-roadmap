@@ -146,7 +146,7 @@ test('copy: no trailing periods in headings or buttons and no imperatives, on ev
   const check = (items: (readonly [string, string])[], where: string) => {
     for (const [tag, text] of items) {
       if (/[.。]$/.test(text) && !text.endsWith('...')) bad.push(`${where} ${tag} trailing period: ${text}`);
-      if (/(세요|십시오|해 주세요|ください)/.test(text)) bad.push(`${where} ${tag} imperative: ${text}`);
+      if (/(세요|십시오|해 주세요|ください|(^|[，。\s])请)/.test(text)) bad.push(`${where} ${tag} imperative: ${text}`);
     }
   };
   for (const lang of ['ko', 'en', 'ja', 'zh'] as Lang[]) {

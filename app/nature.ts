@@ -34,7 +34,10 @@ const GUIDE = (guidanceJson as any).guidance as (SectorGuidance & { titleKo: str
 const EXT = externalJson as any;
 const MANIFEST = manifestJson as any;
 const NAT_COUNTRIES = ['KR', 'JP', 'CN', 'UK', 'US'] as const;
-const COUNTRY_NAMES: Record<string, { ko: string; en: string }> = { KR: { ko: '대한민국', en: 'Republic of Korea' }, JP: { ko: '일본', en: 'Japan' }, CN: { ko: '중국', en: 'China' }, UK: { ko: '영국', en: 'United Kingdom' }, US: { ko: '미국', en: 'United States' } };
+const COUNTRY_NAMES: Record<string, Record<Lang, string>> = {
+  KR: { ko: '대한민국', en: 'Republic of Korea', ja: '大韓民国', zh: '韩国' }, JP: { ko: '일본', en: 'Japan', ja: '日本', zh: '日本' },
+  CN: { ko: '중국', en: 'China', ja: '中国', zh: '中国' }, UK: { ko: '영국', en: 'United Kingdom', ja: '英国', zh: '英国' }, US: { ko: '미국', en: 'United States', ja: '米国', zh: '美国' },
+};
 
 const GEO_LOAD: Record<string, () => Promise<{ default: unknown }>> = {
   KR: () => import('../data/nature/geo/kr.json'), JP: () => import('../data/nature/geo/jp.json'), CN: () => import('../data/nature/geo/cn.json'),
@@ -142,8 +145,15 @@ const geoOf = (cc: string) => { const g = geoCache.get(cc); return typeof g === 
 // ---------- helpers ----------
 let D: NDict = NDICT.ko; let L: Lang = 'ko';
 const isKo = () => L === 'ko';
-const num = (v: number, d = 1) => v.toLocaleString(isKo() ? 'ko-KR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
-const cname = (cc: string) => (isKo() ? COUNTRY_NAMES[cc].ko : COUNTRY_NAMES[cc].en);
+/** Number format per interface language. */
+const LOCALE: Record<Lang, string> = { ko: 'ko-KR', en: 'en-GB', ja: 'ja-JP', zh: 'zh-CN' };
+const num = (v: number, d = 1) => v.toLocaleString(LOCALE[L], { maximumFractionDigits: d, minimumFractionDigits: d });
+const cname = (cc: string) => COUNTRY_NAMES[cc][L];
+/**
+ * Bundled data labels exist in Korean and English only. Japanese and Chinese screens show the English label,
+ * marked lang="en" so that screen readers switch voice.
+ */
+const xe = (s: string) => (L === 'ja' || L === 'zh' ? `<span lang="en">${esc(s)}</span>` : esc(s));
 const provName = (cc: string, iso?: string) => {
   if (!iso) return '';
   const p = AQ.countries[cc]?.provinces.find((x) => x.iso === iso);
@@ -282,7 +292,7 @@ function siteMap(s: NSite, r: LocateResult, geo: NatureCountryGeo, idx: number):
 }
 
 function externalLinks(countries: string[]): string {
-  const item = (x: any) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a> — ${esc(isKo() ? x.why : x.whyEn)} <span class="src">(${esc(x.terms)})</span></li>`;
+  const item = (x: any) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a> — ${isKo() ? esc(x.why) : xe(x.whyEn)} <span class="src">(${esc(x.terms)})</span></li>`;
   const local = countries.flatMap((c) => EXT.byCountry[c] ?? []);
   return `<section class="card nsec" id="external-checks"><h2>${D.loc.externalH}</h2><p class="hint">${D.loc.externalNote}</p><ul>${[...EXT.global, ...local].map(item).join('')}</ul></section>`;
 }
@@ -300,11 +310,11 @@ function viewLocate(): string {
   const countries = [...new Set(N.sites.map((s) => s.country))];
   const unmatched = countries.flatMap((c) => AQ.countries[c].unmatchedAdm1.map((u) => `${cname(c)}: ${u.name} (${u.iso})`));
   const excluded = countries.flatMap((c) => (MANIFEST.countries[c].excluded ?? []).map((e: any) => `${cname(c)} ${e.level}: ${e.source} — ${e.licence}`));
-  const disclaimers = countries.flatMap((c) => { const g = geoCache.get(c); return typeof g === 'object' ? g.protected.map((d) => `<li>${esc(dsTitle(d))}: ${esc(isKo() ? d.disclaimer ?? '' : d.disclaimerEn ?? '')} ${esc(isKo() ? d.coverage : d.coverageEn ?? d.coverage)}<div class="src">${esc(d.provenance.attribution)}</div></li>`) : []; });
+  const disclaimers = countries.flatMap((c) => { const g = geoCache.get(c); return typeof g === 'object' ? g.protected.map((d) => `<li>${esc(dsTitle(d))}: ${isKo() ? esc(d.disclaimer ?? '') : xe(d.disclaimerEn ?? '')} ${isKo() ? esc(d.coverage) : xe(d.coverageEn ?? d.coverage)}<div class="src">${esc(d.provenance.attribution)}</div></li>`) : []; });
   return `${head()}
     <section class="card nsec"><h2>${D.loc.h}</h2><div class="table-wrap"><table class="table" id="locate-table"><thead><tr><th scope="col">${D.loc.th.site}</th><th scope="col">${D.loc.th.basis}</th><th scope="col">${D.loc.th.adm1}</th><th scope="col">${D.loc.th.pa}</th><th scope="col">${D.loc.th.water}</th><th scope="col">${D.loc.th.cov}</th></tr></thead><tbody>${body}</tbody></table></div>
     <p class="src">${D.loc.bands}</p>
-    <details class="criteria"><summary>${D.loc.scarceRule}</summary><p class="small">${esc(isKo() ? AQ.waterScarceRule.text : AQ.waterScarceRule.textEn)}</p><ul class="small">${AQ.waterScarceRule.refs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
+    <details class="criteria"><summary>${D.loc.scarceRule}</summary><p class="small">${isKo() ? esc(AQ.waterScarceRule.text) : xe(AQ.waterScarceRule.textEn)}</p><ul class="small">${AQ.waterScarceRule.refs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
     <p class="src">${esc(AQ.provenance.attribution.split('. Kuzma')[0])}.</p></section>
     <div class="nmaps">${maps}</div>
     <section class="card nsec"><h2>${D.loc.disclaimerH}</h2><ul class="small">${disclaimers.join('')}</ul>
@@ -323,7 +333,7 @@ document.addEventListener('click', (e) => {
 }, true);
 const relSelect = (siteId: string, key: string, label: string) => {
   const v = N.checklist[siteId]?.[key] ?? 'unknown'; const id = `chk-${siteId}-${key}`.replace(/[^\w-]/g, '_');
-  return `<tr><th scope="row"><label for="${id}">${esc(label)}</label></th><td><select id="${id}" data-nchk="${esc(siteId)}" data-key="${esc(key)}">${Object.entries(D.chk.rel).map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`;
+  return `<tr><th scope="row"><label for="${id}">${xe(label)}</label></th><td><select id="${id}" data-nchk="${esc(siteId)}" data-key="${esc(key)}">${Object.entries(D.chk.rel).map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`;
 };
 function checklist(s: NSite): string {
   const sv = (servicesJson as any).groups.flatMap((g: any) => g.services.map((x: any) => ({ key: `svc:${x.id}`, label: isKo() ? x.name : x.nameEn })));
@@ -405,7 +415,7 @@ const mdef = (id: string) => METRICS.metrics.find((m) => m.id === id)!;
 const mName = (id: string) => (isKo() ? mdef(id).indicator : mdef(id).indicatorEn);
 const mUnit = (id: string) => (isKo() ? mdef(id).unit : mdef(id).unitEn ?? mdef(id).unit);
 const partLabel = (metricId: string, key: string) => D.mt.part[key] ?? (mdef(metricId).fields.find((f) => f.key === key) ? (isKo() ? mdef(metricId).fields.find((f) => f.key === key)!.name : mdef(metricId).fields.find((f) => f.key === key)!.nameEn) : key);
-const nfmt = (v: number) => v.toLocaleString(isKo() ? 'ko-KR' : 'en-GB', { maximumFractionDigits: 3 });
+const nfmt = (v: number) => v.toLocaleString(LOCALE[L], { maximumFractionDigits: 3 });
 
 /** Facts for the "TNFD core metrics" questionnaire sheet of the climate workbook. */
 export function natureFacts(lang: Lang, ghg: GhgInput | null): Facts {
@@ -438,7 +448,7 @@ function screeningData(): string[] {
 }
 function drafts(rows = natureMetricRows()): DisclosureDraft[] {
   return buildDisclosureDrafts({
-    lang: isKo() ? 'ko' : 'en', company: N.company.name, year: N.company.year, sites: draftSites(), register: N.register, categories: CATS,
+    lang: L, company: N.company.name, year: N.company.year, sites: draftSites(), register: N.register, categories: CATS,
     categoryName: catName, horizons: N.horizons, metrics: rows, metricName: mName, encoreUsed: Object.keys(encoreBySite()).length > 0, screeningData: screeningData(),
   });
 }
@@ -473,7 +483,8 @@ export function natureDatasetNote(pkgDatasets: { id: string; version: string }[]
   const cur = new Map((MANIFEST.datasets as any[]).map((d) => [d.id, d.version]));
   const diff = pkgDatasets.filter((d) => cur.get(d.id) !== d.version).map((d) => `${d.id} ${d.version} → ${cur.get(d.id) ?? '—'}`);
   if (!diff.length) return '';
-  return lang === 'ko' ? `자연 자료 버전이 다릅니다: ${diff.join('; ')}` : `Nature dataset versions differ: ${diff.join('; ')}`;
+  const lead = { ko: '자연 자료 버전이 다릅니다', en: 'Nature dataset versions differ', ja: '自然データのバージョンが異なります', zh: '自然数据版本不同' }[lang];
+  return `${lead}${lang === 'ja' || lang === 'zh' ? '：' : ': '}${diff.join('; ')}`;
 }
 
 // ---------- step 4: Evaluate ----------
@@ -487,7 +498,7 @@ function viewEvaluate(): string {
     else if (!d.protectedScreened) sens.push(D.ev.sensNotScreened);
     if (d.waterScarce) sens.push(D.ev.sensWater); else if (d.waterScarce === null) sens.push(D.ev.sensWaterNone);
     const leap = (k: string) => ((k === 'pressure' ? refs.pressure : refs.dependency) as any[]).map((r) => `<a href="${esc(LEAP_URL)}#page=${pageOf(r.ref)}" target="_blank" rel="noopener noreferrer" title="${esc(isKo() ? r.titleKo : r.title)}">${esc(r.id)}</a> (p. ${pageOf(r.ref)})`).join(' · ');
-    const rows = p.items.map((x) => `<tr data-prio-kind="${x.kind}" data-prio-src="${x.source}"><td>${D.ev.kind[x.kind]}</td><td>${esc(x.source === 'user' ? checkLabel(x.item) : x.item)}</td><td>${x.source === 'encore' ? `<strong>${esc(D.ev.encore(x.rating!, x.file!))}</strong>` : D.ev.user}</td><td class="small">${leap(x.kind)}</td></tr>`).join('');
+    const rows = p.items.map((x) => `<tr data-prio-kind="${x.kind}" data-prio-src="${x.source}"><td>${D.ev.kind[x.kind]}</td><td>${xe(x.source === 'user' ? checkLabel(x.item) : x.item)}</td><td>${x.source === 'encore' ? `<strong>${esc(D.ev.encore(x.rating!, x.file!))}</strong>` : D.ev.user}</td><td class="small">${leap(x.kind)}</td></tr>`).join('');
     const counts = p.encoreUsed ? D.ev.counts(p.counts.encoreBelow, p.counts.encoreRated, p.counts.userUnknown) : D.ev.countsNoEncore(p.counts.userUnknown);
     return `<section class="card nsec" data-eval-site="${i}"><h2>${esc(sName(s, i))}</h2>
       <p class="small"><strong>${D.ev.sens}:</strong> <span data-sens>${esc(sens.join(' · ') || D.ev.sensNone)}</span></p>
@@ -516,7 +527,7 @@ function viewAssess(): string {
     const id = (k: string) => `nro-${i}-${k}`; const t = D.as.f;
     const issues = checkEntry(e, CATS, ids);
     const sites = N.sites.map((s, j) => `<label class="check-inline"><input type="checkbox" data-nro="${i}" data-k="site" data-site-id="${esc(s.id)}" ${e.siteIds.includes(s.id) ? 'checked' : ''}> ${esc(sName(s, j))}</label>`).join('');
-    return `<fieldset class="card nro" data-ro="${i}" data-ro-type="${e.type}"><legend>${esc(D.as.entry(n, D.as.type[e.type]))}${e.category ? ` · ${esc(catName(e.category))}` : ''}</legend>
+    return `<fieldset class="card nro" data-ro="${i}" data-ro-type="${e.type}"><legend>${esc(D.as.entry(n, D.as.type[e.type]))}${e.category ? ` · ${xe(catName(e.category))}` : ''}</legend>
       <div class="form">
         <label for="${id('type')}">${t.type}<select id="${id('type')}" data-nro="${i}" data-k="type">${(['risk', 'opportunity'] as const).map((x) => `<option value="${x}" ${x === e.type ? 'selected' : ''}>${D.as.type[x]}</option>`).join('')}</select></label>
         <label for="${id('cat')}">${t.category}<select id="${id('cat')}" data-nro="${i}" data-k="category">${catOptions(e.type, e.category)}</select></label>
@@ -532,8 +543,8 @@ function viewAssess(): string {
       <div class="nsite__actions"><button class="icon-btn" data-nact="del-ro" data-i="${i}">${D.as.del}</button></div></fieldset>`;
   }).join('');
   const sum = summariseRegister(N.register, CATS, ids);
-  const defs = (FW.groups as any[]).map((g) => `<h3>${esc(isKo() ? g.name : g.nameEn)} <span class="src">(${esc(g.ref)})</span></h3>${g.text ? `<p class="small" lang="en">${esc(g.text)}</p>${isKo() ? `<p class="small">${esc(g.textKo)}</p>` : ''}` : ''}
-    <dl class="defs">${CATS.filter((c) => c.group === g.id).map((c) => `<dt>${esc(isKo() ? c.name : c.nameEn)} <span class="src">(${esc(c.ref)})</span></dt><dd><span lang="en">${esc(c.text)}</span>${isKo() ? `<br>${esc(c.textKo)}` : ''}</dd>`).join('')}</dl>`).join('');
+  const defs = (FW.groups as any[]).map((g) => `<h3>${isKo() ? esc(g.name) : xe(g.nameEn)} <span class="src">(${esc(g.ref)})</span></h3>${g.text ? `<p class="small" lang="en">${esc(g.text)}</p>${isKo() ? `<p class="small">${esc(g.textKo)}</p>` : ''}` : ''}
+    <dl class="defs">${CATS.filter((c) => c.group === g.id).map((c) => `<dt>${isKo() ? esc(c.name) : xe(c.nameEn)} <span class="src">(${esc(c.ref)})</span></dt><dd><span lang="en">${esc(c.text)}</span>${isKo() ? `<br>${esc(c.textKo)}` : ''}</dd>`).join('')}</dl>`).join('');
   return `${head()}
     <section class="card nsec" id="horizons"><h2>${D.as.horizonsH}</h2><p class="hint">${D.as.horizonsNote}</p><div class="form">${hz}</div></section>
     <section class="nsec" id="register"><h2>${D.as.regH}</h2><p class="hint">${D.as.qualNote}</p><p class="src" id="register-summary">${esc(D.as.summary(sum.risks, sum.opportunities, sum.incomplete))}</p>
@@ -560,10 +571,10 @@ function metricValueCell(r: MetricRow): string {
 const srcName = (id: WaterSource) => { const x = METRICS.waterSources.items.find((w) => w.id === id); return x ? (isKo() ? x.name : x.nameEn) : id; };
 function metricEditor(id: string): string {
   const d = mdef(id); const e = N.entries[id] ?? {}; const fid = (k: string) => `nmet-${id}-${k}`.replace(/[^\w-]/g, '_');
-  const fields = d.fields.map((f) => `<label for="${fid(f.key)}">${esc(isKo() ? f.name : f.nameEn)} (${esc(f.unit)})<input id="${fid(f.key)}" type="number" step="any" ${f.unit === '%' ? 'min="0" max="100"' : 'min="0"'} data-nmet="${esc(id)}" data-k="v:${esc(f.key)}" value="${e.v?.[f.key] ?? ''}"></label>`).join('');
+  const fields = d.fields.map((f) => `<label for="${fid(f.key)}">${isKo() ? esc(f.name) : xe(f.nameEn)} (${esc(f.unit)})<input id="${fid(f.key)}" type="number" step="any" ${f.unit === '%' ? 'min="0" max="100"' : 'min="0"'} data-nmet="${esc(id)}" data-k="v:${esc(f.key)}" value="${e.v?.[f.key] ?? ''}"></label>`).join('');
   const links = ((d as any).links ?? []).map((l: any) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join(' · ');
   return `<details class="criteria nmet" data-nmet-edit="${esc(id)}" ${openMet.has(id) ? 'open' : ''}><summary>${D.mt.edit} — ${esc(id)}</summary>
-    <p class="small">${esc(isKo() ? (d as any).guidance : (d as any).guidanceEn)}</p>${links ? `<p class="small">${D.mt.links}: ${links}</p>` : ''}
+    <p class="small">${isKo() ? esc((d as any).guidance) : xe((d as any).guidanceEn)}</p>${links ? `<p class="small">${D.mt.links}: ${links}</p>` : ''}
     ${fields ? `<div class="form">${fields}</div>` : ''}
     <label class="wide" for="${fid('text')}">${D.mt.note}<textarea id="${fid('text')}" rows="2" data-nmet="${esc(id)}" data-k="text">${esc(e.text ?? '')}</textarea></label>
     <label class="check-inline" for="${fid('na')}"><input id="${fid('na')}" type="checkbox" data-nmet="${esc(id)}" data-k="na" ${e.na ? 'checked' : ''}> ${D.mt.na}</label>
@@ -578,7 +589,7 @@ document.addEventListener('click', (e) => {
 
 function metricsTable(rows: MetricRow[], edit: boolean): string {
   const st = (s: string) => `<span class="st st--${s === 'calculated' ? 'verified' : s === 'user' ? 'partial' : s === 'not-applicable' ? 'derived' : 'bad'}">${D.mt.status[s]}</span>`;
-  const body = rows.map((r) => `<tr data-metric="${esc(r.id)}" data-status="${r.status}"><th scope="row" class="tab">${esc(r.id)}</th><td>${esc(mName(r.id))}${r.id === 'GHG' && r.status === 'not-calculated' ? `<div class="cell-help">${D.mt.ghgLink}</div>` : ''}</td><td>${esc(mUnit(r.id))}</td><td>${metricValueCell(r)}${edit && r.id !== 'GHG' ? metricEditor(r.id) : ''}</td><td>${st(r.status)}</td><td class="src">${esc(r.clause.replace('TNFD Recommendations (Oct 2026) ', ''))}</td></tr>`).join('');
+  const body = rows.map((r) => `<tr data-metric="${esc(r.id)}" data-status="${r.status}"><th scope="row" class="tab">${esc(r.id)}</th><td>${xe(mName(r.id))}${r.id === 'GHG' && r.status === 'not-calculated' ? `<div class="cell-help">${D.mt.ghgLink}</div>` : ''}</td><td>${esc(mUnit(r.id))}</td><td>${metricValueCell(r)}${edit && r.id !== 'GHG' ? metricEditor(r.id) : ''}</td><td>${st(r.status)}</td><td class="src">${esc(r.clause.replace('TNFD Recommendations (Oct 2026) ', ''))}</td></tr>`).join('');
   const th = D.mt.th;
   return `<div class="table-wrap"><table class="table table--metrics" id="metrics-table"><thead><tr><th scope="col">${th.id}</th><th scope="col">${th.name}</th><th scope="col">${th.unit}</th><th scope="col">${th.value}</th><th scope="col">${th.status}</th><th scope="col">${th.clause}</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -641,7 +652,7 @@ function registerTable(): string {
 }
 const g2 = (cat: string) => { const g = groupOf(cat); return g ? `${D.as.group[g]} · ${catName(cat)}` : catName(cat) || '—'; };
 function priorityTable(pr = priorities()): string {
-  const rows = N.sites.flatMap((s, i) => pr[i].items.map((x) => `<tr><td>${esc(sName(s, i))}</td><td>${D.ev.kind[x.kind]}</td><td>${esc(x.source === 'user' ? checkLabel(x.item) : x.item)}</td><td>${x.source === 'encore' ? esc(D.ev.encore(x.rating!, x.file!)) : D.ev.user}</td></tr>`));
+  const rows = N.sites.flatMap((s, i) => pr[i].items.map((x) => `<tr><td>${esc(sName(s, i))}</td><td>${D.ev.kind[x.kind]}</td><td>${xe(x.source === 'user' ? checkLabel(x.item) : x.item)}</td><td>${x.source === 'encore' ? esc(D.ev.encore(x.rating!, x.file!)) : D.ev.user}</td></tr>`));
   return rows.length ? `<div class="table-wrap"><table class="table" id="priority-table"><thead><tr><th scope="col">${D.rp.sth.name}</th><th scope="col">${D.ev.th.kind}</th><th scope="col">${D.ev.th.item}</th><th scope="col">${D.ev.th.basis}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="empty">${D.ev.none}</p>`;
 }
 function sourcesList(): string {
@@ -740,16 +751,14 @@ const VIEWS = [() => '', viewSites, viewLocate, viewCheck, viewEvaluate, viewAss
 
 export function natureNav(lang: Lang): string {
   L = lang; D = NDICT[lang];
-  const fb = lang === 'ja' || lang === 'zh' ? ' lang="en"' : '';
-  return D.steps.slice(1).map((s, i) => `<button${fb} class="steptab ${N.step === i + 1 ? 'is-active' : ''} ${N.step > i + 1 ? 'is-done' : ''}" data-ngo="${i + 1}" ${N.step === i + 1 ? 'aria-current="step"' : ''}><span class="steptab__n">${N.step > i + 1 ? '✓' : i + 1}</span>${s}</button>`).join('');
+  return D.steps.slice(1).map((s, i) => `<button class="steptab ${N.step === i + 1 ? 'is-active' : ''} ${N.step > i + 1 ? 'is-done' : ''}" data-ngo="${i + 1}" ${N.step === i + 1 ? 'aria-current="step"' : ''}><span class="steptab__n">${N.step > i + 1 ? '✓' : i + 1}</span>${s}</button>`).join('');
 }
 export function natureView(lang: Lang): string {
   L = lang; D = NDICT[lang];
   N.step = Math.min(D.steps.length - 1, Math.max(1, N.step));
   const prev = N.step > 1 ? `<button class="btn" data-ngo-rel="-1">${esc(D.steps[N.step - 1])}</button>` : '<span></span>';
   const next = N.step < D.steps.length - 1 ? `<button class="btn btn--primary" data-ngo-rel="1">${esc(D.steps[N.step + 1])}</button>` : '';
-  const fallback = lang === 'ja' || lang === 'zh' ? ' lang="en"' : '';
-  return `<div class="main"${fallback}><div class="view">${VIEWS[N.step]()}</div><div class="pager no-print">${prev}${next}</div></div>`;
+  return `<div class="main"><div class="view">${VIEWS[N.step]()}</div><div class="pager no-print">${prev}${next}</div></div>`;
 }
 export const natureStepsLabel = (lang: Lang) => NDICT[lang].stepsNav;
 

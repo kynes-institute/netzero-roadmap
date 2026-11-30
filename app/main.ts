@@ -550,7 +550,7 @@ function viewStart(): string {
   <section class="home-tracks" aria-labelledby="home-tracks-h"><h2 id="home-tracks-h" class="sr-only">${H.tracksH}</h2>
     <article class="track-card" id="track-roadmap"><h3>${H.roadmap.h}</h3>${li(H.roadmap.lines)}
       <div class="actions"><button class="btn btn--primary" data-act="sample">${H.roadmap.sample}</button><button class="btn" data-act="new">${H.roadmap.new}</button>${load() && !S.isSample ? `<button class="btn btn--ghost" data-act="resume">${H.roadmap.resume}</button>` : ''}</div></article>
-    <article class="track-card track-card--nature" id="track-nature"><h3>${H.nature.h}</h3>${li(H.nature.lines)}${H.nature.langNote ? `<p class="hint">${H.nature.langNote}</p>` : ''}
+    <article class="track-card track-card--nature" id="track-nature"><h3>${H.nature.h}</h3>${li(H.nature.lines)}
       <div class="actions"><button class="btn btn--primary" data-home-nature="sample">${H.nature.sample}</button><button class="btn" data-home-nature="open">${nHas ? H.nature.resume : H.nature.new}</button></div></article>
   </section>
   <section class="home-info"><div class="home-col"><h2>${H.needH}</h2>${li(H.need)}</div><div class="home-col"><h2>${H.getH}</h2>${li(H.get)}</div>
@@ -753,7 +753,7 @@ function chrome() {
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
   const ND = NDICT[L];
   document.querySelector('.tracks')?.setAttribute('aria-label', ND.track.group);
-  document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((b) => { b.textContent = ND.track[b.dataset.track as 'roadmap' | 'nature']; b.setAttribute('aria-pressed', String(b.dataset.track === track)); if (L === 'ja' || L === 'zh') b.lang = 'en'; else b.removeAttribute('lang'); });
+  document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((b) => { b.textContent = ND.track[b.dataset.track as 'roadmap' | 'nature']; b.setAttribute('aria-pressed', String(b.dataset.track === track)); });
   const foot = document.getElementById('foot');
   if (foot) { const open = foot.querySelector('details')?.open; foot.innerHTML = natureFooter(L, roadmapAttribution()); if (open) foot.querySelector('details')!.open = true; }
 }

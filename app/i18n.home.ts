@@ -6,7 +6,7 @@ export interface HomeDict {
   lead: string;
   tracksH: string;
   roadmap: { h: string; lines: string[]; sample: string; new: string; resume: string };
-  nature: { h: string; lines: string[]; sample: string; new: string; resume: string; langNote?: string };
+  nature: { h: string; lines: string[]; sample: string; new: string; resume: string };
   needH: string; need: string[];
   getH: string; get: string[];
   privacyH: string; privacy: string[];
@@ -69,7 +69,6 @@ const ja: HomeDict = {
     h: '自然・生物多様性',
     lines: ['事業所の座標から保護地域への近接性（韓国の国立公園、イングランドの指定地域、米国 PAD-US の GAP 1·2、日本の自然公園地域）と水ストレスを確認します。', '業種別の自然への依存・影響とリスク・機会を、評価を合算せず定性的に整理します。', 'TNFD コア・グローバル指標19項目と推奨開示14項目の草案を作成します（TNFD LEAP アプローチ）。'],
     sample: '例の事業所を表示', new: '事業所の入力から開始', resume: '保存した事業所を開く',
-    langNote: 'この領域の画面は現在英語で表示されます。',
   },
   needH: '準備する資料',
   need: ['基準年12か月分の電気・ガスの請求書', '燃料の購入量・使用量（軽油・LPG など）と冷媒の充塡記録', '輸送・出張・廃棄物のデータ（Scope 3 を算定する場合）', '事業所の住所または座標、敷地面積、取水量・排水量（自然領域）'],
@@ -92,7 +91,6 @@ const zh: HomeDict = {
     h: '自然·生物多样性',
     lines: ['依据场所坐标确认与保护地的距离（韩国国家公园、英格兰指定地区、美国 PAD-US GAP 1·2、日本自然公园地区）和水资源压力。', '按行业定性整理对自然的依赖、影响及风险与机遇，不对评级进行加总。', '编制 TNFD 19项核心全球指标和14项建议披露的草稿（TNFD LEAP 方法）。'],
     sample: '查看示例场所', new: '从录入场所开始', resume: '打开已保存的场所',
-    langNote: '该领域的界面目前以英文显示。',
   },
   needH: '需准备的资料',
   need: ['基准年全年12个月的电费和燃气缴费单据', '燃料购买量或使用量（柴油、液化石油气等）和制冷剂充注记录', '运输、差旅和废弃物数据（核算 Scope 3 时）', '场所地址或坐标、占地面积、取水量和排水量（自然领域）'],

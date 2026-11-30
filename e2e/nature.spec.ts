@@ -186,15 +186,33 @@ for (const lang of ['ko', 'en'] as const) {
   });
 }
 
-test('nature (ja, zh): the track uses the English strings, marked lang="en"; axe passes', async ({ page }) => {
+test('nature (ja, zh): the track is translated (no lang="en" fallback); headings, buttons, labels and table heads on every step contain no English phrase outside elements marked lang="en"; axe passes', async ({ page }) => {
+  test.setTimeout(60_000);
+  const expected = { ja: { track: '自然・生物多様性', sites: '拠点', report: 'レポート' }, zh: { track: '自然与生物多样性', sites: '场所', report: '报告' } };
+  await open(page, 'ja');
   for (const lang of ['ja', 'zh'] as const) {
-    await page.context().clearCookies();
-    await open(page, lang);
-    await expect(page.locator('[data-track="nature"]')).toHaveText('Nature');
-    await expect(page.locator('#app .main')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('h1.step-title')).toHaveText('Sites');
-    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-    expect(r.violations.map((v) => v.id)).toEqual([]);
-    await page.evaluate(() => sessionStorage.clear());
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await page.locator('[data-ngo="1"]').click();
+    await expect(page.locator('[data-track="nature"]')).toHaveText(expected[lang].track);
+    await expect(page.locator('[data-track="nature"]')).not.toHaveAttribute('lang', /.*/);
+    await expect(page.locator('#app .main')).not.toHaveAttribute('lang', /.*/);
+    await expect(page.locator('h1.step-title')).toHaveText(expected[lang].sites);
+    await page.locator('[data-nact="sample"]').click();
+    await page.locator('[data-ngo="1"]').click();
+    // User inputs (the example company's site and company names are English in ja/zh) are not interface text.
+    const own = await page.locator('#app input[type="text"], #app input:not([type])').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value).filter((v) => v.length > 3));
+    const english: string[] = [];
+    for (let step = 1; step <= 8; step++) {
+      await page.locator(`[data-ngo="${step}"]`).click();
+      if (step === 8) await expect(page.locator('h1.step-title')).toHaveText(expected[lang].report);
+      // A phrase of two or more lower-case English words in UI text, ignoring data labels marked lang="en" and links.
+      english.push(...await page.evaluate(([st, own]) => Array.from(document.querySelectorAll('#app h1, #app h2, #app h3, #app h4, #app button, #app summary, #app legend, #app label, #app th, #stepper button'))
+        .filter((e) => !e.closest('[lang="en"]'))
+        .map((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelectorAll('[lang="en"], select, option, a, textarea, input').forEach((x) => x.remove()); return own.reduce((t, o) => t.split(o).join(''), (c.textContent || '').trim()); })
+        .filter((t) => /\b[A-Za-z][a-z]{2,} [a-z]{3,}\b/.test(t)).map((t) => `${st}: ${t}`), [step, own] as const));
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => v.id), `${lang} step ${step}`).toEqual([]);
+    }
+    expect(english, lang).toEqual([]);
   }
 });

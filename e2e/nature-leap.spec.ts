@@ -242,16 +242,25 @@ for (const lang of ['ko', 'en'] as const) {
   });
 }
 
-test('nature (ja, zh): new steps use the English strings marked lang="en"; axe passes on the report', async ({ page }) => {
+test('nature (ja, zh): report, disclosure drafts, XLSX and CSV are in the interface language', async ({ page }) => {
+  await open(page, 'ja');
+  await page.locator('[data-nact="sample"]').click();
   for (const lang of ['ja', 'zh'] as const) {
-    await open(page, lang);
-    await page.locator('[data-nact="sample"]').click();
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await page.locator('[data-ngo="7"]').click();
+    await expect(page.locator('#app')).toContainText(lang === 'ja' ? '[要作成：' : '[待撰写：');
+    await expect(page.locator('#app')).not.toContainText('[To be written');
     await page.locator('[data-ngo="8"]').click();
-    await expect(page.locator('#app .main')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('h1.step-title')).toHaveText('Report');
+    await expect(page.locator('h1.step-title')).toHaveText(lang === 'ja' ? 'レポート' : '报告');
+    await expect(page.locator('#nr-disclosures')).toHaveText(lang === 'ja' ? 'TNFD 推奨開示' : 'TNFD 建议披露');
+    const x = await dl(page, 'n-xlsx');
+    expect(x.name).toContain(lang === 'ja' ? '自然レポート' : '自然报告');
+    const files = unzip(x.buf);
+    expect(Object.values(files).join('\n')).toContain(lang === 'ja' ? 'リスク・機会' : '风险与机遇');
+    const c = await dl(page, 'n-csv');
+    expect(c.buf.toString('utf8')).toContain(lang === 'ja' ? '計算済み' : '已计算');
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(r.violations.map((v) => v.id)).toEqual([]);
-    await page.evaluate(() => sessionStorage.clear());
   }
 });
 

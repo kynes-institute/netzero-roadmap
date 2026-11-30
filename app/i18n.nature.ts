@@ -1,8 +1,10 @@
 /**
- * Strings for the Nature (TNFD LEAP) track. Korean and English; Japanese and Chinese screens use the
- * English strings for this track until translations are reviewed (see CHANGELOG, round 5).
+ * Strings for the Nature (TNFD LEAP) track in Korean and English. Japanese and Chinese are in i18n.nature.ja.ts and
+ * i18n.nature.zh.ts (round 11, not reviewed by native speakers).
  */
 import type { Lang } from './i18n.ts';
+import { ja } from './i18n.nature.ja.ts';
+import { zh } from './i18n.nature.zh.ts';
 
 const ko = {
   track: { group: '작성 영역', roadmap: '탄소중립 경로', nature: '자연·생물다양성' },
@@ -102,7 +104,7 @@ const ko = {
     fp: '재현 코드',
     limits: [
       '이 보고서는 TNFD LEAP 접근법에 따른 선별·정리 결과이며 TNFD 공식 확인, 인증, 제3자 검증을 받은 것이 아닙니다.',
-      '보호지역 선별은 번들한 자료(한국 국립공원 22개)에 한정됩니다. 다른 보호지역, 핵심 생물다양성 지역(KBA), 종 정보는 이용 조건상 넣지 않았으며 외부에서 직접 확인할 필요가 있습니다.',
+      '보호지역 선별은 번들한 자료(자료 출처·이용 조건 절에 나열)에 한정됩니다. 다른 보호지역, 핵심 생물다양성 지역(KBA), 종 정보는 이용 조건상 넣지 않았으며 외부에서 직접 확인할 필요가 있습니다.',
       '거리 구간(내부, 1 km 이내, 5 km 이내)과 물 부족 지역 기준(Aqueduct 4.0 물 스트레스 높음 이상)은 이 도구의 선별 기준이며 TNFD가 정한 값이 아닙니다. 거리는 단순화한 경계까지의 평면 근사값입니다.',
       'ENCORE 등급은 업종 평균 수준의 잠재 의존·영향이며 사업장의 실제 의존·영향을 뜻하지 않습니다. 등급은 합산하지 않았습니다.',
       '위험·기회의 가능성과 영향 규모는 사용자의 정성 판단이며, 이 도구는 재무 영향을 산정하지 않습니다(C7.0~C7.4는 사용자 입력).',
@@ -286,7 +288,7 @@ const en: NDict = {
     fp: 'Reproducibility code',
     limits: [
       'This report is a screening and compilation following the TNFD LEAP approach. It has not been confirmed by the TNFD, certified or assured by a third party.',
-      'Protected-area screening is limited to the bundled data (22 Korean national parks). Other protected areas, key biodiversity areas and species data cannot be bundled under their terms and need checking externally.',
+      'Protected-area screening is limited to the bundled data (listed under Data sources and terms). Other protected areas, key biodiversity areas and species data cannot be bundled under their terms and need checking externally.',
       'The distance bands (inside, within 1 km, within 5 km) and the water-scarcity rule (Aqueduct 4.0 water stress High or above) are screening criteria of this tool, not values set by the TNFD. Distances are planar approximations to simplified boundaries.',
       'ENCORE ratings describe potential dependencies and impacts at the level of an activity, not the actual ones of a site. Ratings were not added up.',
       'Likelihood and magnitude are the user\'s qualitative judgement; the tool does not estimate financial effects (C7.0-C7.4 are user entries).',
@@ -370,5 +372,5 @@ const en: NDict = {
   foot: { h: 'Data sources and terms', nature: 'Nature data', roadmap: 'Net-zero pathway data', licence: 'Terms', notice: 'The full list is in the NOTICE file of the repository.' },
 };
 
-export const NDICT: Record<Lang, NDict> = { ko, en, ja: en, zh: en };
+export const NDICT: Record<Lang, NDict> = { ko, en, ja, zh };
 export type { NDict };
