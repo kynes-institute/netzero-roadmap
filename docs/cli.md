@@ -24,11 +24,12 @@ Node 22.18 or later is needed (TypeScript type stripping).
 ```
 
 - `country`: `KR`, `UK` or `US`. `profile` is optional (the country's default factor set is used).
+- `instruments` (optional): the Scope 2 contractual instrument register, e.g. `[{"type":"rec","mwh":1000,"vintage":2025,"ref":"REC-2025-000123","qualityConfirmed":true}]`. Types: `rec`, `green-premium`, `ppa-third-party`, `ppa-direct`, `onsite` (with `certificatesRetained`). Only instruments with `qualityConfirmed: true` count in the market-based figure.
 - `amount` is in the **factor unit** (MWh, 천Nm3, kL, kg …), not the bill unit. Factor ids and units are in `data/factors.*.json`.
 
 ## Output
 
-JSON with `results` (Scope 1, location-based Scope 2, total in tCO2e), `ledger` (one row per source: quantity, factor, source URL and version, GWP basis, formula), `factorsUsed`, `warnings` and `fingerprint` (SHA-256 over the canonical inputs, factors used, dataset and engine version). The same input always gives byte-identical output, and the fingerprint equals the reproducibility code shown in the web app for the same inputs.
+JSON with `results` (Scope 1, location-based and market-based Scope 2, totals in tCO2e), `scope2Market` (instrument status, checks and formula per line), `energyMWh` (VSME B3 energy breakdown with conversion formulas), `ledger` (one row per source: quantity, factor, source URL and version, GWP basis, formula), `factorsUsed`, `warnings` and `fingerprint` (SHA-256 over the canonical inputs, factors used, dataset and engine version). The same input always gives byte-identical output, and the fingerprint equals the reproducibility code shown in the web app for the same inputs.
 
 `verify` exits with 0 when a verification package reproduces its stated results and code, and 1 otherwise; it also lists factor differences against the current dataset.
 

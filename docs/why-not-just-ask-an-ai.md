@@ -24,7 +24,7 @@ The evidence below was collected in November 2026. Vendor-authored benchmarks an
 
 ## Limits of this tool
 
-Scope 1·2 only, location-based Scope 2. Market-based Scope 2 is shown only if the user enters it. Fuel energy in MWh is calculated only where the factor is already per MWh. The SBTi SME pre-check is indicative and does not replace SBTi validation. CDP SME question numbers other than 20.16.1/20.16.2 were not confirmed against the CDP reporting guidance and are shown as topic names.
+Scope 1·2 only. Scope 2 is reported location-based and market-based; the market-based figure counts only contractual instruments the user enters and confirms against the Scope 2 Quality Criteria. Fuel energy in MWh uses official calorific values for Korea (Energy Act enforcement rule annex) and the US (EPA Hub Table 1); UK liquid fuels stay not calculated. The SBTi SME pre-check is indicative and does not replace SBTi validation. CDP SME question numbers come from CDP's 2026 Bite-Sized Guidance; methodology, exclusions and breakdown by business activity have no number there and are shown as topic names.
 
 ## Sources
 

@@ -3,3 +3,11 @@ Copyright 2026 KYNES Institute (카인즈연구소)
 
 Emission factor data in data/factors.kr.json is from korea-ghg-factors (CC BY 4.0),
 compiled from Korean official publications listed in that dataset.
+
+Net calorific values in data/energy-content.json (Korea) are from 에너지법 시행규칙 [별표]
+에너지열량 환산기준 (Korean statute; not protected by copyright under Article 7 of the
+Korean Copyright Act). US heat contents are from the U.S. EPA GHG Emission Factors Hub 2025
+and the Btu conversion from NIST SP 811 (U.S. federal government works, public domain).
+
+UK factors in data/factors.uk.json: contains public sector information licensed under the
+Open Government Licence v3.0 (DESNZ GHG Conversion Factors 2026).

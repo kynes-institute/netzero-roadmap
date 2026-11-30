@@ -18,11 +18,13 @@ Large companies now ask their suppliers for emissions data and science-based tar
 ## What it does
 
 - **Scope 1·2 emissions** from bills (kWh, m³/therms, litres/gallons, kg of refrigerant)
-- **SBTi SME targets**: the near-term 2030 options (50% / 46% / 42% by base year) and the 2050 net-zero pathway (≥90%)
+- **SBTi SME targets**: by default the minimum near-term ambition from the SME Target Validation Checklist v4.1, Table 1 (4.2% × years; base years 2015–2026, target years 2030–2037, e.g. 21% for 2025→2030), the legacy Corporate Manual v2.1 options for comparison, and the 2050 net-zero pathway (≥90%)
 - **Measures and payback**: plan measures by year; a helper converts energy savings and your tariffs into tCO2e and money saved
 - **Cumulative cash flow** with an optional subsidy rate
 - **Calculation ledger**: every line shows activity × factor = emissions, with the factor's source, version, GWP basis and status
 - **Reproducibility code**: SHA-256 of the canonical inputs, factors used, dataset and engine version, printed on the report; a **verification package** (JSON) can be re-opened to recalculate and compare
+- **Scope 2, location- and market-based**: a contractual instrument register (RECs, green premium, third-party and direct PPAs, on-site generation; MWh, vintage, certificate or contract id) feeds a market-based figure under the GHG Protocol Scope 2 Guidance (2015); without a residual mix the location-based factor is used and disclosed
+- **Energy in MWh** for VSME B3: fuels converted with official calorific values (Korea: Energy Act enforcement rule annex, NCV; US: EPA Hub Table 1, HHV), with a renewable / non-renewable split
 - **Questionnaire exports**: one set of inputs fills a generic supplier template, EFRAG VSME B3, KSSB No. 2 GHG metrics and CDP SME climate fields; fields the tool does not compute are marked "not calculated"
 - **SBTi SME pre-check** against the SME FAQs v6.2 and Target Validation Checklist v4.1 (met / not met / to check, with clause references)
 - **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, calculation-basis CSV, verification package, JSON work file
@@ -80,7 +82,7 @@ const path = buildMilestonePathway(2024, em.total, [{ year: 2030, emissions: nea
 
 ## Limitations
 
-Scope 1·2, location-based. No Scope 3; market-based Scope 2 is only passed through when the user enters it. Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change (Corporate Net-Zero Standard v2.0 from 2028); the rule file records its source and marks unconfirmed base years.
+Scope 1·2 only; no Scope 3. Market-based Scope 2 counts only instruments that the user enters and confirms against the Scope 2 Quality Criteria; the tool cannot check certificates itself. UK liquid fuels have no sourced calorific value in the bundled data, so their energy (MWh) stays "not calculated". Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change: Corporate Net-Zero Standard V2.0 was published on 11 June 2026 and takes effect on 1 February 2027, and version 1 remains open for target setting until the end of 2027; the rule file records its source and version.
 
 ## Roadmap
 
