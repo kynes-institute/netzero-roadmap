@@ -1,6 +1,6 @@
 export * from './types.ts';
 export { computeEmissions, round } from './emissions.ts';
-export { computeTarget } from './target.ts';
+export { computeTarget, targetYearsFor } from './target.ts';
 export { buildPathway, buildMilestonePathway, simplePayback, cashflow, breakEvenYear } from './pathway.ts';
 export type { Milestone } from './pathway.ts';
 export { estimateFromEnergy } from './measures.ts';
@@ -13,3 +13,7 @@ export { fillQuestionnaire, buildFacts, energyTotals } from './questionnaire.ts'
 export type { QuestionnaireDef, QuestionnaireField, QuestionnaireRow, Facts, Fact, FactsInput, RowStatus } from './questionnaire.ts';
 export { precheckSbtiSme, minimumAmbitionPct } from './sbti.ts';
 export type { SbtiCriteriaSet, SbtiCriterion, SbtiPrecheckInput, PrecheckItem, PrecheckStatus } from './sbti.ts';
+export { energyBreakdown, mwhPerFactorUnit, joulesPer } from './energy.ts';
+export type { EnergyContentData, FuelEnergy, EnergyBreakdown, EnergyRow } from './energy.ts';
+export { computeMarketBased, normaliseInstruments, INSTRUMENT_TYPES } from './scope2.ts';
+export type { Instrument, InstrumentType, InstrumentFlag, InstrumentRow, MarketBasedResult, MarketLedgerRow } from './scope2.ts';

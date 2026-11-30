@@ -1,6 +1,7 @@
 import type { ActivityInput, EmissionFactor, EmissionResult } from './types.ts';
 import { computeEmissions } from './emissions.ts';
 import { buildLedger, type LedgerRow } from './ledger.ts';
+import { computeMarketBased, normaliseInstruments, type Instrument } from './scope2.ts';
 
 /**
  * Canonical JSON: object keys sorted by UTF-16 code units (as in RFC 8785), no whitespace,
@@ -47,7 +48,12 @@ export interface CalculationSpec {
   dataset: { id: string; version: string };
   baseYear: number;
   inputs: ActivityInput[];
+  /** Scope 2 contractual instrument register (market-based method). Omitted or empty = no instruments. */
+  instruments?: Instrument[];
 }
+
+/** Instruments in canonical form, or undefined when there are none (so fingerprints without instruments are unchanged). */
+const specInstruments = (spec: CalculationSpec) => (spec.instruments?.length ? normaliseInstruments(spec.instruments) : undefined);
 
 const normAmount = (v: number) => Number(v.toPrecision(12));
 
@@ -75,6 +81,7 @@ export function fingerprintPayload(spec: CalculationSpec, factors: EmissionFacto
     dataset: { id: spec.dataset.id, version: spec.dataset.version },
     baseYear: spec.baseYear,
     inputs: normaliseInputs(spec.inputs),
+    instruments: specInstruments(spec),
     factors: usedFactors(spec.inputs, factors).map((f) => ({
       id: f.id, unit: f.unit, scope: f.scope, tco2ePerUnit: f.tco2ePerUnit, status: f.status,
       sourceUrl: f.source.url, sourceVersion: f.source.version ?? '',
@@ -90,7 +97,7 @@ export async function computeFingerprint(spec: CalculationSpec, factors: Emissio
   return { algorithm: 'SHA-256', canonicalization: 'JSON, keys sorted (RFC 8785 style)', hex, short: hex.slice(0, 12) };
 }
 
-export interface PackageResults { scope1: number; scope2: number; total: number; lines: { factorId: string; tco2e: number }[] }
+export interface PackageResults { scope1: number; scope2: number; total: number; lines: { factorId: string; tco2e: number }[]; scope2Market?: number }
 
 export interface VerificationPackage {
   schema: typeof PACKAGE_SCHEMA;
@@ -104,16 +111,24 @@ export interface VerificationPackage {
   fingerprint: Fingerprint;
 }
 
-const summarise = (r: EmissionResult): PackageResults => ({
-  scope1: r.scope1, scope2: r.scope2, total: r.total,
-  lines: r.lines.map((l) => ({ factorId: l.factorId, tco2e: l.tco2e })).sort((a, b) => (a.factorId < b.factorId ? -1 : 1)),
-});
+const summarise = (r: EmissionResult, spec?: CalculationSpec, factors?: EmissionFactor[]): PackageResults => {
+  const out: PackageResults = {
+    scope1: r.scope1, scope2: r.scope2, total: r.total,
+    lines: r.lines.map((l) => ({ factorId: l.factorId, tco2e: l.tco2e })).sort((a, b) => (a.factorId < b.factorId ? -1 : 1)),
+  };
+  const ins = spec ? specInstruments(spec) : undefined;
+  if (ins && factors) {
+    const byId = new Map(factors.map((f) => [f.id, f.tco2ePerUnit]));
+    out.scope2Market = computeMarketBased(r.lines, ins, { reportingYear: spec!.baseYear, factorValue: (id) => byId.get(id) ?? 0 }).scope2Market;
+  }
+  return out;
+};
 
 export async function buildVerificationPackage(opts: {
   spec: CalculationSpec; factors: EmissionFactor[]; createdAt: string;
   app: VerificationPackage['app']; company?: VerificationPackage['company'];
 }): Promise<VerificationPackage> {
-  const spec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs) };
+  const spec: CalculationSpec = { ...opts.spec, inputs: normaliseInputs(opts.spec.inputs), instruments: specInstruments(opts.spec) };
   const used = usedFactors(spec.inputs, opts.factors);
   const em = computeEmissions(spec.inputs, used);
   return {
@@ -123,7 +138,7 @@ export async function buildVerificationPackage(opts: {
     company: opts.company,
     calculation: spec,
     factors: used,
-    results: summarise(em),
+    results: summarise(em, spec, used),
     ledger: buildLedger(em.lines, used, { profile: spec.profile, gwp: spec.gwp }),
     fingerprint: await computeFingerprint(spec, used),
   };
@@ -181,7 +196,7 @@ export async function verifyPackage(
   const spec = p.calculation;
   let resultsReproduced = false;
   try {
-    resultsReproduced = sameResults(summarise(computeEmissions(spec.inputs, p.factors)), p.results);
+    resultsReproduced = sameResults(summarise(computeEmissions(spec.inputs, p.factors), spec, p.factors), p.results);
   } catch (e) { errors.push(`recompute: ${(e as Error).message}`); }
   let fingerprintIntact = false;
   try {
@@ -192,7 +207,7 @@ export async function verifyPackage(
     out.factorDiffs = diffFactors(p.factors, current.factors);
     const nowSpec = { ...spec, engineVersion: current.engineVersion, dataset: current.dataset };
     let results: PackageResults | null = null;
-    try { results = summarise(computeEmissions(spec.inputs, current.factors)); } catch (e) { errors.push(`current: ${(e as Error).message}`); }
+    try { results = summarise(computeEmissions(spec.inputs, current.factors), spec, current.factors); } catch (e) { errors.push(`current: ${(e as Error).message}`); }
     let fp = '';
     try { fp = (await computeFingerprint(nowSpec, current.factors)).hex; } catch { fp = ''; }
     out.current = {

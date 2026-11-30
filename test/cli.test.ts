@@ -56,3 +56,15 @@ test('cli verify: a package made by the engine verifies; exit code 1 when tamper
   writeFileSync(join(dir, 'bad.json'), JSON.stringify(pkg));
   assert.equal(run('verify', join(dir, 'bad.json')).status, 1);
 });
+
+test('cli calc: instrument register gives a market-based Scope 2 and energy in MWh; empty register keeps the code', async () => {
+  const input = JSON.parse(readFileSync(example, 'utf8'));
+  const a = await calc(input);
+  assert.equal(a.results.scope2MarketBased, a.results.scope2LocationBased);
+  assert.equal(a.energyMWh.fuels.total, 2638.056); // (210 000 Nm3 × 38.5 + 40 000 L × 35.3) MJ ÷ 3600
+  const b = await calc({ ...input, instruments: [{ type: 'rec', mwh: 1000, vintage: 2025, ref: 'REC-1', qualityConfirmed: true }] });
+  assert.equal(b.results.scope2MarketBased, 999.68);
+  assert.notEqual(b.fingerprint.hex, a.fingerprint.hex);
+  assert.equal((await calc({ ...input, instruments: [] })).fingerprint.hex, a.fingerprint.hex);
+  await assert.rejects(calc({ ...input, instruments: [{ type: 'offset', mwh: 1 } as any] }), /Unknown instrument type/);
+});

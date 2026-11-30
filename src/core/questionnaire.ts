@@ -1,5 +1,7 @@
 import type { EmissionLine, EmissionResult, SourceRef } from './types.ts';
 import { round } from './emissions.ts';
+import type { EnergyBreakdown } from './energy.ts';
+import type { MarketBasedResult } from './scope2.ts';
 
 export interface QuestionnaireField {
   /** Field id or reference as written in the source document. */
@@ -70,8 +72,14 @@ export interface FactsInput {
   /** Localised label of the consolidation approach, if the user chose one. */
   boundary?: string;
   emissions: EmissionResult;
-  /** Market-based Scope 2 entered by the user (this tool does not calculate it). */
-  scope2Market?: number;
+  /** Market-based Scope 2 calculated from the instrument register (GHG Protocol Scope 2 Guidance). */
+  market?: MarketBasedResult;
+  /** Plain-text disclosure of the market-based method (instrument types, fallback factor). */
+  marketMethod?: string;
+  /** Plain-text list of contractual instruments (type, MWh, vintage, id). */
+  instrumentsText?: string;
+  /** Energy breakdown in MWh (VSME B3 para 29). When absent, the legacy MWh-only totals are used. */
+  energy?: EnergyBreakdown;
   /** Revenue in the project currency (full units). */
   revenue?: number;
   /** Turnover in EUR, derived from a user-entered exchange rate. */
@@ -106,7 +114,8 @@ export function buildFacts(i: FactsInput): Facts {
   const c = (value: string | number | undefined | null): Fact | undefined => (value === undefined || value === null || value === '' ? undefined : { value, origin: 'calculated' });
   const u = (value: string | number | undefined | null): Fact | undefined => (value === undefined || value === null || value === '' ? undefined : { value, origin: 'user' });
   const em = i.emissions;
-  const energy = energyTotals(em.lines);
+  const legacy = energyTotals(em.lines);
+  const e = i.energy;
   const facts: Facts = {
     'company.name': u(i.companyName),
     period: c(i.period ?? String(i.baseYear)),
@@ -114,13 +123,22 @@ export function buildFacts(i: FactsInput): Facts {
     boundary: u(i.boundary),
     scope1: c(em.scope1),
     scope2Location: c(em.scope2),
-    scope2Market: i.scope2Market !== undefined && Number.isFinite(i.scope2Market) ? u(i.scope2Market) : undefined,
+    scope2Market: i.market ? c(i.market.scope2Market) : undefined,
     total: c(em.total),
+    totalMarket: i.market ? c(round(em.scope1 + i.market.scope2Market)) : undefined,
+    'scope2.marketMethod': c(i.marketMethod),
+    'scope2.instruments': c(i.instrumentsText),
     intensityRevenue: i.revenue && i.revenue > 0 ? c(round(em.total / (i.revenue / 1e6), 4)) : undefined,
     intensityEUR: i.turnoverEur && i.turnoverEur > 0 ? c(Number((em.total / i.turnoverEur).toPrecision(4))) : undefined,
-    'energy.electricityMWh': c(energy.electricityMWh),
-    'energy.fuelsMWh': c(energy.fuelsMWh),
-    'energy.totalMWh': c(energy.totalMWh),
+    'energy.electricityMWh': c(e ? e.electricity.total : legacy.electricityMWh),
+    'energy.fuelsMWh': c(e ? e.fuels.total : legacy.fuelsMWh),
+    'energy.totalMWh': c(e ? e.total.total : legacy.totalMWh),
+    'energy.electricity.renewable': c(e?.electricity.renewable),
+    'energy.electricity.nonRenewable': c(e?.electricity.nonRenewable),
+    'energy.fuels.renewable': c(e?.fuels.renewable),
+    'energy.fuels.nonRenewable': c(e?.fuels.nonRenewable),
+    'energy.renewable': c(e?.total.renewable),
+    'energy.nonRenewable': c(e?.total.nonRenewable),
     'target.text': i.target ? c(i.target.text) : undefined,
     'target.emissions': i.target ? c(i.target.emissions) : undefined,
     factorBasis: c(i.factorBasis),

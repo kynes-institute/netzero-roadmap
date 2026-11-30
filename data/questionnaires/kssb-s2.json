@@ -10,16 +10,93 @@
     "version": "2026-02-26 의결"
   },
   "fields": [
-    { "id": "29⑴㈎①", "name": "스코프 1 온실가스 배출량", "nameEn": "Scope 1 GHG emissions", "ref": "문단 29⑴㈎①, B19~B22", "unit": "tCO2e", "key": "scope1" },
-    { "id": "29⑴㈎② / 29⑴㈓", "name": "스코프 2 온실가스 배출량 (지역기반)", "nameEn": "Scope 2 GHG emissions (location-based)", "ref": "문단 29⑴㈎②, 29⑴㈓, B30", "unit": "tCO2e", "key": "scope2Location" },
-    { "id": "29⑴㈓ 계약 상품", "name": "스코프 2 계약 상품 관련 정보 (시장 기반 배출량 등)", "nameEn": "Contractual instruments information for Scope 2 (e.g. market-based emissions)", "ref": "문단 29⑴㈓, B30~B31", "unit": "tCO2e", "key": "scope2Market", "note": "재생에너지 인증서·녹색프리미엄·PPA 등 계약 상품 내역은 이 도구가 산정하지 않습니다. 사용자가 시장 기반 배출량을 입력한 경우에만 그 값을 표시합니다.", "noteEn": "Contractual instruments (RECs, green premiums, PPAs) are not calculated by this tool; a market-based value is shown only when the user enters it." },
-    { "id": "29⑴㈎③", "name": "스코프 3 온실가스 배출량", "nameEn": "Scope 3 GHG emissions", "ref": "문단 29⑴㈎③, 29⑴㈔", "unit": "tCO2e" },
-    { "id": "29⑴㈏", "name": "측정 방법 (GHG 프로토콜(2004) 또는 관할 당국 요구 방법)", "nameEn": "Measurement method (GHG Protocol 2004 or a method required by a jurisdictional authority)", "ref": "문단 29⑴㈏, B23~B25", "key": "factorBasis" },
-    { "id": "29⑴㈐① / B27", "name": "측정접근법, 투입변수 및 가정 (조직경계 접근법 포함)", "nameEn": "Measurement approach, inputs and assumptions (incl. consolidation approach)", "ref": "문단 29⑴㈐①, B26⑴, B27", "key": "method" },
-    { "id": "29⑴㈐②", "name": "측정접근법·투입변수·가정을 선택한 이유", "nameEn": "Reasons for the chosen approach, inputs and assumptions", "ref": "문단 29⑴㈐②" },
-    { "id": "29⑴㈐③", "name": "보고기간 중 변경 사항과 그 이유", "nameEn": "Changes during the reporting period and the reasons", "ref": "문단 29⑴㈐③" },
-    { "id": "B26⑶ / B29", "name": "사용한 배출계수", "nameEn": "Emission factors used", "ref": "문단 B26⑶, B29", "key": "factorsUsed" },
-    { "id": "29⑴㈑", "name": "연결실체와 기타 피투자자 구분 배출량", "nameEn": "Disaggregation: consolidated group vs other investees", "ref": "문단 29⑴㈑" },
-    { "id": "—", "name": "재현 확인 코드 (SHA-256 앞 12자리)", "nameEn": "Reproducibility code (first 12 hex of SHA-256)", "ref": "이 도구의 산정 근거표", "key": "fingerprint" }
+    {
+      "id": "29⑴㈎①",
+      "name": "스코프 1 온실가스 배출량",
+      "nameEn": "Scope 1 GHG emissions",
+      "ref": "문단 29⑴㈎①, B19~B22",
+      "unit": "tCO2e",
+      "key": "scope1"
+    },
+    {
+      "id": "29⑴㈎② / 29⑴㈓",
+      "name": "스코프 2 온실가스 배출량 (지역기반)",
+      "nameEn": "Scope 2 GHG emissions (location-based)",
+      "ref": "문단 29⑴㈎②, 29⑴㈓, B30",
+      "unit": "tCO2e",
+      "key": "scope2Location"
+    },
+    {
+      "id": "29⑴㈓ 계약 상품",
+      "name": "스코프 2 계약 상품 관련 정보 (종류, 전력량, 발행·공급 연도, 인증서·계약 번호)",
+      "nameEn": "Contractual instruments for Scope 2 (type, MWh, vintage, certificate or contract id)",
+      "ref": "문단 29⑴㈓, B30~B31",
+      "key": "scope2.instruments",
+      "note": "계약 수단 대장에 입력한 내역입니다. 계약 상품이 존재하고 이용자의 이해에 도움이 되는 경우에만 공시합니다(문단 B30).",
+      "noteEn": "From the instrument register. Disclosed only when instruments exist and the information helps users (para B30)."
+    },
+    {
+      "id": "B31 시장기반",
+      "name": "시장기반 스코프 2 온실가스 배출량 (선택 공시)",
+      "nameEn": "Market-based Scope 2 GHG emissions (optional disclosure)",
+      "ref": "문단 B31",
+      "unit": "tCO2e",
+      "key": "scope2Market",
+      "note": "GHG 프로토콜 Scope 2 지침(2015) 방식으로 산정합니다. 한국에는 공식 잔여 배출계수(residual mix)가 없어 계약 수단이 없는 전력에는 위치 기반 계수를 씁니다.",
+      "noteEn": "Calculated under the GHG Protocol Scope 2 Guidance (2015). Korea has no official residual mix, so electricity without instruments uses the location-based factor."
+    },
+    {
+      "id": "29⑴㈎③",
+      "name": "스코프 3 온실가스 배출량",
+      "nameEn": "Scope 3 GHG emissions",
+      "ref": "문단 29⑴㈎③, 29⑴㈔",
+      "unit": "tCO2e"
+    },
+    {
+      "id": "29⑴㈏",
+      "name": "측정 방법 (GHG 프로토콜(2004) 또는 관할 당국 요구 방법)",
+      "nameEn": "Measurement method (GHG Protocol 2004 or a method required by a jurisdictional authority)",
+      "ref": "문단 29⑴㈏, B23~B25",
+      "key": "factorBasis"
+    },
+    {
+      "id": "29⑴㈐① / B27",
+      "name": "측정접근법, 투입변수 및 가정 (조직경계 접근법 포함)",
+      "nameEn": "Measurement approach, inputs and assumptions (incl. consolidation approach)",
+      "ref": "문단 29⑴㈐①, B26⑴, B27",
+      "key": "method"
+    },
+    {
+      "id": "29⑴㈐②",
+      "name": "측정접근법·투입변수·가정을 선택한 이유",
+      "nameEn": "Reasons for the chosen approach, inputs and assumptions",
+      "ref": "문단 29⑴㈐②"
+    },
+    {
+      "id": "29⑴㈐③",
+      "name": "보고기간 중 변경 사항과 그 이유",
+      "nameEn": "Changes during the reporting period and the reasons",
+      "ref": "문단 29⑴㈐③"
+    },
+    {
+      "id": "B26⑶ / B29",
+      "name": "사용한 배출계수",
+      "nameEn": "Emission factors used",
+      "ref": "문단 B26⑶, B29",
+      "key": "factorsUsed"
+    },
+    {
+      "id": "29⑴㈑",
+      "name": "연결실체와 기타 피투자자 구분 배출량",
+      "nameEn": "Disaggregation: consolidated group vs other investees",
+      "ref": "문단 29⑴㈑"
+    },
+    {
+      "id": "—",
+      "name": "재현 확인 코드 (SHA-256 앞 12자리)",
+      "nameEn": "Reproducibility code (first 12 hex of SHA-256)",
+      "ref": "이 도구의 산정 근거표",
+      "key": "fingerprint"
+    }
   ]
 }

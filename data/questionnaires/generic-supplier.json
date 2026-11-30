@@ -6,25 +6,137 @@
   "sheetEn": "Supplier template",
   "_note": "특정 원청의 공식 양식이 아니라, 원청 질의서에 반복해서 나오는 항목을 GHG Protocol 용어로 정리한 이 프로젝트의 공통 양식입니다. 항목 정의는 아래 출처를 따릅니다.",
   "source": {
-    "title": "GHG Protocol Corporate Standard (revised edition) and GHG Protocol Scope 2 Guidance",
+    "title": "GHG Protocol Corporate Accounting and Reporting Standard (revised edition) and GHG Protocol Scope 2 Guidance",
     "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",
-    "version": "2004 revised edition; Scope 2 Guidance 2015"
+    "version": "2004 revised edition (chapter numbers checked against the PDF table of contents and chapter 9 lists, 2026-11-30); Scope 2 Guidance 2015"
   },
   "fields": [
-    { "id": "G01", "name": "회사명", "nameEn": "Company name", "ref": "—", "key": "company.name" },
-    { "id": "G02", "name": "보고기간", "nameEn": "Reporting period", "ref": "Corporate Standard ch. 5 (base year)", "key": "period" },
-    { "id": "G03", "name": "조직경계 설정 방법", "nameEn": "Organisational boundary approach", "ref": "Corporate Standard ch. 3", "key": "boundary" },
-    { "id": "G04", "name": "Scope 1 배출량", "nameEn": "Scope 1 emissions", "ref": "Corporate Standard ch. 4", "unit": "tCO2e", "key": "scope1" },
-    { "id": "G05", "name": "Scope 2 배출량 (위치 기반)", "nameEn": "Scope 2 emissions (location-based)", "ref": "Scope 2 Guidance ch. 7.1", "unit": "tCO2e", "key": "scope2Location" },
-    { "id": "G06", "name": "Scope 2 배출량 (시장 기반)", "nameEn": "Scope 2 emissions (market-based)", "ref": "Scope 2 Guidance ch. 7.1", "unit": "tCO2e", "key": "scope2Market" },
-    { "id": "G07", "name": "Scope 1·2 합계 (위치 기반)", "nameEn": "Scope 1·2 total (location-based)", "ref": "Corporate Standard ch. 9", "unit": "tCO2e", "key": "total" },
-    { "id": "G08", "name": "매출액 대비 배출 집약도", "nameEn": "Emissions intensity per revenue", "ref": "Corporate Standard ch. 9 (ratio indicators)", "unit": "tCO2e/백만 {currency}", "unitEn": "tCO2e per million {currency}", "key": "intensityRevenue" },
-    { "id": "G09", "name": "기준연도", "nameEn": "Base year", "ref": "Corporate Standard ch. 5", "key": "baseYear" },
-    { "id": "G10", "name": "감축목표", "nameEn": "Reduction target", "ref": "Corporate Standard ch. 11", "key": "target.text" },
-    { "id": "G11", "name": "목표연도 배출량", "nameEn": "Target-year emissions", "ref": "Corporate Standard ch. 11", "unit": "tCO2e", "key": "target.emissions" },
-    { "id": "G12", "name": "배출계수 기준", "nameEn": "Emission factor basis", "ref": "Corporate Standard ch. 9 (emission factors used)", "key": "factorBasis" },
-    { "id": "G13", "name": "지구온난화지수(GWP) 기준", "nameEn": "GWP basis", "ref": "Corporate Standard ch. 9", "key": "gwp" },
-    { "id": "G14", "name": "재현 확인 코드 (SHA-256 앞 12자리)", "nameEn": "Reproducibility code (first 12 hex of SHA-256)", "ref": "Corporate Standard ch. 1 (transparency)", "key": "fingerprint" },
-    { "id": "G15", "name": "산정 도구", "nameEn": "Calculation tool", "ref": "—", "key": "tool" }
+    {
+      "id": "G01",
+      "name": "회사명",
+      "nameEn": "Company name",
+      "ref": "—",
+      "key": "company.name"
+    },
+    {
+      "id": "G02",
+      "name": "보고기간",
+      "nameEn": "Reporting period",
+      "ref": "Corporate Standard ch. 9 (required information: reporting period covered)",
+      "key": "period"
+    },
+    {
+      "id": "G03",
+      "name": "조직경계 설정 방법",
+      "nameEn": "Organisational boundary approach",
+      "ref": "Corporate Standard ch. 3; ch. 9 (required information: consolidation approach)",
+      "key": "boundary"
+    },
+    {
+      "id": "G04",
+      "name": "Scope 1 배출량",
+      "nameEn": "Scope 1 emissions",
+      "ref": "Corporate Standard ch. 4 (scope 1); ch. 9 (emissions data separately for each scope)",
+      "unit": "tCO2e",
+      "key": "scope1"
+    },
+    {
+      "id": "G05",
+      "name": "Scope 2 배출량 (위치 기반)",
+      "nameEn": "Scope 2 emissions (location-based)",
+      "ref": "Scope 2 Guidance section 7.1 (dual reporting, location-based)",
+      "unit": "tCO2e",
+      "key": "scope2Location"
+    },
+    {
+      "id": "G06",
+      "name": "Scope 2 배출량 (시장 기반)",
+      "nameEn": "Scope 2 emissions (market-based)",
+      "ref": "Scope 2 Guidance section 7.1, Table 7.1 (market-based, Scope 2 Quality Criteria)",
+      "unit": "tCO2e",
+      "key": "scope2Market"
+    },
+    {
+      "id": "G07",
+      "name": "Scope 1·2 합계 (위치 기반)",
+      "nameEn": "Scope 1·2 total (location-based)",
+      "ref": "Corporate Standard ch. 9 (total scope 1 and 2 emissions)",
+      "unit": "tCO2e",
+      "key": "total"
+    },
+    {
+      "id": "G07m",
+      "name": "Scope 1·2 합계 (시장 기반)",
+      "nameEn": "Scope 1·2 total (market-based)",
+      "ref": "Scope 2 Guidance section 7.1 (inventory totals for each Scope 2 method)",
+      "unit": "tCO2e",
+      "key": "totalMarket"
+    },
+    {
+      "id": "G06a",
+      "name": "시장 기반 산정 방법과 계약 수단",
+      "nameEn": "Market-based method and contractual instruments",
+      "ref": "Scope 2 Guidance section 7.1 (methodology disclosure; residual mix absence)",
+      "key": "scope2.marketMethod"
+    },
+    {
+      "id": "G08",
+      "name": "매출액 대비 배출 집약도",
+      "nameEn": "Emissions intensity per revenue",
+      "ref": "Corporate Standard ch. 9 (optional information: ratio performance indicators)",
+      "unit": "tCO2e/백만 {currency}",
+      "unitEn": "tCO2e per million {currency}",
+      "key": "intensityRevenue"
+    },
+    {
+      "id": "G09",
+      "name": "기준연도",
+      "nameEn": "Base year",
+      "ref": "Corporate Standard ch. 5; ch. 9 (required information: base year)",
+      "key": "baseYear"
+    },
+    {
+      "id": "G10",
+      "name": "감축목표",
+      "nameEn": "Reduction target",
+      "ref": "Corporate Standard ch. 11 (setting GHG targets)",
+      "key": "target.text"
+    },
+    {
+      "id": "G11",
+      "name": "목표연도 배출량",
+      "nameEn": "Target-year emissions",
+      "ref": "Corporate Standard ch. 11",
+      "unit": "tCO2e",
+      "key": "target.emissions"
+    },
+    {
+      "id": "G12",
+      "name": "배출계수 기준",
+      "nameEn": "Emission factor basis",
+      "ref": "Corporate Standard ch. 9 (required information: methodologies used, reference to calculation tools)",
+      "key": "factorBasis"
+    },
+    {
+      "id": "G13",
+      "name": "지구온난화지수(GWP) 기준",
+      "nameEn": "GWP basis",
+      "ref": "Corporate Standard ch. 6 (conversion to CO2 equivalent by GWP); ch. 9 (emissions in tonnes of CO2 equivalent); Glossary (GWP)",
+      "key": "gwp"
+    },
+    {
+      "id": "G14",
+      "name": "재현 확인 코드 (SHA-256 앞 12자리)",
+      "nameEn": "Reproducibility code (first 12 hex of SHA-256)",
+      "ref": "Corporate Standard ch. 1 (transparency principle)",
+      "key": "fingerprint"
+    },
+    {
+      "id": "G15",
+      "name": "산정 도구",
+      "nameEn": "Calculation tool",
+      "ref": "—",
+      "key": "tool"
+    }
   ]
 }

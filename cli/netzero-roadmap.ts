@@ -4,8 +4,8 @@
 //   node cli/netzero-roadmap.ts verify <package.json>  → recompute a verification package and compare
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { computeEmissions, buildLedger, computeFingerprint, usedFactors, normaliseInputs, verifyPackage } from '../src/core/index.ts';
-import type { CalculationSpec, EmissionFactor } from '../src/core/index.ts';
+import { computeEmissions, buildLedger, computeFingerprint, usedFactors, normaliseInputs, verifyPackage, computeMarketBased, normaliseInstruments, energyBreakdown, INSTRUMENT_TYPES } from '../src/core/index.ts';
+import type { CalculationSpec, EmissionFactor, Instrument, EnergyContentData } from '../src/core/index.ts';
 
 const root = new URL('../', import.meta.url);
 const readJson = (rel: string | URL) => JSON.parse(readFileSync(typeof rel === 'string' ? new URL(rel, root) : rel, 'utf8'));
@@ -20,7 +20,7 @@ function loadCountry(id: string) {
   return { country, factors };
 }
 
-export interface CalcInput { country: string; profile?: string; baseYear: number; activity: { factorId: string; amount: number }[] }
+export interface CalcInput { country: string; profile?: string; baseYear: number; activity: { factorId: string; amount: number }[]; instruments?: Instrument[] }
 
 export async function calc(input: CalcInput) {
   if (!input || !Array.isArray(input.activity) || !Number.isInteger(input.baseYear)) throw new Error('Input needs "country", "baseYear" (integer) and "activity" ([{ factorId, amount }] in factor units)');
@@ -29,14 +29,24 @@ export async function calc(input: CalcInput) {
   const profile = data.profiles[profileId];
   if (!profile) throw new Error(`Unknown profile "${profileId}" for ${country.id}. Available: ${Object.keys(data.profiles).join(', ')}`);
   const factors: EmissionFactor[] = profile.factors;
-  const spec: CalculationSpec = { engineVersion: VERSION, country: country.id, profile: profileId, gwp: profile.gwp ?? '', dataset: { id: data.dataset, version: data.version }, baseYear: input.baseYear, inputs: normaliseInputs(input.activity) };
+  for (const i of input.instruments ?? []) if (!INSTRUMENT_TYPES.includes(i?.type)) throw new Error(`Unknown instrument type "${i?.type}". Available: ${INSTRUMENT_TYPES.join(', ')}`);
+  const instruments = input.instruments?.length ? normaliseInstruments(input.instruments) : undefined;
+  const spec: CalculationSpec = { engineVersion: VERSION, country: country.id, profile: profileId, gwp: profile.gwp ?? '', dataset: { id: data.dataset, version: data.version }, baseYear: input.baseYear, inputs: normaliseInputs(input.activity), instruments };
   const em = computeEmissions(spec.inputs, factors);
+  const market = computeMarketBased(em.lines, instruments ?? [], { reportingYear: spec.baseYear, factorValue: (id) => factors.find((f) => f.id === id)?.tco2ePerUnit ?? 0 });
+  const energy = energyBreakdown(em.lines, readJson('data/energy-content.json') as EnergyContentData, country.id, { onsiteRenewableMWh: market.onsiteRenewableMWh, purchasedRenewableMWh: market.claimedMWh });
   const used = usedFactors(spec.inputs, factors);
   return {
     schema: 'kynes-netzero-calc/1',
-    note: 'Scope 1 and location-based Scope 2 from official, versioned emission factors. Quote these numbers with the reproducibility code; do not estimate factors.',
+    note: 'Scope 1 and Scope 2 (location-based and market-based) from official, versioned emission factors. Quote these numbers with the reproducibility code; do not estimate factors.',
     calculation: spec,
-    results: { scope1: em.scope1, scope2LocationBased: em.scope2, total: em.total, unit: 'tCO2e' },
+    results: { scope1: em.scope1, scope2LocationBased: em.scope2, total: em.total, scope2MarketBased: market.scope2Market, totalMarketBased: Math.round((em.scope1 + market.scope2Market) * 1000) / 1000, unit: 'tCO2e' },
+    scope2Market: {
+      method: 'GHG Protocol Scope 2 Guidance (2015): instruments counted only when quality criteria are confirmed, at 0 tCO2e/MWh; uncovered electricity at the location-based factor because no residual mix is in the dataset (possible double counting, section 7.1).',
+      gridMWh: market.gridMWh, claimedMWh: market.claimedMWh, onsiteRenewableMWh: market.onsiteRenewableMWh, residualFactorBasis: market.residualFactorBasis,
+      instruments: market.instruments, ledger: market.ledger,
+    },
+    energyMWh: energy,
     ledger: buildLedger(em.lines, factors, { profile: profileId, gwp: spec.gwp }),
     factorsUsed: used.map((f) => ({ id: f.id, label: f.labelEn ?? f.label, unit: f.unit, tco2ePerUnit: f.tco2ePerUnit, status: f.status, source: f.source })),
     warnings: em.warnings.map((id) => `Factor ${id} is not fully verified (see its status).`),
