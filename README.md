@@ -21,7 +21,11 @@ Large companies now ask their suppliers for emissions data and science-based tar
 - **SBTi SME targets**: the near-term 2030 options (50% / 46% / 42% by base year) and the 2050 net-zero pathway (≥90%)
 - **Measures and payback**: plan measures by year; a helper converts energy savings and your tariffs into tCO2e and money saved
 - **Cumulative cash flow** with an optional subsidy rate
-- **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, JSON work file
+- **Calculation ledger**: every line shows activity × factor = emissions, with the factor's source, version, GWP basis and status
+- **Reproducibility code**: SHA-256 of the canonical inputs, factors used, dataset and engine version, printed on the report; a **verification package** (JSON) can be re-opened to recalculate and compare
+- **Questionnaire exports**: one set of inputs fills a generic supplier template, EFRAG VSME B3, KSSB No. 2 GHG metrics and CDP SME climate fields; fields the tool does not compute are marked "not calculated"
+- **SBTi SME pre-check** against the SME FAQs v6.2 and Target Validation Checklist v4.1 (met / not met / to check, with clause references)
+- **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, calculation-basis CSV, verification package, JSON work file
 - **Korean and English** interface; works offline once loaded
 
 ## Countries and data
@@ -35,6 +39,14 @@ Large companies now ask their suppliers for emissions data and science-based tar
 Every factor carries its source URL, version and a status: **verified** (read from the primary source), **partial** (e.g. CO2 only) or **derived** (combined by this project from official components). The UI and the report show the status next to each number. **No unsourced defaults** are shipped — measure costs and savings are entered by the user.
 
 **Want your country?** A country pack is two JSON files. See [Add a country](docs/add-a-country.md) — it is the best first contribution.
+
+## Why not just ask an AI?
+
+AI assistants are good at explaining standards and drafting text, but published benchmarks show unaided models getting emission factors wrong about half the time and giving different answers to identical prompts. Customers, verifiers and disclosure standards (GHG Protocol, IFRS S2, KSSB No. 2, ISSA 5000) ask for numbers that are traceable and reproducible. Use an AI for wording; take the numbers from a sourced, deterministic tool. Details and sources: [docs/why-not-just-ask-an-ai.md](docs/why-not-just-ask-an-ai.md).
+
+## Command line (for scripts and AI agents)
+
+`npm run calc -- examples/calc-input.kr.json` prints results, the calculation ledger and the reproducibility code as JSON, offline. An AI agent can call it to fetch sourced numbers instead of estimating factors. `npm run verify-package -- <package.json>` recalculates a verification package. See [docs/cli.md](docs/cli.md).
 
 ## Privacy by design
 
@@ -68,7 +80,7 @@ const path = buildMilestonePathway(2024, em.total, [{ year: 2030, emissions: nea
 
 ## Limitations
 
-Scope 1·2, location-based. No Scope 3 or market-based Scope 2 yet. Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change (Corporate Net-Zero Standard v2.0 from 2028); the rule file records its source and marks unconfirmed base years.
+Scope 1·2, location-based. No Scope 3; market-based Scope 2 is only passed through when the user enters it. Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change (Corporate Net-Zero Standard v2.0 from 2028); the rule file records its source and marks unconfirmed base years.
 
 ## Roadmap
 

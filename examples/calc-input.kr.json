@@ -1,0 +1,11 @@
+{
+  "country": "KR",
+  "profile": "kr-ets4-sar",
+  "baseYear": 2025,
+  "activity": [
+    { "factorId": "electricity", "amount": 3200 },
+    { "factorId": "city-gas", "amount": 210 },
+    { "factorId": "diesel-mobile", "amount": 40 },
+    { "factorId": "refrigerant-r-410a", "amount": 14.5 }
+  ]
+}

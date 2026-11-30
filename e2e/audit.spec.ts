@@ -182,3 +182,10 @@ for (const [name, step] of [['company', 1], ['target with pre-check', 4], ['repo
     expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
+
+test('third-party reproduction: the offline CLI gives the same reproducibility code as the browser', async ({ page }) => {
+  const { execFileSync } = await import('node:child_process');
+  const out = JSON.parse(execFileSync(process.execPath, ['cli/netzero-roadmap.ts', 'calc', 'examples/calc-input.kr.json'], { encoding: 'utf8' }));
+  await sampleReport(page);
+  await expect(page.locator('.report__cover code[data-fp]')).toHaveText(out.fingerprint.short);
+});

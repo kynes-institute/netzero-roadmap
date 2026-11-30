@@ -1,0 +1,37 @@
+# Command-line use
+
+The CLI runs the same engine and data as the web app, offline. It reads only this repository's data files and the input file you give it.
+
+```bash
+npm run calc -- examples/calc-input.kr.json          # or: node cli/netzero-roadmap.ts calc <input.json>
+npm run verify-package -- my-verification-package.json
+```
+
+Node 22.18 or later is needed (TypeScript type stripping).
+
+## Input
+
+```json
+{
+  "country": "KR",
+  "profile": "kr-ets4-sar",
+  "baseYear": 2025,
+  "activity": [
+    { "factorId": "electricity", "amount": 3200 },
+    { "factorId": "city-gas", "amount": 210 }
+  ]
+}
+```
+
+- `country`: `KR`, `UK` or `US`. `profile` is optional (the country's default factor set is used).
+- `amount` is in the **factor unit** (MWh, 천Nm3, kL, kg …), not the bill unit. Factor ids and units are in `data/factors.*.json`.
+
+## Output
+
+JSON with `results` (Scope 1, location-based Scope 2, total in tCO2e), `ledger` (one row per source: quantity, factor, source URL and version, GWP basis, formula), `factorsUsed`, `warnings` and `fingerprint` (SHA-256 over the canonical inputs, factors used, dataset and engine version). The same input always gives byte-identical output, and the fingerprint equals the reproducibility code shown in the web app for the same inputs.
+
+`verify` exits with 0 when a verification package reproduces its stated results and code, and 1 otherwise; it also lists factor differences against the current dataset.
+
+## Use from an AI agent
+
+An AI assistant should not estimate emission factors. Give it this command as a tool: it passes activity data in, receives sourced numbers and the ledger back, and quotes them together with the reproducibility code. The assistant can then write the narrative around numbers that a third party can reproduce. Nothing is sent over the network by the CLI; whether the agent itself sends the output elsewhere depends on the agent you use.
