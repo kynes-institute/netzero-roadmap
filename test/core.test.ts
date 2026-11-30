@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeEmissions, computeTarget, buildPathway, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, buildPathway, buildMilestonePathway, firstMeasureYear, invalidMeasureStartYears, checkMeasureStartYears, clampMeasureStartYears, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from '../src/core/index.ts';
 import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
 
 const F = JSON.parse(readFileSync(new URL('../data/factors.kr.json', import.meta.url), 'utf8'));
@@ -77,6 +77,26 @@ test('finance: payback with and without subsidy; no saving → null', () => {
   assert.throws(() => simplePayback(100, 50, 120), /between 0 and 100/);
   assert.throws(() => simplePayback(100, 50, -5), /between 0 and 100/);
   assert.throws(() => cashflow(measures, 2026, 2030, 101), /between 0 and 100/);
+});
+
+test('measures: start year must be after the base year; pathway rejects earlier starts; clamp moves them to base year + 1', () => {
+  assert.equal(firstMeasureYear(2025), 2026);
+  const ms: Measure[] = [
+    { id: 'a', name: 'A', startYear: 2025, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+    { id: 'b', name: 'B', startYear: 2026, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+    { id: 'c', name: 'C', startYear: 2020.5, reductionT: 1, capex: 0, annualSaving: 0, origin: 'user' },
+  ];
+  assert.deepEqual(invalidMeasureStartYears(2025, ms).map((m) => m.id), ['a', 'c']);
+  assert.throws(() => checkMeasureStartYears(2025, ms), /must be 2026 or later \(after the base year 2025\): A \(2025\), C \(2020\.5\)/);
+  assert.doesNotThrow(() => checkMeasureStartYears(2025, [ms[1]]));
+  assert.throws(() => buildMilestonePathway(2025, 1000, [{ year: 2030, emissions: 580 }], ms), /must be 2026 or later/);
+  const { measures: fixed, adjusted } = clampMeasureStartYears(2025, ms);
+  assert.deepEqual(fixed.map((m) => m.startYear), [2026, 2026, 2026]);
+  assert.deepEqual(adjusted.map((m) => m.id), ['a', 'c']);
+  assert.equal(ms[0].startYear, 2025, 'input is not mutated');
+  const same = clampMeasureStartYears(2025, [ms[1]]);
+  assert.equal(same.adjusted.length, 0);
+  assert.equal(buildMilestonePathway(2025, 1000, [{ year: 2030, emissions: 580 }], fixed).totalMeasureReductionT, 3);
 });
 
 test('finance: a measure started in or before the base year keeps its investment in the cash flow', () => {

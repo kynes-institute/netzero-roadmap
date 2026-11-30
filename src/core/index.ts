@@ -1,7 +1,7 @@
 export * from './types.ts';
 export { computeEmissions, round } from './emissions.ts';
 export { computeTarget, targetYearsFor } from './target.ts';
-export { buildPathway, buildMilestonePathway, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from './pathway.ts';
+export { buildPathway, buildMilestonePathway, firstMeasureYear, invalidMeasureStartYears, checkMeasureStartYears, clampMeasureStartYears, simplePayback, cashflow, cashflowStartYear, breakEvenYear } from './pathway.ts';
 export type { Milestone } from './pathway.ts';
 export { estimateFromEnergy } from './measures.ts';
 export type { EnergyChange, UnitPrices, MeasureEstimate } from './measures.ts';

@@ -3,6 +3,30 @@ import { round } from './emissions.ts';
 
 export interface Milestone { year: number; emissions: number }
 
+/** First year in which a measure may start: the year after the base year (the base year is the reference inventory). */
+export const firstMeasureYear = (baseYear: number): number => baseYear + 1;
+
+/** Measures whose start year is not a whole year after the base year. */
+export function invalidMeasureStartYears<M extends Pick<Measure, 'startYear'>>(baseYear: number, measures: M[]): M[] {
+  return measures.filter((m) => !Number.isInteger(m.startYear) || m.startYear < firstMeasureYear(baseYear));
+}
+
+/** Throws when a measure starts in or before the base year, naming each such measure. */
+export function checkMeasureStartYears(baseYear: number, measures: Pick<Measure, 'startYear' | 'name'>[]): void {
+  const bad = invalidMeasureStartYears(baseYear, measures);
+  if (bad.length) throw new Error(`Measure start year must be ${firstMeasureYear(baseYear)} or later (after the base year ${baseYear}): ${bad.map((m) => `${m.name} (${m.startYear})`).join(', ')}`);
+}
+
+/**
+ * Moves start years before the first allowed year (or not whole years) to the first allowed year.
+ * Returns the corrected list and the original entries that were changed, for a message to the user.
+ */
+export function clampMeasureStartYears<M extends Pick<Measure, 'startYear'>>(baseYear: number, measures: M[]): { measures: M[]; adjusted: M[] } {
+  const adjusted = invalidMeasureStartYears(baseYear, measures);
+  if (!adjusted.length) return { measures, adjusted };
+  return { measures: measures.map((m) => (adjusted.includes(m) ? { ...m, startYear: firstMeasureYear(baseYear) } : m)), adjusted };
+}
+
 /**
  * Year-by-year pathway through one or more milestones.
  * The target path is piecewise linear from the base year through each milestone.
@@ -20,6 +44,7 @@ export function buildMilestonePathway(
   const ms = [...milestones].sort((a, b) => a.year - b.year);
   if (!ms.length) throw new Error('At least one milestone is required');
   if (ms[0].year <= baseYear) throw new Error('Milestones must be after the base year');
+  checkMeasureStartYears(baseYear, measures);
   const knots = [{ year: baseYear, emissions: baseEmissions }, ...ms];
   const targetAt = (year: number) => {
     for (let i = 1; i < knots.length; i++) {

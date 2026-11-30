@@ -1,5 +1,5 @@
 import './styles.css';
-import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, cashflow, cashflowStartYear, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE, tnfdQuestionnaire } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, targetYearsFor, buildMilestonePathway, firstMeasureYear, clampMeasureStartYears, cashflow, cashflowStartYear, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme, computeMarketBased, energyBreakdown, plainNumber, INSTRUMENT_TYPES, computeScope3, buildScope3Factors, allScopesNetZero, SCOPE3_CATEGORY_NUMBERS, RELEVANCE, tnfdQuestionnaire } from '../src/core/index.ts';
 import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult, Instrument, InstrumentType, EnergyContentData, Scope3Data, Scope3Factor, Scope3Input, Relevance, GhgInput } from '../src/core/index.ts';
 import tnfdMetrics from '../data/nature/tnfd-core-metrics.json' with { type: 'json' };
 import scope3Data from '../data/scope3.json' with { type: 'json' };
@@ -92,6 +92,17 @@ const arrOr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 const numRecord = (v: unknown, min = -Infinity): Record<string, number> => Object.fromEntries(Object.entries(objOr(v)).filter(([, x]) => numOpt(x) !== undefined && (x as number) >= min));
 
 /**
+ * Measures whose start year was moved to the year after the base year (older work files, a base-year change or an
+ * earlier year typed in). Shown on the measures step until the next change to the measure list.
+ */
+let startNotice: { year: number; names: string[] } | null = null;
+function clampStarts<M extends UIMeasure>(baseYear: number, ms: M[]): M[] {
+  const { measures, adjusted } = clampMeasureStartYears(baseYear, ms);
+  if (adjusted.length) startNotice = { year: firstMeasureYear(baseYear), names: [...(startNotice?.year === firstMeasureYear(baseYear) ? startNotice.names : []), ...adjusted.map((m) => m.name)] };
+  return measures;
+}
+
+/**
  * Work files come from outside (e.g. a supplier sends one). Every field is coerced to the type the screens expect,
  * so that no value from a file reaches the page as markup; unknown fields are dropped.
  */
@@ -125,10 +136,11 @@ function sanitiseState(x: any): State {
     }),
     ...(intOpt(x.targetYear) !== undefined ? { targetYear: x.targetYear } : {}),
     activity: numRecord(x.activity, 0),
-    measures: arrOr(x.measures).map((m, k) => {
+    // Measures start after the base year (owner decision, round 11); older files with earlier starts are moved to base year + 1.
+    measures: clampStarts(baseYear, arrOr(x.measures).map((m, k) => {
       const o = objOr(m);
       return { id: `m${k}`, name: strOr(o.name), startYear: intOpt(o.startYear) ?? baseYear + 1, reductionT: numOr(o.reductionT, 0), capex: numOr(o.capex, 0), saving: numOr(o.saving, 0), ...(o.scope === '3' ? { scope: '3' as const } : {}) };
-    }),
+    })),
     subsidyPct: Math.min(100, Math.max(0, numOr(x.subsidyPct, 0))),
     growthPct: numOr(x.growthPct, 0),
     longTerm: x.longTerm === true,
@@ -618,14 +630,16 @@ function viewMeasures(): string {
   const mu = moneyUnit();
   const rows = S.measures.map((m, i) => { const pb = simplePayback(m.capex, m.saving), pb2 = simplePayback(m.capex, m.saving, S.subsidyPct);
     return `<tr><td><input class="txt-input" data-m="${i}" data-k="name" value="${esc(m.name)}" aria-label="${T.ms.col.name}"><span class="badge badge--user">${T.ms.user}</span></td>
-      <td class="r"><input type="number" class="num-input sm" data-m="${i}" data-k="startYear" value="${m.startYear}" aria-label="${T.ms.col.start}"></td>
+      <td class="r"><input type="number" class="num-input sm" data-m="${i}" data-k="startYear" value="${m.startYear}" min="${firstMeasureYear(S.company.baseYear)}" step="1" aria-label="${T.ms.col.start}" aria-describedby="ms-start-rule"></td>
       <td class="r"><input type="number" class="num-input sm" data-m="${i}" data-k="reductionT" value="${m.reductionT}" aria-label="${T.ms.col.red}"></td>
       <td class="r"><input type="number" class="num-input" data-m="${i}" data-k="capex" value="${m.capex}" aria-label="${esc(T.ms.col.capex(mu))}"></td>
       <td class="r"><input type="number" class="num-input" data-m="${i}" data-k="saving" value="${m.saving}" aria-label="${esc(T.ms.col.saving(mu))}"></td>
       <td><select data-m="${i}" data-k="scope" aria-label="${T.s3.measureScope}">${(['1-2', '3'] as const).map((v) => `<option value="${v}" ${(m.scope ?? '1-2') === v ? 'selected' : ''}>${T.s3.scopeOpt[v]}</option>`).join('')}</select></td>
       <td class="r tab">${pb === null ? '–' : n(pb, 1)}</td><td class="r tab strong">${pb2 === null ? '–' : n(pb2, 1)}</td>
       <td><button class="icon-btn" data-del="${i}" aria-label="${T.ms.del}">${T.ms.del}</button></td></tr>`; }).join('');
-  return `${head()}<p class="hint">${T.ms.hint}</p>
+  const fy = firstMeasureYear(S.company.baseYear);
+  return `${head()}<p class="hint">${T.ms.hint}</p><p class="hint" id="ms-start-rule">${T.ms.startRule(fy, S.company.baseYear)}</p>
+  ${startNotice ? `<p class="notice" role="status" id="ms-start-note">${esc(T.ms.startAdjusted(startNotice.year, startNotice.names.map((x) => x || T.ms.newName).join(', ')))}</p>` : ''}
   <div class="form form--inline"><label>${T.ms.subsidy}<input type="number" min="0" max="100" data-bind="subsidyPct" value="${S.subsidyPct}"></label>
   <label>${T.ms.addTpl}<select data-act-add><option value="">${T.ms.choose}</option>${tpl.map((t) => { const nm = loc(t, 'name'); return `<option value="${esc(nm)}">${esc(loc(t, 'category'))} · ${esc(nm)}</option>`; }).join('')}</select></label><button class="btn" data-act="add-blank">${T.ms.addBlank}</button></div>
   <div class="table-wrap"><table class="table"><thead><tr><th>${T.ms.col.name}</th><th class="r">${T.ms.col.start}</th><th class="r">${T.ms.col.red}</th><th class="r">${esc(T.ms.col.capex(mu))}</th><th class="r">${esc(T.ms.col.saving(mu))}</th><th>${T.s3.measureScope}</th><th class="r">${T.ms.col.pb}</th><th class="r">${T.ms.col.pbSub(S.subsidyPct)}</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="9" class="empty">${T.ms.empty}</td></tr>`}</tbody></table></div>
@@ -869,6 +883,7 @@ function setPath(path: string, raw: string) {
   else if (path === 'company.boundary') { if (raw) S.company.boundary = raw; else delete S.company.boundary; }
   else if (['company.employees', 'company.revenue', 'company.assets', 'company.eurRate'].includes(path)) { const k = path.split('.')[1] as 'employees'; const v = Number(raw); if (raw === '' || !Number.isFinite(v) || v < 0) delete S.company[k]; else S.company[k] = v; }
   else if (path.startsWith('sbti.')) { S.sbti = { ...(S.sbti ?? {}), [path.slice(5)]: raw }; }
+  else if (path === 'company.baseYear') { S.company.baseYear = num(raw); startNotice = null; S.measures = clampStarts(S.company.baseYear, S.measures); }
   else if (path.startsWith('company.')) { const k = path.split('.')[1] as keyof State['company']; (S.company as any)[k] = k === 'name' || k === 'sector' ? raw : num(raw); }
 }
 
@@ -905,7 +920,7 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.jump && t.dataset.anchor) { S.step = +t.dataset.jump; save(); render(); document.getElementById(t.dataset.anchor)?.scrollIntoView({ block: 'start' }); return; }
   else if (t.dataset.go) S.step = +t.dataset.go;
   else if (t.dataset.goRel) S.step = Math.min(T.steps.length - 1, Math.max(1, S.step + +t.dataset.goRel));
-  else if (t.dataset.del) S.measures.splice(+t.dataset.del, 1);
+  else if (t.dataset.del) { S.measures.splice(+t.dataset.del, 1); startNotice = null; }
   else return;
   save(); render(); window.scrollTo({ top: 0 });
 });
@@ -924,7 +939,11 @@ document.addEventListener('change', (e) => {
     else if (k === 'type') ins.type = el.value as InstrumentType;
     else if (k === 'ref' || k === 'note') ins[k] = el.value;
   }
-  else if (el.dataset.m) { const m = S.measures[+el.dataset.m] as any; const k = el.dataset.k!; if (k === 'scope') { if (el.value === '3') m.scope = '3'; else delete m.scope; } else m[k] = k === 'name' ? el.value : Number(el.value || 0); }
+  else if (el.dataset.m) {
+    const m = S.measures[+el.dataset.m] as any; const k = el.dataset.k!;
+    if (k === 'scope') { if (el.value === '3') m.scope = '3'; else delete m.scope; } else m[k] = k === 'name' ? el.value : Number(el.value || 0);
+    if (k === 'startYear') { startNotice = null; S.measures = clampStarts(S.company.baseYear, S.measures); }
+  }
   else if (el.dataset.s3scr) {
     const st = s3state(); const cat = el.dataset.s3scr; const cur = st.screening[cat] ?? { relevance: 'unknown' as Relevance, reason: '' };
     st.screening[cat] = el.dataset.k === 'relevance' ? { ...cur, relevance: el.value as Relevance } : { ...cur, reason: el.value };

@@ -140,3 +140,39 @@ test('nature: with a US net-zero workspace, a new site starts in the US', async 
   await page.locator('[data-nact="add-site"]').click();
   await expect(page.locator('#ns-0-country')).toHaveValue('US');
 });
+
+test('measures: start year is base year + 1 or later; older work files, earlier typed years and a later base year move it there with a notice', async ({ page }) => {
+  await fresh(page, 'en');
+  const file = {
+    v: 2, layout: 3, step: 6, isSample: false, country: 'UK', profile: '', ruleId: '',
+    company: { name: 'Old file Ltd', sector: 'Metal', sites: 1, baseYear: 2024 },
+    activity: { 'natural-gas': 5000 },
+    measures: [{ name: 'Boiler swap', startYear: 2023, reductionT: 10, capex: 100, saving: 5 }, { name: 'LED', startYear: 2024, reductionT: 3, capex: 10, saving: 1 }, { name: 'Heat pump', startYear: 2028, reductionT: 20, capex: 300, saving: 8 }],
+  };
+  await page.locator('[data-act="new"]').click();
+  await page.setInputFiles('#file-input', { name: 'old.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  await expect(page.locator('.step-title')).toHaveText('Reduction measures');
+  const years = () => page.locator('[data-k="startYear"]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  await expect.poll(years).toEqual(['2025', '2025', '2028']);
+  await expect(page.locator('#ms-start-note')).toHaveText('Start year set to 2025 for measures that started earlier: Boiler swap, LED');
+  await expect(page.locator('#ms-start-rule')).toHaveText('Start years are 2025 or later (after the base year 2024).');
+  await expect(page.locator('[data-m="2"][data-k="startYear"]')).toHaveAttribute('min', '2025');
+  // Typing an earlier year.
+  await page.locator('[data-m="2"][data-k="startYear"]').fill('2020');
+  await page.locator('[data-m="2"][data-k="startYear"]').press('Tab');
+  await expect.poll(years).toEqual(['2025', '2025', '2025']);
+  await expect(page.locator('#ms-start-note')).toHaveText('Start year set to 2025 for measures that started earlier: Heat pump');
+  await page.locator('[data-m="2"][data-k="startYear"]').fill('2029');
+  await page.locator('[data-m="2"][data-k="startYear"]').press('Tab');
+  await expect(page.locator('#ms-start-note')).toHaveCount(0);
+  // A later base year moves earlier starts again.
+  await page.locator('[data-go="1"]').click();
+  await page.locator('[data-bind="company.baseYear"]').selectOption('2025');
+  await page.locator('[data-go="6"]').click();
+  await expect.poll(years).toEqual(['2026', '2026', '2029']);
+  await expect(page.locator('#ms-start-note')).toHaveText('Start year set to 2026 for measures that started earlier: Boiler swap, LED');
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kynes-roadmap-v1')!));
+  expect(saved.measures.map((m: { startYear: number }) => m.startYear)).toEqual([2026, 2026, 2029]);
+});
