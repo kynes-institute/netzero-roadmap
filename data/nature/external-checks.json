@@ -1,19 +1,122 @@
 {
-  "_note": "사용자가 직접 확인하는 외부 자료 목록. 이 도구는 이 자료들을 내려받거나 번들하지 않으며, 링크는 새 창으로 열립니다. 링크를 눌러도 사업장 정보는 전송되지 않습니다.",
-  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Contains links to external tools and datasets only; their data are not bundled and remain subject to their own terms.",
+  "_note": "사용자가 직접 확인하는 외부 자료 목록. 이 도구는 실행 중에 이 자료들을 내려받지 않습니다. 일부(국토수치정보 A10, Natural England, PAD-US)는 단순화본이 따로 번들되어 있고, 링크는 원자료 확인용입니다. 링크는 새 창으로 열립니다. 링크를 눌러도 사업장 정보는 전송되지 않습니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Contains links to external tools and datasets only; the linked pages are not bundled and remain subject to their own terms (simplified copies of some datasets are bundled separately under data/nature/protected).",
   "checked": "2026-11-30",
   "global": [
-    { "id": "protected-planet", "name": "Protected Planet (WDPA/WD-OECM)", "url": "https://www.protectedplanet.net/en", "why": "세계 보호지역·OECM 확인", "whyEn": "Protected areas and OECMs worldwide", "terms": "WDPA terms: no commercial use, no redistribution (not bundled)" },
-    { "id": "ibat", "name": "IBAT (Integrated Biodiversity Assessment Tool)", "url": "https://www.ibat-alliance.org/", "why": "WDPA·KBA·IUCN 적색목록·STAR 통합 확인(계정 필요, 기업 공시 목적 이용은 IBAT 경유)", "whyEn": "WDPA, KBA, IUCN Red List and STAR in one tool (account required; corporate disclosure use goes through IBAT)", "terms": "account required" },
-    { "id": "kba", "name": "Key Biodiversity Areas", "url": "https://www.keybiodiversityareas.org/", "why": "핵심생물다양성지역(KBA) 확인", "whyEn": "Key Biodiversity Areas", "terms": "no redistribution; commercial use needs permission (not bundled)" },
-    { "id": "aqueduct-atlas", "name": "WRI Aqueduct Water Risk Atlas", "url": "https://www.wri.org/applications/aqueduct/water-risk-atlas/", "why": "유역 단위 물 위험 확인(이 도구는 광역 행정구역 평균만 사용)", "whyEn": "Sub-basin water risk (this tool uses province averages only)", "terms": "CC BY 4.0" },
-    { "id": "encore", "name": "ENCORE", "url": "https://encorenature.org/en", "why": "업종별 의존·영향 등급(무료 계정으로 내려받아 이 도구로 불러올 수 있음)", "whyEn": "Sector dependency and impact ratings (download with a free account and load into this tool)", "terms": "CC BY-SA 4.0" }
+    {
+      "id": "protected-planet",
+      "name": "Protected Planet (WDPA/WD-OECM)",
+      "url": "https://www.protectedplanet.net/en",
+      "why": "세계 보호지역·OECM 확인",
+      "whyEn": "Protected areas and OECMs worldwide",
+      "terms": "WDPA terms: no commercial use, no redistribution (not bundled)"
+    },
+    {
+      "id": "ibat",
+      "name": "IBAT (Integrated Biodiversity Assessment Tool)",
+      "url": "https://www.ibat-alliance.org/",
+      "why": "WDPA·KBA·IUCN 적색목록·STAR 통합 확인(계정 필요, 기업 공시 목적 이용은 IBAT 경유)",
+      "whyEn": "WDPA, KBA, IUCN Red List and STAR in one tool (account required; corporate disclosure use goes through IBAT)",
+      "terms": "account required"
+    },
+    {
+      "id": "kba",
+      "name": "Key Biodiversity Areas",
+      "url": "https://www.keybiodiversityareas.org/",
+      "why": "핵심생물다양성지역(KBA) 확인",
+      "whyEn": "Key Biodiversity Areas",
+      "terms": "no redistribution; commercial use needs permission (not bundled)"
+    },
+    {
+      "id": "aqueduct-atlas",
+      "name": "WRI Aqueduct Water Risk Atlas",
+      "url": "https://www.wri.org/applications/aqueduct/water-risk-atlas/",
+      "why": "유역 단위 물 위험 확인(이 도구는 광역 행정구역 평균만 사용)",
+      "whyEn": "Sub-basin water risk (this tool uses province averages only)",
+      "terms": "CC BY 4.0"
+    },
+    {
+      "id": "encore",
+      "name": "ENCORE",
+      "url": "https://encorenature.org/en",
+      "why": "업종별 의존·영향 등급(무료 계정으로 내려받아 이 도구로 불러올 수 있음)",
+      "whyEn": "Sector dependency and impact ratings (download with a free account and load into this tool)",
+      "terms": "CC BY-SA 4.0"
+    }
   ],
   "byCountry": {
-    "KR": [ { "id": "kr-kdpa", "name": "국립공원공단 한국보호지역 데이터(공공데이터포털)", "url": "https://www.data.go.kr/data/15127921/fileData.do", "why": "국립공원 외 보호지역(30개 유형) 확인", "whyEn": "Korean protected areas beyond national parks (30 designation types)", "terms": "이용허락범위 제한 없음 (not bundled in this release)" } ],
-    "JP": [ { "id": "jp-a10", "name": "国土数値情報 自然公園地域 (A10)", "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html", "why": "자연공원 지역 확인", "whyEn": "Natural park areas", "terms": "2015 edition CC BY 4.0 except Okayama (non-commercial); not bundled in this release" }, { "id": "jp-biodic", "name": "環境省 生物多様性センター", "url": "https://www.biodic.go.jp/", "why": "생물다양성 정보 확인", "whyEn": "Biodiversity information", "terms": "PDL 1.0" } ],
-    "UK": [ { "id": "uk-magic", "name": "MAGIC (Defra)", "url": "https://magic.defra.gov.uk/", "why": "SSSI·국가자연보호구역 등 지정지역 확인", "whyEn": "SSSIs, NNRs and other designations", "terms": "OGL v3.0 (not bundled in this release)" } ],
-    "US": [ { "id": "us-padus", "name": "USGS PAD-US", "url": "https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas", "why": "미국 보호지역 확인", "whyEn": "US protected areas", "terms": "public domain (not bundled in this release)" } ],
+    "KR": [
+      {
+        "id": "kr-kdpa",
+        "name": "국립공원공단 한국보호지역 데이터(공공데이터포털)",
+        "url": "https://www.data.go.kr/data/15127921/fileData.do",
+        "why": "국립공원 외 보호지역(30개 유형) 확인",
+        "whyEn": "Korean protected areas beyond national parks (30 designation types)",
+        "terms": "이용허락범위 제한 없음 (not bundled in this release)"
+      }
+    ],
+    "JP": [
+      {
+        "id": "jp-a10",
+        "name": "国土数値情報 自然公園地域 (A10)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html",
+        "why": "번들 자료(2015년도판, 단순화본)의 원자료 확인, 오카야마현 자료 확인",
+        "whyEn": "Source of the bundled 2015 edition (simplified) and the Okayama data that are not bundled",
+        "terms": "2015 edition CC BY 4.0 except Okayama (non-commercial); bundled in simplified form without Okayama"
+      },
+      {
+        "id": "jp-biodic",
+        "name": "環境省 生物多様性センター",
+        "url": "https://www.biodic.go.jp/",
+        "why": "생물다양성 정보 확인",
+        "whyEn": "Biodiversity information",
+        "terms": "PDL 1.0"
+      }
+    ],
+    "UK": [
+      {
+        "id": "uk-magic",
+        "name": "MAGIC (Defra)",
+        "url": "https://magic.defra.gov.uk/",
+        "why": "잉글랜드 지정지역의 원자료 경계 확인(번들 자료는 단순화본)",
+        "whyEn": "Source boundaries of designated sites in England (the bundled data are simplified)",
+        "terms": "OGL v3.0 (England data bundled in simplified form)"
+      },
+      {
+        "id": "uk-naturescot",
+        "name": "NatureScot SiteLink",
+        "url": "https://sitelink.nature.scot/home",
+        "why": "스코틀랜드 보호지역 확인(번들 안 함)",
+        "whyEn": "Protected areas in Scotland (not bundled)",
+        "terms": "not bundled; licence not verified in this release"
+      },
+      {
+        "id": "uk-nrw",
+        "name": "DataMapWales (Welsh Government, Natural Resources Wales data)",
+        "url": "https://datamap.gov.wales/",
+        "why": "웨일스 보호지역 확인(번들 안 함)",
+        "whyEn": "Protected areas in Wales (not bundled)",
+        "terms": "not bundled; licence not verified in this release"
+      },
+      {
+        "id": "uk-daera",
+        "name": "DAERA: Protected areas (Northern Ireland)",
+        "url": "https://www.daera-ni.gov.uk/topics/biodiversity-land-and-landscapes/protected-areas",
+        "why": "북아일랜드 보호지역 확인(번들 안 함)",
+        "whyEn": "Protected areas in Northern Ireland (not bundled)",
+        "terms": "not bundled; licence not verified in this release"
+      }
+    ],
+    "US": [
+      {
+        "id": "us-padus",
+        "name": "USGS PAD-US",
+        "url": "https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas",
+        "why": "번들 자료(GAP 1·2, 1,000에이커 이상) 밖의 보호지역과 원자료 경계 확인",
+        "whyEn": "Protected areas outside the bundled subset (GAP 1–2, 1,000 acres or more) and source boundaries",
+        "terms": "public domain (GAP 1–2 subset bundled in simplified form)"
+      }
+    ],
     "CN": []
   }
 }

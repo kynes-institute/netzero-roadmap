@@ -292,3 +292,13 @@ test('KSSB mapping carries the ISSB nature exposure draft as context only (no fi
   assert.match(k.context[0].textEn, /19 February 2027/);
   assert.ok(k.fields.every((f: any) => !String(f.key ?? '').startsWith('tnfd')));
 });
+
+test('core metrics: C7.0 and C7.1 quote the TNFD Glossary entry "Vulnerability" (Recommendations Oct 2026, p. 163) and footnote 80', () => {
+  const m = JSON.parse(readFileSync(new URL('../data/nature/tnfd-core-metrics.json', import.meta.url), 'utf8')).metrics as any[];
+  const c70 = m.find((x) => x.id === 'C7.0'), c71 = m.find((x) => x.id === 'C7.1');
+  assert.match(c70.guidanceEn, /"The propensity or predisposition to be adversely affected\. Vulnerability encompasses a variety of concepts and elements, including sensitivity or susceptibility to harm and lack of capacity to cope and adapt\."/);
+  assert.match(c70.guidanceEn, /footnote 80, p\. 104/);
+  assert.match(c70.guidance, /163쪽/);
+  assert.match(c71.guidanceEn, /p\. 163/);
+  assert.ok(c70.links.some((l: any) => l.url.endsWith('#page=163')));
+});

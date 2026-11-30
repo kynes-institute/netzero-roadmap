@@ -539,12 +539,12 @@
       "unitEn": "currency, %",
       "kind": "text",
       "fields": [],
-      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. '취약'의 정의는 TNFD 용어집을 따릅니다(부속서 1 각주 80). 위험·기회 등록부의 전환 위험 항목을 근거로 직접 적습니다.",
-      "guidanceEn": "Requires financial data, so the tool does not calculate it. 'Vulnerable' follows the TNFD Glossary (Annex 1 footnote 80). The transition-risk entries of the register can support the figure.",
+      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. '취약'의 정의는 TNFD 용어집을 따릅니다(부속서 1 각주 80, 104쪽). 용어집(163쪽)의 'Vulnerability' 항목: \"The propensity or predisposition to be adversely affected. Vulnerability encompasses a variety of concepts and elements, including sensitivity or susceptibility to harm and lack of capacity to cope and adapt.\"(출처 IPCC 2022, 제2실무그룹 부속서 II 용어집). 각주 80에 따르면 LEAP에서 노출은 평가(Evaluate) 단계에서, 취약성은 진단(Assess) 단계에서 위험의 발생 가능성과 완화 능력을 고려해 정합니다. 위험·기회 등록부의 전환 위험 항목을 근거로 직접 적습니다.",
+      "guidanceEn": "Requires financial data, so the tool does not calculate it. 'Vulnerable' follows the TNFD Glossary (Annex 1 footnote 80, p. 104). Glossary entry 'Vulnerability' (p. 163): \"The propensity or predisposition to be adversely affected. Vulnerability encompasses a variety of concepts and elements, including sensitivity or susceptibility to harm and lack of capacity to cope and adapt.\" (source: IPCC 2022, Working Group II, Annex II glossary). Footnote 80: under LEAP, exposure is determined in the Evaluate phase and vulnerability in the Assess phase, considering the likelihood of the risk arising and the organisation's ability to mitigate it. The transition-risk entries of the register can support the figure.",
       "links": [
         {
-          "title": "TNFD Recommendations (Oct 2026), Annex 5 glossary",
-          "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf"
+          "title": "TNFD Recommendations (Oct 2026), Annex 5 glossary (p. 163)",
+          "url": "https://tnfd.global/wp-content/uploads/2026/10/Recommendations-of-the-TNFD_October-2026_DIGITAL.pdf#page=163"
         }
       ],
       "category": "위험",
@@ -567,8 +567,8 @@
       "unitEn": "currency, %",
       "kind": "text",
       "fields": [],
-      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. 위험·기회 등록부의 물리적 위험 항목과 관련 사업장을 근거로 직접 적습니다.",
-      "guidanceEn": "Requires financial data, so the tool does not calculate it. The physical-risk entries of the register and their sites can support the figure.",
+      "guidance": "재무 정보가 필요하므로 이 도구가 산정하지 않습니다. '취약'의 정의는 C7.0과 같습니다(TNFD 용어집 'Vulnerability', 163쪽). 위험·기회 등록부의 물리적 위험 항목과 관련 사업장을 근거로 직접 적습니다.",
+      "guidanceEn": "Requires financial data, so the tool does not calculate it. 'Vulnerable' is defined as for C7.0 (TNFD Glossary, 'Vulnerability', p. 163). The physical-risk entries of the register and their sites can support the figure.",
       "category": "위험",
       "categoryEn": "Risk",
       "indicatorNote": "표 5에는 지표 이름이 없고 범주(위험·기회)만 있어, 이름은 이 도구의 약칭입니다.",
