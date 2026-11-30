@@ -21,7 +21,7 @@ First release candidate. It brings together the development rounds 1–7 that we
 - **Demo assets**: `docs/demo.gif` (net-zero flow) regenerated and `docs/demo-nature.gif` added from Playwright screenshots (ffmpeg); English social preview updated for both tracks and five countries.
 - `engines.node` set to `>=22.18` (TypeScript type stripping), matching docs/cli.md; tests run on Node 22 locally and Node 24 in CI.
 - The engine version is part of the reproducibility code, so codes made with 0.4.0-dev differ from codes made with 1.0.0-rc.1 for the same inputs; verification packages from 0.4.0-dev still recalculate and report the version difference.
-- Tests: see the round report; new `test/mcp.test.ts` and `e2e/home.spec.ts`.
+- Tests: 9 unit tests (`test/mcp.test.ts`; 132 in total), 11 e2e tests (`e2e/home.spec.ts`: start screen in four languages with axe, example companies, 360 px overflow on every step, console errors and 404s, offline after first load, copy check; 96 in total).
 
 ### Known limitations of 1.0.0-rc.1
 - Results are indicative; not third-party verification or assurance, and the SBTi pre-check is not SBTi validation.
