@@ -56,6 +56,24 @@ Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for
 - 국립공원공단 국립공원 공원경계 (공공데이터포털 15017313, 이용허락범위 제한 없음). 출처: 국립공원공단.
   Rings rebuilt and simplified by KYNES Institute. The source states that the data have no legal
   effect on park boundaries and are for reference only.
+- data/nature/protected/gb-ne.json: Natural England open data (England only): Sites of Special Scientific
+  Interest, National Nature Reserves, Special Areas of Conservation, Special Protection Areas, National Parks
+  and Areas of Outstanding Natural Beauty. "© Natural England copyright. Contains Ordnance Survey data
+  © Crown copyright and database right 2024." Contains public sector information licensed under the Open
+  Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+  Merged by site code and simplified by KYNES Institute.
+- data/nature/protected/us-padus.json: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), Protected
+  Areas Database of the United States (PAD-US), web service "PAD-US Protection Status by GAP Status Code"
+  (data last edited 2025-06-10). Public domain (U.S. Government work). Subset (GAP Status 1–2, at least
+  1,000 acres) and simplified by KYNES Institute.
+- data/nature/protected/jp-a10.json: 出典：「国土数値情報（自然公園地域データ）」（国土交通省）
+  2015年度（平成27年度）版（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A10-2015.html）を加工して作成.
+  Source: National Land Numerical Information (Natural Park Areas, 2015 edition), Ministry of Land,
+  Infrastructure, Transport and Tourism, Japan, CC BY 4.0. Okayama Prefecture data are not included
+  (the 2015 edition licenses them for non-commercial use only). Merged by prefecture and zone type and
+  simplified by KYNES Institute.
+- test/fixtures/encore-synthetic: synthetic test files, not ENCORE data (ratings invented). The ecosystem
+  service names in the column headers are ENCORE material (CC BY-SA 4.0, ENCORE Partners).
 - ISIC Rev.4 section and division titles from Eurostat (2008) NACE Rev. 2, KS-RA-07-015-EN
   (© European Communities, 2008; re-use authorised provided the source is acknowledged).
   Korean titles translated by KYNES Institute.

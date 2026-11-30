@@ -122,7 +122,8 @@ All sums use 12 significant digits to remove floating-point noise. The formula i
 ## 7. Limitations
 
 - Screening and compilation only. The output is not TNFD-confirmed, certified or assured.
-- Protected-area screening covers 22 Korean national parks. Other protected areas, KBAs and species data cannot be bundled under their terms.
+- Protected-area screening covers 22 Korean national parks; designated sites in England only (Natural England: SSSI, NNR, SAC, SPA, National Parks, AONB; Scotland, Wales and Northern Ireland are not screened); US PAD-US areas with GAP Status 1–2 and at least 1,000 acres (smaller and GAP 3–4 areas are not screened); and Japanese natural park areas from the MLIT A10 2015 edition, excluding Okayama (non-commercial licence) and without park names. China is not screened. WDPA, KBAs and species data cannot be bundled under their terms. See [methodology](methodology.md), section 13.9.
+- Bundled boundaries are simplified (50 m England and Japan; 200–400 m US; 100 m Korea). Results near a boundary need checking against the source data.
 - Distance bands and the water-scarcity rule are this tool's criteria.
 - ENCORE ratings describe potential dependencies and impacts of an activity, not of a site.
 - No financial effects are estimated (C7.x are user entries). No state-of-nature metrics are calculated (C5.x).

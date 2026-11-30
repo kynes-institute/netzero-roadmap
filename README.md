@@ -21,7 +21,7 @@ No account, no server, no data leaving your device. Free and open source (Apache
 - A year-by-year roadmap with reductions, investment, payback and cumulative cash flow per measure (values entered by you; no unsourced defaults).
 
 **Nature and biodiversity** — following the TNFD LEAP approach for directly operated sites.
-- Locate: protected-area proximity (Korean national parks), WRI Aqueduct 4.0 water stress and the TNFD C3.0 water-scarce flag, province match and an offline map per site.
+- Locate: protected-area proximity (Korean national parks; designated sites in England; US PAD-US GAP 1–2 areas; Japanese natural park areas), WRI Aqueduct 4.0 water stress and the TNFD C3.0 water-scarce flag, province match and an offline map per site.
 - Evaluate and Assess: priority dependencies and impacts (from your own ENCORE file or a checklist; never scored or summed) and a risk and opportunity register in TNFD categories.
 - Prepare: the 19 TNFD core global metrics (three calculated from site inputs) and the 14 recommended disclosures with template-built draft wording.
 
@@ -46,9 +46,9 @@ Use an AI for wording; take the numbers from a sourced, deterministic tool — o
 | Country | Emission factors (default set) | Factor status | Licence | Nature data |
 |---|---|---|---|---|
 | 🇰🇷 South Korea | [korea-ghg-factors](https://github.com/kynes-institute/korea-ghg-factors) 0.1.0: K-ETS phase 4 grid factor, Energy Act calorific values, K-ETS guideline factors | 10 verified, 2 partial, 2 derived | CC BY 4.0 | Provinces, national parks (22), Aqueduct water stress |
-| 🇬🇧 United Kingdom | DESNZ GHG conversion factors 2026 (v1.2) | 11 verified | OGL v3.0 | England, Scotland, Wales, Northern Ireland; Aqueduct; protected areas not screened |
-| 🇺🇸 United States | EPA GHG Emission Factors Hub 2025, eGRID2023 | 4 verified, 4 partial, 3 derived | Public domain | States and territories, Aqueduct; protected areas not screened |
-| 🇯🇵 Japan | MOE reporting scheme factor list; electricity default 0.000416 t-CO2/kWh (FY2026 submissions), national average as an alternative set | 2 verified, 8 partial (CO2 only), 1 derived | PDL 1.0 (CC BY 4.0 compatible) | Country outline and prefecture list (prefecture boundaries are ODbL, not bundled), Aqueduct; protected areas not screened |
+| 🇬🇧 United Kingdom | DESNZ GHG conversion factors 2026 (v1.2) | 11 verified | OGL v3.0 | England, Scotland, Wales, Northern Ireland; Aqueduct; protected areas in England (Natural England: SSSI, NNR, SAC, SPA, National Parks, AONB; OGL v3.0); Scotland, Wales and Northern Ireland not screened |
+| 🇺🇸 United States | EPA GHG Emission Factors Hub 2025, eGRID2023 | 4 verified, 4 partial, 3 derived | Public domain | States and territories, Aqueduct; PAD-US GAP 1–2 areas of 1,000 acres or more (public domain) |
+| 🇯🇵 Japan | MOE reporting scheme factor list; electricity default 0.000416 t-CO2/kWh (FY2026 submissions), national average as an alternative set | 2 verified, 8 partial (CO2 only), 1 derived | PDL 1.0 (CC BY 4.0 compatible) | Country outline and prefecture list (prefecture boundaries are ODbL, not bundled), Aqueduct; natural park areas, MLIT A10 2015 edition (CC BY 4.0), Okayama not screened |
 | 🇨🇳 China (partial) | MEE/NBS Notice No. 47 of 2025 (2023 national average 0.5306 kgCO2/kWh); 2015 industrial guideline fuel defaults | 7 partial (CO2 only) | No open-data licence found; numeric values with attribution | Provinces, Aqueduct; protected areas not screened |
 
 **Status** — *verified*: read from the primary source; *partial*: e.g. CO2 only; *derived*: combined by this project from official components (method in the data file). Scope 3 uses UK DESNZ 2026 and US EPA Hub 2025 factors; other countries can use UK factors as labelled proxies. Every number shown in the app and report carries its status. Full licence and attribution: [NOTICE](NOTICE).
@@ -81,7 +81,7 @@ Node.js 22.18 or later. The calculation core (`src/core`) is dependency-free Typ
 
 ## Limitations
 
-Results are indicative. They do not replace third-party verification or assurance, and the SBTi pre-check does not replace SBTi validation. Targets and pathways cover Scope 1·2; the Scope 3 total is the sum of calculated categories, not an estimate of total Scope 3. Market-based Scope 2 counts only instruments that you enter and confirm against the Scope 2 Quality Criteria. Japanese and Chinese factors are CO2 only. The nature track covers directly operated sites only (no value chain), screens protected areas only for Korean national parks, and does not bundle WDPA, KBA or IBAT data (licence terms); its Japanese and Chinese screens are shown in English until translations are reviewed. Details per module: [methodology](docs/methodology.md), [nature methodology](docs/nature-methodology.md), [CHANGELOG](CHANGELOG.md).
+Results are indicative. They do not replace third-party verification or assurance, and the SBTi pre-check does not replace SBTi validation. Targets and pathways cover Scope 1·2; the Scope 3 total is the sum of calculated categories, not an estimate of total Scope 3. Market-based Scope 2 counts only instruments that you enter and confirm against the Scope 2 Quality Criteria. Japanese and Chinese factors are CO2 only. The nature track covers directly operated sites only (no value chain), screens protected areas for Korea (national parks), England, the US (PAD-US GAP 1–2, 1,000 acres or more) and Japan (2015 natural park areas, excluding Okayama) but not for China, Scotland, Wales or Northern Ireland, and does not bundle WDPA, KBA or IBAT data (licence terms); its Japanese and Chinese screens are shown in English until translations are reviewed. Details per module: [methodology](docs/methodology.md), [nature methodology](docs/nature-methodology.md), [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
