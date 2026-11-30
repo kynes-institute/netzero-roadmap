@@ -2,6 +2,18 @@
 
 ## 0.4.0-dev — unreleased
 
+### Round 5 (2026-11-30): Nature module, part 1 — data layer and TNFD LEAP "Locate"
+- **New track "자연·생물다양성 / Nature"** (topbar switch next to the net-zero pathway; separate local state). Steps: sites (name, country, coordinates or province, area, ISIC), Locate results, activity dependency/impact check. Evaluate, Assess, Prepare and the report follow in round 6.
+- **Locate table per site**: national parks inside / within 1 km / within 5 km with names and distances; WRI Aqueduct 4.0 baseline water stress category and the TNFD C3.0 "water-scarce area" flag (High or Extremely High; rule and its difference from the TNFD glossary's UN-Water thresholds stated); province matched from coordinates (or selected); data coverage ("screened with …" / "not screened"); external-check links (Protected Planet, IBAT, KBA, Aqueduct atlas, ENCORE, national sources). Per-site SVG map from bundled outlines; no tiles or network.
+- **Data** (`data/nature`, 548 KiB gzipped, lazy-loaded per country): geoBoundaries gbOpen ADM0/ADM1 for KR, JP, CN, GB, US (licence field checked; JPN ADM1 is ODbL and is excluded); Aqueduct 4.0 bws/Tot rows with a province crosswalk (6 manual fixes; Taiwan, Hong Kong, Macau and five US territories recorded as not matched); Korea National Park boundaries rebuilt from the vertex CSV (22 parks; Palgongsan, the 23rd, is not in the source); ISIC Rev.4 sections/divisions with titles checked against Eurostat NACE Rev.2; TNFD LEAP Table 7 pressure names (CC BY 4.0); ENCORE ecosystem-service names in a separate CC BY-SA 4.0 file.
+- **Licensing decisions** (made on the owner's behalf): bundle only CC BY 4.0, public-domain or unrestricted data; never WDPA, KBA, IBAT/STAR, IUCN Red List, GADM, NHM BII v2.1.1 or ENCORE ratings. US PAD-US, UK Natural England and Japan A10 are not bundled in this round, so protected areas in those countries are "not screened".
+- **ENCORE import**: a user-downloaded ENCORE CSV/XLSX is read in the browser (header-name based; wide and long layouts; XLSX read with the platform's DecompressionStream), filtered by ISIC and shown with the CC BY-SA 4.0 attribution and a "changes made" note. Without a file, a name-only checklist where the user marks relevance.
+- **Core** (`src/core/nature`, dependency-free): point-in-polygon (even-odd), planar distance to edges (checked against haversine), Douglas–Peucker, ADM1 lookup, protected-area bands, water stress lookup, crosswalk, ENCORE parser, ISIC helpers.
+- **Build scripts** (`scripts/nature`, `npm run nature:build`, `npm run nature:size`); size budget 3 MiB gzipped per country.
+- **Footer**: data sources and terms for every bundled dataset.
+- Japanese and Chinese screens show this track in English (marked `lang="en"`) until translations are reviewed.
+- Tests: 23 unit tests (`test/nature.test.ts`), 11 e2e tests (`e2e/nature.spec.ts`, incl. privacy and axe in four languages).
+
 ### Round 4 (2026-11-30): Japan and China country packs; Japanese and Chinese interface
 - **Japan pack** (`data/countries/jp.json`, `data/factors.jp.json`, JPY). Sources downloaded and checked value by value:
   - MOE 算定・報告・公表制度「算定方法・排出係数一覧」(ichiran_2025r): fuels calculated as Annex 1 heat value × Annex 2 carbon factor × 44/12 (diesel, gasoline, kerosene, heavy fuel oil A, LPG); CO2 only, status `partial`. Values agree with the list's rounded reference table.

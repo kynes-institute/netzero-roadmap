@@ -40,3 +40,32 @@ commercial reprinting of site content. Only individual numeric values are includ
 attribution; the documents themselves are not redistributed.
 
 Japanese and Chinese interface text and data labels were translated for this project.
+
+Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for the full list):
+- WRI Aqueduct 4.0 country and provincial rankings, baseline water stress (bws, Tot):
+  "Source: WRI Aqueduct, accessed on 2026-11-30." Kuzma, S. et al. (2023) Aqueduct 4.0: Updated
+  decision-relevant global water risk indicators. World Resources Institute. doi.org/10.46830/writn.23.00061.
+  Licensed CC BY 4.0. Attribute rows only; filtered to five countries and rounded to 4 decimals.
+  Province units follow GADM 3.6; no GADM geometry is included.
+- geoBoundaries gbOpen (Runfola, D. et al. (2020) geoBoundaries: A global database of political
+  administrative boundaries. PLoS ONE 15(4): e0231866), simplified further by this project:
+  KOR ADM0/ADM1 (Natural Earth, public domain); JPN ADM0 (MLIT National Land Numerical Information,
+  CC BY 4.0); CHN ADM0/ADM1 (geoBoundaries, Wikimedia Commons, public domain); GBR ADM0/ADM1
+  (Eurostat, CC BY 4.0); USA ADM0/ADM1 (US Census Bureau, public domain). JPN ADM1 (OpenStreetMap,
+  ODbL 1.0) is not included.
+- 국립공원공단 국립공원 공원경계 (공공데이터포털 15017313, 이용허락범위 제한 없음). 출처: 국립공원공단.
+  Rings rebuilt and simplified by KYNES Institute. The source states that the data have no legal
+  effect on park boundaries and are for reference only.
+- ISIC Rev.4 section and division titles from Eurostat (2008) NACE Rev. 2, KS-RA-07-015-EN
+  (© European Communities, 2008; re-use authorised provided the source is acknowledged).
+  Korean titles translated by KYNES Institute.
+- TNFD LEAP v2.0 (October 2026) Table 7 impact-driver category names; TNFD sector guidance links.
+  Taskforce on Nature-related Financial Disclosures, CC BY 4.0.
+- data/nature/checklist-encore-services.json is licensed CC BY-SA 4.0 (ShareAlike), separately from the
+  rest of this repository: ENCORE Partners (Global Canopy, UNEP FI, and UNEP-WCMC) (2024). ENCORE:
+  Exploring Natural Capital Opportunities, Risks and Exposure. https://encorenature.org. Changes:
+  ecosystem service names only; Korean translation added. Terms: https://www.encorenature.org/en/legal.
+- ENCORE rating files are not included. Users may load their own ENCORE download into the browser;
+  ratings are shown with the CC BY-SA 4.0 attribution and a note of the changes made.
+- Not included (external links only): WDPA/WD-OECM (Protected Planet), Key Biodiversity Areas,
+  IBAT/STAR, IUCN Red List, GADM, NHM Biodiversity Intactness Index v2.1.1.

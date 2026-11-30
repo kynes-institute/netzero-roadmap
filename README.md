@@ -29,6 +29,7 @@ Large companies now ask their suppliers for emissions data and science-based tar
 - **Questionnaire exports**: one set of inputs fills a generic supplier template, EFRAG VSME B3, KSSB No. 2 GHG metrics and CDP SME climate fields; fields the tool does not compute are marked "not calculated"
 - **SBTi SME pre-check** against the SME FAQs v6.2 and Target Validation Checklist v4.1 (met / not met / to check, with clause references)
 - **Outputs**: A4 report (print to PDF), Excel workbook, flat CSV for customer questionnaires, calculation-basis CSV, verification package, JSON work file
+- **Nature track (TNFD LEAP Locate)**: sites by coordinates or province; national parks inside or within 1 km / 5 km (Korea), WRI Aqueduct 4.0 water stress and the TNFD C3.0 water-scarce flag, province matching, a simple offline map per site, TNFD sector guidance links, and an optional local import of your own ENCORE file. Only redistributable data are bundled; WDPA, KBA and IBAT are external links
 - **Korean, English, Japanese and Simplified Chinese** interface (browser language detected locally on first visit); exports follow the interface language; works offline once loaded
 
 ## Countries and data
