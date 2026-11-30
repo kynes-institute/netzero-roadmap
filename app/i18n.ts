@@ -1,4 +1,8 @@
-export type Lang = 'ko' | 'en';
+import { ja } from './i18n.ja.ts';
+import { zh } from './i18n.zh.ts';
+
+export type Lang = 'ko' | 'en' | 'ja' | 'zh';
+export const LANGS: readonly Lang[] = ['ko', 'en', 'ja', 'zh'];
 
 const ko = {
   appName: 'KYNES 감축 로드맵', appSub: 'KYNES Net-Zero Roadmap', pillLocal: '브라우저 저장 · 서버 전송 없음', sample: '예시 데이터', oss: 'GitHub',
@@ -118,6 +122,16 @@ const koX = {
     boundary: '조직경계 접근법', boundaryOpts: { '': '선택 안 함', operational: '운영통제', financial: '재무통제', equity: '지분율' } as Record<string, string>,
     employees: '종업원 수(명)', revenue: (u: string) => `연 매출액(${u})`, assets: (u: string) => `총자산(${u})`, eurRate: (cur: string) => `환율(1 EUR당 ${cur})`,
     s2mHint: '시장 기반 Scope 2는 에너지 사용량 단계의 계약 수단 대장(REC·녹색프리미엄·PPA·자가발전)으로 산정합니다.',
+  },
+  loc: {
+    docTitle: 'KYNES 감축 로드맵 · 협력사 감축목표·이행 로드맵 작성 도구',
+    langGroup: '언어', stepsNav: '작성 단계',
+    ariaBySource: (u: string) => `배출원별 배출량(${u})`,
+    ariaPair: (a: string, b: string) => `${a}과 ${b}`,
+    ariaCash: (u: string) => `누적 현금흐름(${u})`,
+    sampleRe: (mwh: number) => `재생에너지 전력 구매 (약 ${mwh} MWh)`,
+    packH: '계수 묶음 상태',
+    packStatus: { complete: '출처·이용 조건 확인', partial: '부분 확인' } as Record<string, string>,
   },
   lg: {
     h: '2. 산정 근거', title: '산정 근거표', hint: '배출원마다 활동량, 적용 배출계수, 계수 출처와 버전, 산식을 기록합니다. 같은 입력과 같은 계수 버전이면 같은 결과가 나옵니다.',
@@ -248,6 +262,16 @@ const enX: typeof koX = {
     employees: 'Employees (headcount)', revenue: (u) => `Annual revenue (${u})`, assets: (u) => `Total assets (${u})`, eurRate: (cur) => `Exchange rate (${cur} per 1 EUR)`,
     s2mHint: 'Market-based Scope 2 is calculated from the contractual instrument register (RECs, green premium, PPAs, on-site generation) in the Energy use step.',
   },
+  loc: {
+    docTitle: 'KYNES Net-Zero Roadmap · open-source SBTi target and roadmap tool for SME suppliers',
+    langGroup: 'Language', stepsNav: 'Steps',
+    ariaBySource: (u) => `Emissions by source (${u})`,
+    ariaPair: (a, b) => `${a} and ${b}`,
+    ariaCash: (u) => `Cumulative cash flow (${u})`,
+    sampleRe: (mwh) => `Renewable electricity purchase (about ${mwh} MWh)`,
+    packH: 'Country pack status',
+    packStatus: { complete: 'sources and licence confirmed', partial: 'partly verified' },
+  },
   lg: {
     h: '2. Calculation basis', title: 'Calculation ledger', hint: 'For each source: activity quantity, emission factor, factor source and version, and the formula. The same inputs and factor version always give the same result.',
     show: 'Show calculation ledger',
@@ -369,10 +393,23 @@ const enX: typeof koX = {
   },
 };
 
-export const DICT = { ko: { ...ko, ...koX }, en: { ...en, ...enX } };
 export type Dict = typeof ko & typeof koX;
+export const DICT: Record<Lang, Dict> = { ko: { ...ko, ...koX }, en: { ...en, ...enX }, ja, zh };
+const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
+/** Language from a BCP 47 tag: ko, ja and zh (any script or region) map to their UI; everything else to English. */
+export function langFromTag(tag: string): Lang | null {
+  const t = tag.toLowerCase();
+  if (t.startsWith('ko')) return 'ko';
+  if (t.startsWith('ja')) return 'ja';
+  if (t.startsWith('zh')) return 'zh';
+  if (t.startsWith('en')) return 'en';
+  return null;
+}
+/** Saved choice first; otherwise the first supported browser language (read locally, no network). */
 export function detectLang(): Lang {
   const saved = localStorage.getItem('kynes-roadmap-lang');
-  if (saved === 'ko' || saved === 'en') return saved;
-  return (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  if (isLang(saved)) return saved;
+  const tags = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+  for (const t of tags) { const l = langFromTag(t); if (l) return l; }
+  return 'en';
 }

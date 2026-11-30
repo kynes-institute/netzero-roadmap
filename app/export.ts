@@ -1,6 +1,6 @@
 import writeXlsxFile from 'write-excel-file';
-import type { Dict } from './i18n.ts';
-import { toCsv } from '../src/core/index.ts';
+import type { Dict, Lang } from './i18n.ts';
+import { toCsv, pickLang } from '../src/core/index.ts';
 import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet, MarketBasedResult, EnergyBreakdown, Scope3Result, Scope3Line, Scope3Category } from '../src/core/index.ts';
 
 type Cell = { value: string | number; fontWeight?: 'bold'; wrap?: boolean } | null;
@@ -80,10 +80,10 @@ export function ledgerCsv(rows: LedgerRow[], T: Dict, info: LedgerInfo): string 
 }
 
 /** One questionnaire mapping: source document reference on top, then field id, name, value, unit, status, reference. */
-export function questionnaireSheet(def: QuestionnaireDef, rows: QuestionnaireRow[], T: Dict, lang: 'ko' | 'en', fp: string): Cell[][] {
+export function questionnaireSheet(def: QuestionnaireDef, rows: QuestionnaireRow[], T: Dict, lang: Lang, fp: string): Cell[][] {
   const th = T.q.th;
   return [
-    [H(lang === 'en' ? def.titleEn : def.title)],
+    [H(pickLang(def, 'title', lang) ?? def.title)],
     [V(T.q.source), V(`${def.source.title} (${def.source.version ?? ''})`)], [null, V(def.source.url)],
     [V(T.fp.label), V(fp)], [],
     [th.id, th.name, th.value, th.unit, th.status, th.ref, th.note].map(H),
@@ -91,11 +91,11 @@ export function questionnaireSheet(def: QuestionnaireDef, rows: QuestionnaireRow
   ];
 }
 
-export function precheckSheet(items: PrecheckItem[], T: Dict, lang: 'ko' | 'en', set: SbtiCriteriaSet, subLabel: (id: string) => string): Cell[][] {
+export function precheckSheet(items: PrecheckItem[], T: Dict, lang: Lang, set: SbtiCriteriaSet, subLabel: (id: string) => string): Cell[][] {
   const th = T.sb.th;
   const out: Cell[][] = [[H(T.sb.h)], [V(T.sb.hint)], ...Object.values(set.sources).map((s) => [V(T.q.source), V(`${s.title} (${s.version ?? ''})`), V(s.url)]), [], [th.c, th.s, th.o, th.r].map(H)];
   for (const it of items) {
-    out.push([V(lang === 'en' ? it.labelEn : it.label), V(T.sb.status[it.status]), V(it.observed), V(it.ref)]);
+    out.push([V(pickLang(it, 'label', lang) ?? it.label), V(T.sb.status[it.status]), V(it.observed), V(it.ref)]);
     for (const s of it.sub ?? []) out.push([V(`  – ${subLabel(s.id)}`), V(T.sb.status[s.status]), V(s.observed), null]);
   }
   return out;
@@ -127,13 +127,13 @@ export function energySheet(e: EnergyBreakdown, T: Dict, sources: string[]): She
 }
 
 /** Scope 3 sheet: screening table for all 15 categories (relevance, reason, calculated tCO2e, methods, checks), then the lines. */
-export function scope3Sheet(r: Scope3Result, cats: Scope3Category[], T: Dict, lang: 'ko' | 'en', notes: string[]): Sheet {
+export function scope3Sheet(r: Scope3Result, cats: Scope3Category[], T: Dict, lang: Lang, notes: string[]): Sheet {
   const t = T.s3.th;
   const cat = (n: number) => cats.find((c) => c.n === n)!;
   return { name: T.s3.sheet, rows: [
     [H(T.s3.screenH)], ...notes.map((x) => [V(x)]), [],
     [t.n, t.name, t.desc, t.rel, t.reason, t.t, t.method, t.flags].map(H),
-    ...r.categories.map((c) => [V(c.category), V(lang === 'en' ? cat(c.category).nameEn : cat(c.category).name), V(lang === 'en' ? cat(c.category).descriptionEn : cat(c.category).description), V(T.s3.rel[c.relevance]), V(c.reason), V(c.tco2e), V(c.methods.join(', ')), V(c.flags.map((f) => T.s3.flags[f]).join('; '))]),
+    ...r.categories.map((c) => [V(c.category), V(pickLang(cat(c.category), 'name', lang) ?? ''), V(pickLang(cat(c.category), 'description', lang) ?? ''), V(T.s3.rel[c.relevance]), V(c.reason), V(c.tco2e), V(c.methods.join(', ')), V(c.flags.map((f) => T.s3.flags[f]).join('; '))]),
     [H(T.s3.total), null, null, null, null, { value: r.total, fontWeight: 'bold' }, null, null],
     [], [H(T.s3.ledgerH)],
     [T.s3.ath.cat, T.lg.th.src, T.lg.th.id, T.lg.th.qty, T.csv.unit, T.lg.th.factor, T.lg.th.gwp, T.lg.th.status, T.lg.th.source, T.lg.th.url, T.lg.th.formula, 'tCO2e'].map(H),
