@@ -1,4 +1,5 @@
 {
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Numeric fields are unit conversions (metric prefixes; US therm = 0.1 mmBtu by definition of the therm as 100,000 Btu) and display multipliers, not emission factors; factors and their sources are in the factor file.",
   "id": "JP",
   "name": "일본",
   "nameEn": "Japan",

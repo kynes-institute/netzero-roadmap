@@ -1,5 +1,6 @@
 {
   "_note": "감축수단 템플릿입니다. 출처가 확인된 기본값이 없으므로 수치는 비워 두고, 사용자가 현장 진단·견적 값을 입력합니다. 출처 있는 기본값을 추가할 때는 source를 반드시 함께 기록합니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Contains no numeric values.",
   "templates": [
     {
       "id": "compressor-vsd",

@@ -75,3 +75,11 @@ Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for
   ratings are shown with the CC BY-SA 4.0 attribution and a note of the changes made.
 - Not included (external links only): WDPA/WD-OECM (Protected Planet), Key Biodiversity Areas,
   IBAT/STAR, IUCN Red List, GADM, NHM Biodiversity Intactness Index v2.1.1.
+
+Project-compiled reference files (KYNES Institute, Apache-2.0 with this repository):
+data/sbti-sme-criteria.json, data/target-rules.json, data/programs.kr.json, data/measures.kr.json,
+data/questionnaires/*.json, data/countries/*.json and data/nature/external-checks.json are compiled by
+this project. Numeric thresholds, rates and item references in them are facts cited from the documents
+named in each file (SBTi, CDP, EFRAG, KSSB, government notices); those documents remain subject to
+their own terms and are not redistributed. Numbers in data/countries/*.json are unit conversions and
+display multipliers, not emission factors.

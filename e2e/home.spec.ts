@@ -138,3 +138,26 @@ test('PWA: after the first load the app works offline, including lazily loaded n
   await expect(page.locator('[data-fp]').first()).not.toHaveText(/계산 중|computing/);
   await context.setOffline(false);
 });
+
+test('copy: no trailing periods in headings or buttons and no imperatives, on every screen in four languages', async ({ page }) => {
+  test.setTimeout(90_000);
+  const grab = () => page.evaluate(() => Array.from(document.querySelectorAll('h1,h2,h3,h4,button,summary,legend')).map((e) => [e.tagName, (e.textContent || '').trim()] as const));
+  const bad: string[] = [];
+  const check = (items: (readonly [string, string])[], where: string) => {
+    for (const [tag, text] of items) {
+      if (/[.。]$/.test(text) && !text.endsWith('...')) bad.push(`${where} ${tag} trailing period: ${text}`);
+      if (/(세요|십시오|해 주세요|ください)/.test(text)) bad.push(`${where} ${tag} imperative: ${text}`);
+    }
+  };
+  for (const lang of ['ko', 'en', 'ja', 'zh'] as Lang[]) {
+    await open(page, lang);
+    check(await grab(), `${lang} start`);
+    await page.locator('[data-act="sample"]').click();
+    for (let i = 1; i <= 9; i++) { await page.locator(`[data-go="${i}"]`).click(); check(await grab(), `${lang} net-zero ${i}`); }
+    await page.locator('#home').click();
+    await page.locator('[data-home-nature="sample"]').click();
+    await expect(page.locator('#locate-table')).toBeVisible();
+    for (let i = 1; i <= 8; i++) { await page.locator(`[data-ngo="${i}"]`).click(); check(await grab(), `${lang} nature ${i}`); }
+  }
+  expect(bad).toEqual([]);
+});

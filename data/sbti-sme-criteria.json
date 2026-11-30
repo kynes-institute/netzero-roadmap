@@ -1,6 +1,7 @@
 {
   "id": "sbti-sme-precheck",
   "_note": "SBTi 중소기업 검증 경로 사전점검 기준. 수치와 문구는 아래 세 문서에서 옮겼습니다(2026-11-30 PDF 원문 대조). 이 점검은 SBTi 검증을 대체하지 않습니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Thresholds and clause references are facts taken from the SBTi documents listed in \"sources\" (see _thresholdRefs); no SBTi text is reproduced beyond short criterion names. The SBTi documents remain subject to their own terms.",
   "sources": {
     "FAQ": {
       "title": "SBTi Services, Small and Medium-sized Enterprises (SMEs) FAQs",

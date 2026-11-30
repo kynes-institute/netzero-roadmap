@@ -7,6 +7,7 @@
   "sheetJa": "CDP SME",
   "sheetZh": "CDP SME",
   "_note": "문항 번호는 CDP Disclosure 2026: Bite-Sized Guidance의 KPI 표(SME 열)와 CDP SME 채점 소개(2026)에서 확인한 것만 적었습니다. 산정 방법, 제외 항목, 사업 활동별 배출은 이 두 문서에 번호가 없어 주제명으로 표시합니다(idVerified=false). Scope 2 위치·시장 기반 값이 20.5 안의 어느 열에 들어가는지는 질의서 원문(question bank)과 대조하지 못했습니다.",
+  "_licence": "Template structure compiled by KYNES Institute; distributed with this repository under Apache-2.0. Item numbers and labels refer to the source in \"source\"; that document remains subject to its own terms.",
   "source": {
     "title": "CDP Disclosure 2026: Bite-Sized Guidance (KPI tables, SME question numbers); CDP SME Questionnaire Overview 2026; CDP SME Scoring Introduction 2026",
     "url": "https://cdn.cdp.net/cdp-production/cms/guidance_docs/pdfs/000/006/099/original/CDP_Bite-Sized_Questionnaire_Guidance_2026.pdf",

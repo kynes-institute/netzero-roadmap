@@ -7,6 +7,7 @@
   "sheetJa": "発注元共通様式",
   "sheetZh": "采购方通用模板",
   "_note": "특정 원청의 공식 양식이 아니라, 원청 질의서에 반복해서 나오는 항목을 GHG Protocol 용어로 정리한 이 프로젝트의 공통 양식입니다. 항목 정의는 아래 출처를 따릅니다.",
+  "_licence": "Template structure compiled by KYNES Institute; distributed with this repository under Apache-2.0. Item numbers and labels refer to the source in \"source\"; that document remains subject to its own terms.",
   "source": {
     "title": "GHG Protocol Corporate Accounting and Reporting Standard (revised edition) and GHG Protocol Scope 2 Guidance",
     "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",

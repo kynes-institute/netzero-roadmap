@@ -1,5 +1,6 @@
 {
   "_note": "사용자가 직접 확인하는 외부 자료 목록. 이 도구는 이 자료들을 내려받거나 번들하지 않으며, 링크는 새 창으로 열립니다. 링크를 눌러도 사업장 정보는 전송되지 않습니다.",
+  "_licence": "Compiled by KYNES Institute; distributed with this repository under Apache-2.0. Contains links to external tools and datasets only; their data are not bundled and remain subject to their own terms.",
   "checked": "2026-11-30",
   "global": [
     { "id": "protected-planet", "name": "Protected Planet (WDPA/WD-OECM)", "url": "https://www.protectedplanet.net/en", "why": "세계 보호지역·OECM 확인", "whyEn": "Protected areas and OECMs worldwide", "terms": "WDPA terms: no commercial use, no redistribution (not bundled)" },
