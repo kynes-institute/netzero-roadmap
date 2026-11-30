@@ -4,7 +4,7 @@ const ko = {
   appName: 'KYNES 감축 로드맵', appSub: 'KYNES Net-Zero Roadmap', pillLocal: '브라우저 저장 · 서버 전송 없음', sample: '예시 데이터', oss: 'GitHub',
   steps: ['시작', '회사·기준연도', '에너지 사용량', '배출 현황', '목표', '감축수단', '로드맵', '지원사업', '보고서'],
   stepTitle: ['', '회사 정보와 기준연도', '에너지 사용량', '배출 현황', '감축목표', '감축수단 계획', '이행 로드맵', '활용 가능한 지원사업', '보고서 미리보기'],
-  stepDesc: ['', '회사명, 업종, 사업장 수, 기준연도를 입력합니다.', '전력·연료·냉매 사용량을 고지서 단위로 입력합니다.', '총 배출량과 Scope 1·2, 배출원별 비중을 확인합니다.', '감축 기준과 목표연도로 목표 배출량을 계산합니다.', '감축수단별 감축량, 투자비, 절감액을 정리합니다.', '연도별 배출 경로와 누적 현금흐름을 확인합니다.', '활용 가능한 정부 지원사업을 확인합니다.', 'A4 보고서, 엑셀, 원청 제출용 CSV를 저장합니다.'],
+  stepDesc: ['', '회사명, 업종, 사업장 수, 기준연도를 입력합니다.', '전력·연료·냉매 사용량을 고지서 단위로 입력합니다.', '총 배출량과 Scope 1·2, 배출원별 비중을 확인합니다.', '감축 기준과 목표연도로 목표 배출량을 계산합니다.', '감축수단별 감축량, 투자비, 절감액을 정리합니다.', '연도별 배출 경로와 누적 현금흐름을 확인합니다.', '활용 가능한 정부 지원사업을 확인합니다.', 'A4 보고서, 엑셀(원청 질의서 양식 포함), CSV, 검증 패키지를 저장합니다.'],
   stepCount: (n: number, of: number) => `${n}단계 / ${of}`,
   sampleBadge: (name: string) => `예시 데이터 · ${name}`,
   start: {
@@ -36,7 +36,7 @@ const ko = {
     legendT: '목표 경로(점선)', legendP: '이행 경로(실선)', lt: '목표 경로', lp: '이행 경로' },
   pg: { hint: '공고 시기와 요건은 해마다 바뀝니다. 신청 전에 공고 원문을 확인합니다.', link: '공고·안내', checked: (d: string) => `확인 ${d}`, none: '이 국가의 지원사업 목록은 아직 없습니다. 목록 제안은 GitHub 이슈로 받습니다.' },
   rp: { pdf: 'PDF 저장', xlsx: '엑셀 저장', csv: '원청 제출용 CSV', title: '온실가스 감축목표·이행 로드맵', sampleTag: '(예시 데이터)', noName: '회사명 미입력', meta: (s: string, y: number, d: string) => [s, `기준연도 ${y}`, `작성일 ${d}`].filter(Boolean).join(' · '),
-    h1: '1. 배출 현황', h2: '2. 감축목표', h3: '3. 감축수단', h4: '4. 로드맵', h5: '5. 가정과 한계',
+    h1: '1. 배출 현황', h2: '3. 감축목표', h3: '4. 감축수단', h4: '5. 로드맵', h5: '6. 가정과 한계',
     th: { src: '배출원', scope: '범위', act: '활동량', t: 'tCO2e', fsrc: '계수 출처', m: '감축수단', start: '시작', red: '감축(t/년)', capex: (u: string) => `투자(${u})`, saving: (u: string) => `연 절감(${u})` },
     sum: (s1: string, s2: string) => `합계 (Scope 1 ${s1} / Scope 2 ${s2})`,
     target: (l: string, b: number, y: number, p: number, v: string, c: boolean) => `${l}: ${b}년 대비 ${y}년까지 ${p}% 감축, 목표 배출량 ${v} tCO2e${c ? '' : ' (감축률 확인 필요)'}.`,
@@ -51,14 +51,14 @@ const ko = {
   nav: { home: '처음 화면', prev: '이전 단계', next: (s: string) => `다음 단계: ${s}` },
   csv: { item: '항목', value: '값', unit: '단위', basis: '근거', company: '회사명', baseYear: '기준연도', s1: 'Scope 1 배출량', s1b: '연료·냉매 × 국가 계수', s2: 'Scope 2 배출량(위치 기반)', s2b: '전력 × 국가 전력 배출계수', total: 'Scope 1·2 합계', src: (l: string) => `배출원: ${l}`, ruleBasis: '감축목표 기준', toConfirm: '감축률 확인 필요',
     target: '감축목표', targetText: (b: number, y: number, p: number) => `${b}년 대비 ${y}년 ${p}% 감축`, targetE: '목표연도 배출량', gap: '목표연도 격차', gapB: '로드맵 이행 시', tool: '산정 도구', file: '탄소자료', xfile: '감축로드맵',
-    sheets: ['배출 현황', '감축수단', '로드맵'], year: '연도', tpath: '목표 경로(tCO2e)', ppath: '이행 경로(tCO2e)', status: '확인 상태' },
+    sheets: ['배출 현황', '감축수단', '로드맵', '산정근거'], year: '연도', tpath: '목표 경로(tCO2e)', ppath: '이행 경로(tCO2e)', status: '확인 상태' },
 };
 
 const en: typeof ko = {
   appName: 'KYNES Net-Zero Roadmap', appSub: 'Open-source target & roadmap tool', pillLocal: 'Stored in your browser · nothing sent', sample: 'Sample data', oss: 'GitHub',
   steps: ['Start', 'Company', 'Energy use', 'Emissions', 'Target', 'Measures', 'Roadmap', 'Support', 'Report'],
   stepTitle: ['', 'Company and base year', 'Energy use', 'Emissions', 'Reduction target', 'Reduction measures', 'Roadmap', 'Support programmes', 'Report preview'],
-  stepDesc: ['', 'Company name, sector, number of sites and base year.', 'Electricity, fuel and refrigerant use, in the units on your bills.', 'Total emissions, Scope 1·2 split and the largest sources.', 'Choose a target framework to calculate the target emissions.', 'Reductions, investment and savings per measure.', 'Year-by-year emissions pathway and cumulative cash flow.', 'Government support programmes you may be able to use.', 'Save an A4 report, Excel workbook or CSV for customer questionnaires.'],
+  stepDesc: ['', 'Company name, sector, number of sites and base year.', 'Electricity, fuel and refrigerant use, in the units on your bills.', 'Total emissions, Scope 1·2 split and the largest sources.', 'Choose a target framework to calculate the target emissions.', 'Reductions, investment and savings per measure.', 'Year-by-year emissions pathway and cumulative cash flow.', 'Government support programmes you may be able to use.', 'Save an A4 report, an Excel workbook with questionnaire templates, CSV files or a verification package.'],
   stepCount: (n, of) => `Step ${n} of ${of}`,
   sampleBadge: (name) => `Sample data · ${name}`,
   start: {
@@ -90,7 +90,7 @@ const en: typeof ko = {
     legendT: 'Target pathway (dashed)', legendP: 'Planned pathway (solid)', lt: 'target pathway', lp: 'planned pathway' },
   pg: { hint: 'Calls and conditions change every year. Check the official notice before applying.', link: 'Notice', checked: (d) => `checked ${d}`, none: 'No curated support programmes for this country yet. Suggestions are welcome as GitHub issues.' },
   rp: { pdf: 'Save PDF', xlsx: 'Save Excel', csv: 'CSV for customers', title: 'GHG reduction target and roadmap', sampleTag: '(sample data)', noName: 'Company name not set', meta: (s, y, d) => [s, `base year ${y}`, `prepared ${d}`].filter(Boolean).join(' · '),
-    h1: '1. Emissions', h2: '2. Reduction target', h3: '3. Measures', h4: '4. Roadmap', h5: '5. Assumptions and limitations',
+    h1: '1. Emissions', h2: '3. Reduction target', h3: '4. Measures', h4: '5. Roadmap', h5: '6. Assumptions and limitations',
     th: { src: 'Source', scope: 'Scope', act: 'Activity', t: 'tCO2e', fsrc: 'Factor source', m: 'Measure', start: 'Start', red: 'Reduction (t/yr)', capex: (u) => `Investment (${u})`, saving: (u) => `Saving/yr (${u})` },
     sum: (s1, s2) => `Total (Scope 1 ${s1} / Scope 2 ${s2})`,
     target: (l, b, y, p, v, c) => `${l}: −${p}% by ${y} from ${b}, target ${v} tCO2e${c ? '' : ' (reduction rate to be confirmed)'}.`,
@@ -105,11 +105,114 @@ const en: typeof ko = {
   nav: { home: 'Home', prev: 'Back', next: (s) => `Next: ${s}` },
   csv: { item: 'Item', value: 'Value', unit: 'Unit', basis: 'Basis', company: 'Company', baseYear: 'Base year', s1: 'Scope 1 emissions', s1b: 'fuel and refrigerants × national factors', s2: 'Scope 2 emissions (location-based)', s2b: 'electricity × national grid factor', total: 'Scope 1·2 total', src: (l) => `Source: ${l}`, ruleBasis: 'Target framework', toConfirm: 'reduction rate to be confirmed',
     target: 'Reduction target', targetText: (b, y, p) => `−${p}% by ${y} from ${b}`, targetE: 'Target-year emissions', gap: 'Target-year gap', gapB: 'with roadmap', tool: 'Tool', file: 'carbon-data', xfile: 'roadmap',
-    sheets: ['Emissions', 'Measures', 'Roadmap'], year: 'Year', tpath: 'Target pathway (tCO2e)', ppath: 'Planned pathway (tCO2e)', status: 'Status' },
+    sheets: ['Emissions', 'Measures', 'Roadmap', 'Calculation basis'], year: 'Year', tpath: 'Target pathway (tCO2e)', ppath: 'Planned pathway (tCO2e)', status: 'Status' },
 };
 
-export const DICT = { ko, en };
-export type Dict = typeof ko;
+
+const koX = {
+  extra: {
+    h: '추가 정보 (선택)',
+    hint: '원청 질의서의 집약도·조직경계 항목과 SBTi 중소기업 자격 점검에 쓰입니다. 비워 둔 항목은 "미산정" 또는 "확인 필요"로 표시합니다. 환율에는 기본값이 없으며 입력한 값을 그대로 씁니다.',
+    boundary: '조직경계 접근법', boundaryOpts: { '': '선택 안 함', operational: '운영통제', financial: '재무통제', equity: '지분율' } as Record<string, string>,
+    employees: '종업원 수(명)', revenue: (u: string) => `연 매출액(${u})`, assets: (u: string) => `총자산(${u})`, eurRate: (cur: string) => `환율(1 EUR당 ${cur})`,
+    s2m: 'Scope 2 시장 기반 배출량(tCO2e)', s2mHint: '시장 기반 Scope 2는 이 도구가 산정하지 않습니다. 별도로 산정한 값이 있을 때만 입력하며, 내보내기에는 "사용자 입력"으로 표시합니다.',
+  },
+  lg: {
+    h: '2. 산정 근거', title: '산정 근거표', hint: '배출원마다 활동량, 적용 배출계수, 계수 출처와 버전, 산식을 기록합니다. 같은 입력과 같은 계수 버전이면 같은 결과가 나옵니다.',
+    show: '산정 근거표 보기',
+    th: { src: '배출원', scope: '범위', qty: '활동량', factor: '배출계수', status: '계수 상태', source: '출처 · 버전', formula: '산식', t: 'tCO2e', id: '계수 ID', gwp: 'GWP', profile: '계수 기준', url: '출처 URL' },
+    meta: (profile: string, gwp: string, dataset: string, engine: string) => `계수 기준 ${profile} · GWP ${gwp} · 데이터셋 ${dataset} · 산정 엔진 v${engine}`,
+    file: '산정근거', csv: '산정 근거 CSV',
+  },
+  fp: { label: '재현 확인 코드', pending: '계산 중', hint: '입력값, 사용한 배출계수와 버전, 계수 데이터셋, 엔진 버전을 정규화한 JSON의 SHA-256 값 앞 12자리입니다. 회사명과 작성일은 포함하지 않습니다. 같은 입력이면 어느 컴퓨터에서 계산해도 같은 코드가 나옵니다.' },
+  vp: {
+    save: '검증 패키지 저장', check: '검증 패키지 확인', file: '검증패키지', h: '검증 패키지 확인 결과',
+    hint: '검증 패키지(JSON)에는 입력값, 실제로 쓴 배출계수와 출처, 결과, 재현 확인 코드가 들어 있습니다. 검증인이나 원청이 이 파일을 불러오면 브라우저 안에서 다시 계산해 일치 여부를 확인합니다. 파일은 외부로 전송되지 않습니다.',
+    reproduced: '패키지 안의 계수로 다시 계산한 결과', intact: '재현 확인 코드 (패키지 내용 기준)', current: '현재 데이터셋으로 다시 계산한 결과', currentCode: '재현 확인 코드 (현재 데이터셋·엔진 기준)',
+    match: '일치', mismatch: '불일치', stated: '기록된 코드', recomputed: '다시 계산한 코드', created: '작성 시각', company: '회사명',
+    engineChanged: (a: string, b: string) => `엔진 버전이 다릅니다 (${a} → ${b}). 계수가 같아도 코드는 달라집니다.`,
+    datasetChanged: (a: string, b: string) => `계수 데이터셋 버전이 다릅니다 (${a} → ${b}).`,
+    diffs: '계수 차이', noDiffs: '사용한 계수는 현재 데이터셋의 값·단위·출처 버전과 같습니다.',
+    kind: { missing: '현재 데이터셋에 없음', value: '계수값', unit: '단위', 'source-version': '출처 버전', status: '확인 상태' } as Record<string, string>,
+    diffTh: { id: '계수 ID', kind: '항목', before: '패키지', after: '현재' },
+    bad: '검증 패키지 형식이 아닙니다.', noProfile: '이 패키지의 국가·계수 기준을 현재 앱에서 찾지 못해 패키지 안의 계수로만 확인했습니다.',
+    summaryOk: '패키지 안의 입력값과 계수로 같은 결과와 같은 재현 확인 코드가 나옵니다.', summaryBad: '패키지 내용과 기록된 결과 또는 코드가 일치하지 않습니다.',
+  },
+  q: {
+    status: { calculated: '산정', user: '사용자 입력', 'not-calculated': '미산정' } as Record<string, string>,
+    th: { id: '항목 ID', name: '항목명', value: '값', unit: '단위', status: '상태', ref: '근거 (문서·조항)', note: '비고' },
+    source: '출처', unverifiedId: '문항 번호 미확인', period: (y: number) => `${y}년 (역년, 기준연도)`,
+    method: (boundary: string, profile: string) => `활동량 × 배출계수 (산정 근거표 참조). 조직경계: ${boundary || '미지정'}. 계수 기준: ${profile}. Scope 2는 위치 기반.`,
+    tool: (v: string) => `KYNES 감축 로드맵 v${v} (오픈소스, https://github.com/kynes-institute/netzero-roadmap)`,
+    targetText: (b: number, y: number, p: number) => `Scope 1·2 절대량 ${b}년 대비 ${y}년까지 ${p}% 감축`,
+    intro: '엑셀 파일에는 원청 공통 양식, EFRAG VSME B3, KSSB 2호 지표, CDP SME 시트가 함께 들어갑니다. 이 도구가 산정하지 않는 항목은 값을 비우고 "미산정"으로 표시합니다.',
+  },
+  sb: {
+    h: 'SBTi 중소기업 사전점검', sheet: 'SBTi 사전점검',
+    hint: 'SBTi 중소기업 FAQ v6.2(2026년 7월)와 목표 검증 신청 체크리스트 v4.1(2026년 7월)의 기준으로 현재 입력값을 점검합니다. 입력하지 않은 항목은 "확인 필요"로 둡니다. 이 점검은 참고용이며 SBTi 검증을 대체하지 않습니다.',
+    status: { met: '충족', 'not-met': '미충족', check: '확인 필요' } as Record<string, string>,
+    th: { c: '기준', s: '상태', o: '확인값', r: '근거 조항' },
+    qs: { fiOg: '금융기관·석유가스 부문 여부', sector: '부문별 기준(SDA 등) 적용 대상 여부', subsidiary: '기업 경로 대상 모회사의 자회사 여부', flag: '의무 FLAG 부문 여부' },
+    opt: { '': '미입력', yes: '해당', no: '해당 없음' } as Record<string, string>,
+    sub: { employees: (n: number) => `종업원 ${n}명 미만`, turnover: (v: number) => `매출액 €${v / 1e6}m 미만`, assets: (v: number) => `총자산 €${v / 1e6}m 미만`, flag: () => '의무 FLAG 부문 아님' },
+    eurNote: '매출액·총자산은 회사 정보 단계에서 입력한 환율로 EUR 환산합니다. 환율이 없으면 해당 조건은 "확인 필요"입니다.',
+    ruleNote: (rule: string) => `감축률 점검에는 목표 단계에서 선택한 기준(${rule})의 감축률을 씁니다.`,
+  },
+};
+
+const enX: typeof koX = {
+  extra: {
+    h: 'Additional information (optional)',
+    hint: 'Used for intensity and boundary fields in customer questionnaires and for the SBTi SME eligibility pre-check. Empty fields are shown as "not calculated" or "to check". There is no default exchange rate; the value you enter is used as is.',
+    boundary: 'Consolidation approach', boundaryOpts: { '': 'not selected', operational: 'Operational control', financial: 'Financial control', equity: 'Equity share' },
+    employees: 'Employees (headcount)', revenue: (u) => `Annual revenue (${u})`, assets: (u) => `Total assets (${u})`, eurRate: (cur) => `Exchange rate (${cur} per 1 EUR)`,
+    s2m: 'Scope 2 market-based (tCO2e)', s2mHint: 'This tool does not calculate market-based Scope 2. Enter a value only if you have calculated it separately; exports label it "user input".',
+  },
+  lg: {
+    h: '2. Calculation basis', title: 'Calculation ledger', hint: 'For each source: activity quantity, emission factor, factor source and version, and the formula. The same inputs and factor version always give the same result.',
+    show: 'Show calculation ledger',
+    th: { src: 'Source', scope: 'Scope', qty: 'Activity', factor: 'Emission factor', status: 'Factor status', source: 'Source · version', formula: 'Formula', t: 'tCO2e', id: 'Factor ID', gwp: 'GWP', profile: 'Factor set', url: 'Source URL' },
+    meta: (profile, gwp, dataset, engine) => `Factor set ${profile} · GWP ${gwp} · dataset ${dataset} · engine v${engine}`,
+    file: 'calculation-basis', csv: 'Calculation basis CSV',
+  },
+  fp: { label: 'Reproducibility code', pending: 'computing', hint: 'First 12 hex characters of the SHA-256 of a canonical JSON of the inputs, the emission factors used with their versions, the factor dataset and the engine version. Company name and date are not included. The same inputs give the same code on any computer.' },
+  vp: {
+    save: 'Save verification package', check: 'Check verification package', file: 'verification-package', h: 'Verification package check',
+    hint: 'A verification package (JSON) holds the inputs, the emission factors actually used with sources, the results and the reproducibility code. A verifier or customer can open it here and the browser recalculates and compares. The file is never uploaded.',
+    reproduced: 'Results recalculated with the factors in the package', intact: 'Reproducibility code (package contents)', current: 'Results recalculated with the current dataset', currentCode: 'Reproducibility code (current dataset and engine)',
+    match: 'match', mismatch: 'mismatch', stated: 'stated code', recomputed: 'recalculated code', created: 'Created', company: 'Company',
+    engineChanged: (a, b) => `Engine version differs (${a} → ${b}); the code changes even if factors are the same.`,
+    datasetChanged: (a, b) => `Factor dataset version differs (${a} → ${b}).`,
+    diffs: 'Factor differences', noDiffs: 'The factors used have the same value, unit and source version in the current dataset.',
+    kind: { missing: 'not in current dataset', value: 'factor value', unit: 'unit', 'source-version': 'source version', status: 'status' },
+    diffTh: { id: 'Factor ID', kind: 'Field', before: 'Package', after: 'Current' },
+    bad: 'This is not a verification package.', noProfile: 'The country or factor set of this package is not available in this app; only the factors inside the package were checked.',
+    summaryOk: 'The inputs and factors in the package reproduce the stated results and code.', summaryBad: 'The package contents do not reproduce the stated results or code.',
+  },
+  q: {
+    status: { calculated: 'calculated', user: 'user input', 'not-calculated': 'not calculated' },
+    th: { id: 'Field ID', name: 'Field', value: 'Value', unit: 'Unit', status: 'Status', ref: 'Reference (document · section)', note: 'Note' },
+    source: 'Source', unverifiedId: 'question number not confirmed', period: (y) => `${y} (calendar year, base year)`,
+    method: (boundary, profile) => `Activity × emission factor (see calculation ledger). Boundary: ${boundary || 'not specified'}. Factor set: ${profile}. Scope 2 location-based.`,
+    tool: (v) => `KYNES Net-Zero Roadmap v${v} (open source, https://github.com/kynes-institute/netzero-roadmap)`,
+    targetText: (b, y, p) => `Absolute Scope 1·2 −${p}% by ${y} from ${b}`,
+    intro: 'The Excel file also contains sheets for a generic supplier template, EFRAG VSME B3, KSSB No. 2 and CDP SME. Fields this tool does not calculate are left blank and marked "not calculated".',
+  },
+  sb: {
+    h: 'SBTi SME pre-check', sheet: 'SBTi pre-check',
+    hint: 'Checks the current inputs against the SBTi SME FAQs v6.2 (July 2026) and the Target Validation Application Checklist for SMEs v4.1 (July 2026). Items without input are shown as "to check". This is indicative and does not replace SBTi validation.',
+    status: { met: 'met', 'not-met': 'not met', check: 'to check' },
+    th: { c: 'Criterion', s: 'Status', o: 'Observed', r: 'Reference' },
+    qs: { fiOg: 'Financial institution or oil & gas', sector: 'Required to use sector-specific criteria (e.g. SDA)', subsidiary: 'Subsidiary of a parent in the corporate route', flag: 'Mandatory FLAG sector' },
+    opt: { '': 'not entered', yes: 'yes', no: 'no' },
+    sub: { employees: (n) => `fewer than ${n} employees`, turnover: (v) => `turnover below €${v / 1e6}m`, assets: (v) => `total assets below €${v / 1e6}m`, flag: () => 'not in a mandatory FLAG sector' },
+    eurNote: 'Revenue and total assets are converted to EUR with the exchange rate entered in the Company step. Without a rate these conditions stay "to check".',
+    ruleNote: (rule) => `The ambition check uses the reduction of the framework selected above (${rule}).`,
+  },
+};
+
+export const DICT = { ko: { ...ko, ...koX }, en: { ...en, ...enX } };
+export type Dict = typeof ko & typeof koX;
 export function detectLang(): Lang {
   const saved = localStorage.getItem('kynes-roadmap-lang');
   if (saved === 'ko' || saved === 'en') return saved;

@@ -1,19 +1,27 @@
 import './styles.css';
-import { computeEmissions, computeTarget, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy } from '../src/core/index.ts';
-import type { EmissionFactor, Measure, TargetRule } from '../src/core/index.ts';
+import { computeEmissions, computeTarget, buildMilestonePathway, cashflow, breakEvenYear, simplePayback, estimateFromEnergy, buildLedger, canonicalJson, fingerprintPayload, computeFingerprint, buildVerificationPackage, verifyPackage, buildFacts, fillQuestionnaire, precheckSbtiSme } from '../src/core/index.ts';
+import type { ActivityInput, CalculationSpec, EmissionFactor, Measure, TargetRule, QuestionnaireDef, SbtiCriteriaSet, PrecheckItem, VerificationResult } from '../src/core/index.ts';
+import qGeneric from '../data/questionnaires/generic-supplier.json' with { type: 'json' };
+import qVsme from '../data/questionnaires/vsme-b3.json' with { type: 'json' };
+import qKssb from '../data/questionnaires/kssb-s2.json' with { type: 'json' };
+import qCdp from '../data/questionnaires/cdp-sme.json' with { type: 'json' };
+import sbtiData from '../data/sbti-sme-criteria.json' with { type: 'json' };
 import rulesData from '../data/target-rules.json' with { type: 'json' };
 import measureTemplates from '../data/measures.kr.json' with { type: 'json' };
 import sample from '../design/sample-company.json' with { type: 'json' };
 import pkg from '../package.json' with { type: 'json' };
 import { hbar, lines, columns, esc } from './charts.ts';
-import { downloadCsv, downloadXlsx } from './export.ts';
+import { downloadCsv, downloadXlsx, downloadText, ledgerCsv, ledgerSheet, questionnaireSheet, precheckSheet } from './export.ts';
 import { DICT, detectLang, type Lang } from './i18n.ts';
 import { COUNTRIES, countryList, type Country } from './countries.ts';
 
 export interface UIMeasure { id: string; name: string; startYear: number; reductionT: number; capex: number; saving: number }
 export interface State {
   v: 2; step: number; isSample: boolean; country: string; profile: string; ruleId: string;
-  company: { name: string; sector: string; sites: number; baseYear: number };
+  company: { name: string; sector: string; sites: number; baseYear: number; employees?: number; revenue?: number; assets?: number; eurRate?: number; boundary?: string };
+  sbti?: Partial<Record<'fiOg' | 'sector' | 'subsidiary' | 'flag', string>>;
+  /** Market-based Scope 2 entered by the user; not calculated by the tool. */
+  scope2Market?: number;
   activity: Record<string, number>; measures: UIMeasure[]; subsidyPct: number; growthPct: number; longTerm?: boolean;
   prices?: Record<string, number | undefined>;
   helper?: { row: number; changes: Record<string, number>; elecAdd: number };
@@ -21,6 +29,8 @@ export interface State {
 
 const KEY = 'kynes-roadmap-v1';
 const rules = rulesData as (TargetRule & { labelEn?: string; noteEn?: string })[];
+const QUESTIONNAIRES = [qGeneric, qVsme, qKssb, qCdp] as QuestionnaireDef[];
+const sbtiSet = sbtiData as SbtiCriteriaSet;
 let L: Lang = detectLang();
 let T = DICT[L];
 
@@ -30,7 +40,7 @@ function sampleState(): State {
   const nm = (m: any) => (L === 'en' ? m.nameEn ?? m.name : m.name);
   return {
     v: 2, step: 3, isSample: true, country: 'KR', profile: 'kr-ets4-sar', ruleId: rules[0].id,
-    company: { name: L === 'en' ? sample.company.nameEn : sample.company.name, sector: L === 'en' ? sample.company.sectorEn : sample.company.sector, sites: 1, baseYear: sample.baseYear },
+    company: { name: L === 'en' ? sample.company.nameEn : sample.company.name, sector: L === 'en' ? sample.company.sectorEn : sample.company.sector, sites: 1, baseYear: sample.baseYear, employees: sample.company.employees, revenue: sample.company.revenue_krw_100m * 10000 },
     activity: { electricity: sample.activity.electricity_MWh * 1000, 'city-gas': sample.activity.cityGas_thousandNm3 * 1000, 'diesel-mobile': sample.activity.diesel_kL * 1000, 'refrigerant-r-410a': 14.5 },
     measures: [
       ...sample.measures.map((m, i) => ({ id: `m${i}`, name: nm(m), startYear: m.startYear, reductionT: m.reduction_t, capex: m.capex_10k_krw, saving: m.saving_10k_krw_per_yr })),
@@ -64,15 +74,25 @@ const n = (v: number, d = 0) => (Number.isFinite(v) ? v : 0).toLocaleString(numL
 const money = (v: number) => new Intl.NumberFormat(numLocale(), { style: 'currency', currency: C().currency, notation: 'compact', maximumFractionDigits: 1 }).format(v);
 const moneyUnit = () => (L === 'ko' ? C().money.ko : C().money.en);
 const chartScale = () => (C().currency === 'KRW' ? (L === 'ko' ? { div: 1e8, label: '억원' } : { div: 1e6, label: 'KRW m' }) : { div: 1e3, label: `${C().currency === 'GBP' ? '£' : '$'}k` });
-const factors = (): EmissionFactor[] => (C().profiles[S.profile] ?? C().profiles[C().defaultProfile]).factors;
+const profile = () => C().profiles[S.profile] ?? C().profiles[C().defaultProfile];
+const factors = (): EmissionFactor[] => profile().factors;
 const flabel = (f: { label: string; labelEn?: string }) => (L === 'en' ? f.labelEn ?? f.label : f.label);
 const rule = () => rules.find((r) => r.id === S.ruleId) ?? rules[0];
 const rlabel = (r: (typeof rules)[number]) => (L === 'en' ? r.labelEn ?? r.label : r.label);
 const rnote = (r: (typeof rules)[number]) => (L === 'en' ? r.noteEn ?? r.note : r.note) ?? '';
 
+/** Activity in factor units; 12 significant digits remove unit-conversion floating noise. */
+function calcInputs(): ActivityInput[] {
+  return C().inputs.filter((i) => (S.activity[i.factorId] ?? 0) > 0).map((i) => ({ factorId: i.factorId, amount: Number((S.activity[i.factorId] * i.toFactor).toPrecision(12)) }));
+}
+function spec(): CalculationSpec {
+  const c = C();
+  return { engineVersion: pkg.version, country: c.id, profile: C().profiles[S.profile] ? S.profile : c.defaultProfile, gwp: profile().gwp ?? '', dataset: { id: c.datasetId, version: c.datasetVersion }, baseYear: S.company.baseYear, inputs: calcInputs() };
+}
+
 export function calc() {
   const c = C();
-  const inputs = c.inputs.filter((i) => (S.activity[i.factorId] ?? 0) > 0).map((i) => ({ factorId: i.factorId, amount: S.activity[i.factorId] * i.toFactor }));
+  const inputs = calcInputs();
   const em = computeEmissions(inputs, factors());
   em.lines.forEach((l) => { const f = factors().find((x) => x.id === l.factorId); if (f) l.label = flabel(f); });
   let target = null; let targetError = '';
@@ -87,6 +107,124 @@ export function calc() {
   const nearGap = path && target ? Math.max(0, (path.points.find((p) => p.year === target.targetYear)?.plannedPath ?? 0) - target.targetEmissions) : 0;
   const cf = target ? cashflow(measures, target.baseYear + 1, target.targetYear + 5, S.subsidyPct) : [];
   return { em, target, longTarget, targetError, measures, path, nearGap, cf, be: breakEvenYear(cf) };
+}
+
+const ledger = (em = calc().em) => buildLedger(em.lines, factors(), { profile: spec().profile, gwp: profile().gwp ?? '' });
+
+// Reproducibility code: computed asynchronously (Web Crypto) and written into [data-fp] elements.
+let fpCache = { key: '', hex: '' };
+function fingerprintShort(): string {
+  const sp = spec(); const f = factors();
+  const key = canonicalJson(fingerprintPayload(sp, f));
+  if (fpCache.key === key) return fpCache.hex.slice(0, 12);
+  void computeFingerprint(sp, f).then((fp) => { fpCache = { key, hex: fp.hex }; document.querySelectorAll('[data-fp]').forEach((el) => { el.textContent = fp.short; }); });
+  return '';
+}
+const fpTag = () => { const v = fingerprintShort(); return `<code class="fp" data-fp>${v || T.fp.pending}</code>`; };
+async function fingerprintAsync(): Promise<string> { return (await computeFingerprint(spec(), factors())).short; }
+
+const toEur = (v?: number) => (v && S.company.eurRate && S.company.eurRate > 0 ? (v * C().money.mult) / S.company.eurRate : undefined);
+
+function questionnaireFacts(fp: string) {
+  const { em, target } = calc(); const c = S.company; const prof = profile();
+  const rows = ledger(em);
+  const boundary = c.boundary ? T.extra.boundaryOpts[c.boundary] : '';
+  return buildFacts({
+    companyName: c.name, period: T.q.period(c.baseYear), baseYear: c.baseYear, boundary: boundary || undefined, emissions: em,
+    scope2Market: S.scope2Market, revenue: c.revenue ? c.revenue * C().money.mult : undefined, turnoverEur: toEur(c.revenue),
+    target: target ? { text: `${T.q.targetText(target.baseYear, target.targetYear, target.reductionPct)} (${rlabel(rule())})`, emissions: target.targetEmissions } : undefined,
+    factorBasis: `${flabel(prof)} · ${C().dataset}`, gwp: prof.gwp ?? '',
+    factorsUsed: rows.map((r) => `${r.factorId}: ${r.factorValue} ${r.factorUnit} (${r.sourceTitle}, ${r.sourceVersion})`).join('; '),
+    method: T.q.method(boundary, flabel(prof)), initiatives: S.measures.map((m) => m.name).join('; ') || undefined,
+    fingerprint: fp || undefined, tool: T.q.tool(pkg.version),
+  });
+}
+
+function precheck(): PrecheckItem[] {
+  const { em, target } = calc(); const c = S.company; const sb = S.sbti ?? {};
+  const yn = (v?: string) => (v === 'yes' ? true : v === 'no' ? false : undefined);
+  return precheckSbtiSme(sbtiSet, {
+    scope1: em.scope1, scope2Location: em.scope2, scope2LocationBased: em.lines.some((l) => l.scope === 2),
+    employees: c.employees, turnoverEur: toEur(c.revenue), totalAssetsEur: toEur(c.assets),
+    flagMandatory: yn(sb.flag), fiOrOilGas: yn(sb.fiOg), sectorSpecific: yn(sb.sector), subsidiaryOfCorporate: yn(sb.subsidiary),
+    boundarySelected: !!c.boundary, baseYear: c.baseYear, targetYear: target?.targetYear, reductionPct: target?.reductionPct,
+  });
+}
+const SUB_LABEL: Record<string, (t: SbtiCriteriaSet['thresholds']) => string> = {
+  employees: (t) => T.sb.sub.employees(t.employeesMax), turnover: (t) => T.sb.sub.turnover(t.turnoverEurMax), assets: (t) => T.sb.sub.assets(t.assetsEurMax), flag: () => T.sb.sub.flag(),
+};
+const stBadge = (s: string) => `<span class="st st--${s === 'met' ? 'verified' : s === 'not-met' ? 'bad' : 'partial'}">${T.sb.status[s]}</span>`;
+
+function precheckPanel(): string {
+  const items = precheck(); const sb = S.sbti ?? {};
+  const sel = (k: keyof typeof T.sb.qs) => `<label>${T.sb.qs[k]}<select data-bind="sbti.${k}">${Object.entries(T.sb.opt).map(([v, l]) => `<option value="${v}" ${(sb[k] ?? '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  const rows = items.map((it) => `<tr data-crit="${it.id}" data-status="${it.status}"><td>${esc(L === 'en' ? it.labelEn : it.label)}${it.sub ? `<ul class="sub">${it.sub.map((x) => `<li>${stBadge(x.status)} ${esc(SUB_LABEL[x.id](sbtiSet.thresholds))} <span class="src">${esc(x.observed)}</span></li>`).join('')}</ul>` : ''}</td><td>${stBadge(it.status)}</td><td class="tab">${esc(it.observed)}</td><td class="src">${esc(it.ref)}</td></tr>`).join('');
+  const src = Object.values(sbtiSet.sources).map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.version ?? '')})`).join(' · ');
+  return `<section class="card precheck" id="sbti-precheck"><h2>${T.sb.h}</h2><p class="hint">${T.sb.hint}</p>
+    <div class="form form--inline">${sel('fiOg')}${sel('sector')}${sel('subsidiary')}${sel('flag')}</div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>${T.sb.th.c}</th><th>${T.sb.th.s}</th><th>${T.sb.th.o}</th><th>${T.sb.th.r}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="src">${T.sb.eurNote} ${esc(T.sb.ruleNote(rlabel(rule())))}</p><p class="src">${T.tg.source}: ${src}</p></section>`;
+}
+
+function ledgerTable(): string {
+  const rows = ledger();
+  if (!rows.length) return `<p class="empty">${T.em.empty}</p>`;
+  const th = T.lg.th;
+  return `<div class="table-wrap"><table class="table table--ledger" id="ledger"><thead><tr><th>${th.src}</th><th>${th.scope}</th><th>${th.formula}</th><th>${th.gwp}</th><th>${th.status}</th><th>${th.source}</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td>${esc(r.label)}<div class="cell-help">${esc(r.factorId)}</div></td><td>Scope ${r.scope}</td><td class="tab formula">${esc(r.formula)}</td><td>${esc(r.gwp)}</td><td><span class="st st--${r.factorStatus}">${T.status[r.factorStatus]}</span></td><td class="src"><a href="${r.sourceUrl}" target="_blank" rel="noopener">${esc(r.sourceTitle)}</a><br>${esc(r.sourceVersion)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+let verifyState: { res: VerificationResult; stated: string; recomputed: string; meta: string; note: string } | null = null;
+function verifyPanel(): string {
+  if (!verifyState) return '';
+  const { res, meta, note } = verifyState; const v = T.vp;
+  const yes = (b: boolean | undefined) => `<span class="st st--${b ? 'verified' : 'bad'}">${b ? v.match : v.mismatch}</span>`;
+  const cur = res.current;
+  return `<section class="card verify no-print" id="verify-result" data-ok="${res.ok}"><h3>${v.h}</h3><p>${res.ok ? v.summaryOk : v.summaryBad}</p><p class="src">${meta}</p>
+    <dl class="vlist"><dt>${v.reproduced}</dt><dd data-v="reproduced">${yes(res.resultsReproduced)}</dd><dt>${v.intact}</dt><dd data-v="intact">${yes(res.fingerprintIntact)} <span class="src">${v.stated} <code>${esc(verifyState.stated)}</code></span></dd>
+    ${cur ? `<dt>${v.current}</dt><dd data-v="current">${yes(cur.resultsMatch)}</dd><dt>${v.currentCode}</dt><dd data-v="current-code">${yes(cur.fingerprintMatch)} <span class="src">${v.recomputed} <code>${esc(cur.fingerprint.slice(0, 12))}</code></span></dd>` : ''}</dl>
+    ${note ? `<p class="warn">${esc(note)}</p>` : ''}
+    ${cur ? (res.factorDiffs.length ? `<h4>${v.diffs}</h4><div class="table-wrap"><table class="table" id="factor-diffs"><thead><tr><th>${v.diffTh.id}</th><th>${v.diffTh.kind}</th><th>${v.diffTh.before}</th><th>${v.diffTh.after}</th></tr></thead><tbody>${res.factorDiffs.map((d) => `<tr><td>${esc(d.factorId)}</td><td>${v.kind[d.kind]}</td><td class="tab">${esc(d.before)}</td><td class="tab">${esc(d.after)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="hint">${v.noDiffs}</p>`) : ''}
+    ${res.errors.length ? `<p class="warn">${esc(res.errors.join('; '))}</p>` : ''}</section>`;
+}
+
+async function checkPackage(text: string) {
+  let data: any;
+  try { data = JSON.parse(text); } catch { alert(T.vp.bad); return; }
+  const country = COUNTRIES[data?.calculation?.country];
+  const prof = country?.profiles[data?.calculation?.profile];
+  const res = await verifyPackage(data, prof ? { factors: prof.factors, engineVersion: pkg.version, dataset: { id: country.datasetId, version: country.datasetVersion } } : undefined);
+  if (res.errors[0] === 'schema' || res.errors[0] === 'incomplete') { alert(T.vp.bad); return; }
+  const notes: string[] = [];
+  if (!prof) notes.push(T.vp.noProfile);
+  if (res.current?.engineChanged) notes.push(T.vp.engineChanged(data.calculation.engineVersion, pkg.version));
+  if (res.current?.datasetChanged) notes.push(T.vp.datasetChanged(`${data.calculation.dataset.id} ${data.calculation.dataset.version}`, `${country.datasetId} ${country.datasetVersion}`));
+  const meta = [data.company?.name ? `${T.vp.company}: ${esc(data.company.name)}` : '', `${T.vp.created}: ${esc(String(data.createdAt ?? ''))}`, `${esc(data.calculation.country)} · ${esc(data.calculation.profile)} · ${esc(data.calculation.dataset?.id ?? '')} ${esc(data.calculation.dataset?.version ?? '')} · v${esc(data.calculation.engineVersion ?? '')}`].filter(Boolean).join(' · ');
+  verifyState = { res, stated: String(data.fingerprint?.hex ?? '').slice(0, 12), recomputed: res.current?.fingerprint.slice(0, 12) ?? '', meta, note: notes.join(' ') };
+  render();
+  document.getElementById('verify-result')?.scrollIntoView({ block: 'start' });
+}
+
+async function saveVerificationPackage() {
+  const p = await buildVerificationPackage({ spec: spec(), factors: factors(), createdAt: new Date().toISOString(), app: { name: 'KYNES Net-Zero Roadmap', version: pkg.version, url: 'https://github.com/kynes-institute/netzero-roadmap' }, company: { name: S.company.name || undefined, sector: S.company.sector || undefined } });
+  downloadText(JSON.stringify(p, null, 2), 'application/json', fileName(T.vp.file, 'json'));
+}
+
+async function saveXlsx() {
+  const fp = await fingerprintAsync();
+  const { em } = calc(); const facts = questionnaireFacts(fp);
+  const extra = [
+    ledgerSheet(ledger(em), T, { meta: T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version), fp, total: em.total }),
+    ...QUESTIONNAIRES.map((d) => ({ name: L === 'en' ? d.sheetEn : d.sheet, rows: questionnaireSheet(d, fillQuestionnaire(d, facts, L, { currency: C().currency }), T, L, fp) })),
+    { name: T.sb.sheet, rows: precheckSheet(precheck(), T, L, sbtiSet, (id) => SUB_LABEL[id](sbtiSet.thresholds)) },
+  ];
+  await downloadXlsx(S, calc(), T, fileName(T.csv.xfile, 'xlsx'), extra);
+}
+
+async function saveLedgerCsv() {
+  const fp = await fingerprintAsync();
+  downloadText(ledgerCsv(ledger(), T, { meta: T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version), fp, total: calc().em.total }), 'text/csv;charset=utf-8', fileName(T.lg.file, 'csv'));
 }
 
 const head = () => `<div class="step-head"><div class="step-meta"><span class="step-count">${T.stepCount(S.step, T.steps.length - 1)}</span>${S.isSample ? `<span class="badge badge--sample">${esc(T.sampleBadge(S.company.name))}</span>` : ''}</div><h1 class="step-title">${T.stepTitle[S.step]}</h1><p class="step-desc">${T.stepDesc[S.step]}</p></div>`;
@@ -115,8 +253,17 @@ function viewCompany(): string {
     <label>${T.company.sites}<input type="number" min="1" data-bind="company.sites" value="${c.sites}"></label>
     <label>${T.company.baseYear}<select data-bind="company.baseYear">${[2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map((y) => `<option ${y === c.baseYear ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     <label>${T.company.profile}<select data-bind="profile">${Object.entries(co.profiles).map(([id, p]) => `<option value="${id}" ${id === S.profile ? 'selected' : ''}>${esc(flabel(p))}</option>`).join('')}</select></label>
-  </div><p class="hint">${T.company.hint}</p>`;
+  </div><p class="hint">${T.company.hint}</p>
+  <section class="card extra"><h2>${T.extra.h}</h2><p class="hint">${T.extra.hint}</p><div class="form">
+    <label>${T.extra.boundary}<select data-bind="company.boundary">${Object.entries(T.extra.boundaryOpts).map(([v, l]) => `<option value="${v}" ${(c.boundary ?? '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    ${optNum('company.employees', T.extra.employees, c.employees)}
+    ${optNum('company.revenue', T.extra.revenue(moneyUnit()), c.revenue)}
+    ${optNum('company.assets', T.extra.assets(moneyUnit()), c.assets)}
+    ${optNum('company.eurRate', T.extra.eurRate(co.currency), c.eurRate)}
+    ${optNum('scope2Market', T.extra.s2m, S.scope2Market)}
+  </div><p class="hint">${T.extra.s2mHint}</p></section>`;
 }
+const optNum = (bind: string, label: string, v: number | undefined) => `<label>${label}<input type="number" min="0" step="any" data-bind="${bind}" value="${v ?? ''}"></label>`;
 
 function viewEnergy(): string {
   const f = factors();
@@ -148,7 +295,8 @@ function viewTarget(): string {
   <p class="hint">${esc(rnote(r))}</p><p class="src">${T.tg.source}: <a href="${r.source.url}" target="_blank" rel="noopener">${esc(r.source.title)}</a> (${esc(r.source.version ?? '')})</p>
   ${nz ? `<div class="card longterm"><label class="check"><input type="checkbox" data-bind="longTerm" ${S.longTerm ? 'checked' : ''}> ${T.tg.longToggle}</label>
     ${lt ? `<p>${T.tg.longLine(lt.targetYear, n(lt.targetEmissions), lt.reductionPct)}</p>` : ''}
-    <p class="hint">${esc(rnote(nz))}</p><p class="src">${T.tg.source}: <a href="${nz.source.url}" target="_blank" rel="noopener">${esc(nz.source.title)}</a> (${esc(nz.source.version ?? '')})</p></div>` : ''}`;
+    <p class="hint">${esc(rnote(nz))}</p><p class="src">${T.tg.source}: <a href="${nz.source.url}" target="_blank" rel="noopener">${esc(nz.source.title)}</a> (${esc(nz.source.version ?? '')})</p></div>` : ''}
+  ${em.total ? precheckPanel() : ''}`;
 }
 
 function viewMeasures(): string {
@@ -211,9 +359,12 @@ function viewPrograms(): string {
 function viewReport(): string {
   const { em, target, longTarget, path, nearGap, measures, be } = calc();
   const c = S.company; const mu = moneyUnit();
-  return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button></div>
-  <article class="report"><header class="report__cover"><div class="report__eyebrow">${T.rp.title} ${S.isSample ? T.rp.sampleTag : ''}</div><h1>${esc(c.name || T.rp.noName)}</h1><p>${esc(T.rp.meta(c.sector, c.baseYear, new Date().toISOString().slice(0, 10)))}</p></header>
+  return `<div class="no-print">${head()}</div><div class="report-actions no-print"><button class="btn btn--primary" data-act="print">${T.rp.pdf}</button><button class="btn" data-act="xlsx">${T.rp.xlsx}</button><button class="btn" data-act="csv">${T.rp.csv}</button><button class="btn" data-act="ledger-csv">${T.lg.csv}</button><button class="btn" data-act="vp-save">${T.vp.save}</button><button class="btn" data-act="vp-check">${T.vp.check}</button></div>
+  <p class="hint no-print">${T.q.intro} ${T.vp.hint}</p>${verifyPanel()}
+  <article class="report"><header class="report__cover"><div class="report__eyebrow">${T.rp.title} ${S.isSample ? T.rp.sampleTag : ''}</div><h1>${esc(c.name || T.rp.noName)}</h1><p>${esc(T.rp.meta(c.sector, c.baseYear, new Date().toISOString().slice(0, 10)))}</p><p class="fp-line">${T.fp.label} ${fpTag()}</p></header>
   <h2>${T.rp.h1}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.src}</th><th>${T.rp.th.scope}</th><th class="r">${T.rp.th.act}</th><th class="r">${T.rp.th.t}</th><th>${T.rp.th.fsrc}</th></tr></thead><tbody>${em.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Scope ${l.scope}</td><td class="r tab">${n(l.amount, 2)} ${l.unit}</td><td class="r tab">${n(l.tco2e, 1)}</td><td class="src">${esc(l.source.title)} · ${T.status[l.factorStatus]}</td></tr>`).join('')}<tr class="total"><td colspan="3">${T.rp.sum(n(em.scope1), n(em.scope2))}</td><td class="r tab">${n(em.total, 1)}</td><td></td></tr></tbody></table></div>
+  <h2>${T.lg.h}</h2><p class="small">${T.lg.hint}</p><p class="small">${esc(T.lg.meta(flabel(profile()), profile().gwp ?? '', C().dataset, pkg.version))}</p>${ledgerTable()}
+  <p class="small">${T.fp.label} ${fpTag()} — ${T.fp.hint}</p>
   ${target ? `<h2>${T.rp.h2}</h2><p>${esc(T.rp.target(rlabel(rule()), target.baseYear, target.targetYear, target.reductionPct, n(target.targetEmissions), target.confirmed))}</p>` : ''}
   <h2>${T.rp.h3}</h2><div class="table-wrap"><table class="table"><thead><tr><th>${T.rp.th.m}</th><th class="r">${T.rp.th.start}</th><th class="r">${T.rp.th.red}</th><th class="r">${esc(T.rp.th.capex(mu))}</th><th class="r">${esc(T.rp.th.saving(mu))}</th></tr></thead><tbody>${S.measures.map((m) => `<tr><td>${esc(m.name)}</td><td class="r">${m.startYear}</td><td class="r tab">${n(m.reductionT)}</td><td class="r tab">${n(m.capex)}</td><td class="r tab">${n(m.saving)}</td></tr>`).join('')}</tbody></table></div>
   ${path && target ? `<h2>${T.rp.h4}</h2>${lines(path.points.map((p) => ({ year: p.year, a: p.targetPath, b: p.plannedPath })), { a: T.rm.lt, b: T.rm.lp })}<p>${esc(T.rp.gapLine(target.targetYear, n(nearGap), longTarget ? n(path.gapT) : null, money(measures.reduce((s, m) => s + m.capex, 0)), S.subsidyPct, be))}</p>` : ''}
@@ -277,6 +428,10 @@ function setPath(path: string, raw: string) {
   else if (path === 'helper.row') { S.helper = { ...helperState(), row: num(raw) }; }
   else if (path === 'helper.elecAdd') { S.helper = { ...helperState(), elecAdd: num(raw) }; }
   else if (path.startsWith('helper.')) { const h = helperState(); S.helper = { ...h, changes: { ...h.changes, [path.slice(7)]: num(raw) } }; }
+  else if (path === 'company.boundary') { if (raw) S.company.boundary = raw; else delete S.company.boundary; }
+  else if (['company.employees', 'company.revenue', 'company.assets', 'company.eurRate'].includes(path)) { const k = path.split('.')[1] as 'employees'; const v = Number(raw); if (raw === '' || !Number.isFinite(v) || v < 0) delete S.company[k]; else S.company[k] = v; }
+  else if (path === 'scope2Market') { const v = Number(raw); if (raw === '' || !Number.isFinite(v) || v < 0) delete S.scope2Market; else S.scope2Market = v; }
+  else if (path.startsWith('sbti.')) { S.sbti = { ...(S.sbti ?? {}), [path.slice(5)]: raw }; }
   else if (path.startsWith('company.')) { const k = path.split('.')[1] as keyof State['company']; (S.company as any)[k] = k === 'name' || k === 'sector' ? raw : num(raw); }
 }
 
@@ -296,8 +451,11 @@ document.addEventListener('click', (e) => {
   else if (act === 'save-file') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = fileName(T.side.fileSuffix, 'json'); a.click(); return; }
   else if (act === 'load-file') { (document.getElementById('file-input') as HTMLInputElement).click(); return; }
   else if (act === 'print') { window.print(); return; }
-  else if (act === 'csv') { downloadCsv(S, calc(), T, fileName(T.csv.file, 'csv'), pkg.version); return; }
-  else if (act === 'xlsx') { void downloadXlsx(S, calc(), T, fileName(T.csv.xfile, 'xlsx')); return; }
+  else if (act === 'csv') { void fingerprintAsync().then((fp) => downloadCsv(S, calc(), T, fileName(T.csv.file, 'csv'), pkg.version, fp)); return; }
+  else if (act === 'xlsx') { void saveXlsx(); return; }
+  else if (act === 'ledger-csv') { void saveLedgerCsv(); return; }
+  else if (act === 'vp-save') { void saveVerificationPackage(); return; }
+  else if (act === 'vp-check') { (document.getElementById('verify-input') as HTMLInputElement).click(); return; }
   else if (t.dataset.go) S.step = +t.dataset.go;
   else if (t.dataset.goRel) S.step = Math.min(T.steps.length - 1, Math.max(1, S.step + +t.dataset.goRel));
   else if (t.dataset.del) S.measures.splice(+t.dataset.del, 1);
@@ -313,13 +471,17 @@ document.addEventListener('change', (e) => {
   else if ((el as HTMLSelectElement).hasAttribute('data-act-add') && el.value) { S.measures.push({ id: `m${Date.now()}`, name: el.value, startYear: S.company.baseYear + 1, reductionT: 0, capex: 0, saving: 0 }); }
   else return;
   save(); render();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 });
 
 document.getElementById('file-input')?.addEventListener('change', async (e) => {
   const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
   try { const data = migrate(JSON.parse(await f.text())); if (!data) throw new Error('format'); S = { ...blankState(data.country), ...data, step: Math.max(1, data.step ?? 1) }; save(); render(); }
   catch { alert(T.side.badFile); }
+  (e.target as HTMLInputElement).value = '';
+});
+document.getElementById('verify-input')?.addEventListener('change', async (e) => {
+  const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+  await checkPackage(await f.text());
   (e.target as HTMLInputElement).value = '';
 });
 document.getElementById('home')?.addEventListener('click', () => { S.step = 0; save(); render(); });

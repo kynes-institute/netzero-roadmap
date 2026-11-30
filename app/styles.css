@@ -69,3 +69,15 @@ input,select{font:inherit;font-weight:400;color:var(--ink);border:1px solid var(
 .countries{margin-top:14px;font-size:13.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.countries .pill{display:inline-block}
 .kpis--3{grid-template-columns:repeat(3,1fr)}
 .sum__head{gap:12px}.sum__head span+span{text-align:right}
+
+/* v0.4 audit trail */
+.st--bad{background:#FBE7E7;color:#9B1C1C}.st--unverified{background:#FBE7E7;color:#9B1C1C}
+.report-actions{flex-wrap:wrap}
+.extra,.precheck,.verify{padding:18px 20px;margin-top:18px}.extra h2,.precheck h2{font-size:17px}.verify h3{font-size:16px}.verify h4{font-size:14px;margin:12px 0 6px}
+.precheck .form--inline label{min-width:200px}.precheck ul.sub{list-style:none;padding:0;margin:6px 0 0;font-size:13px}.precheck ul.sub li{margin:2px 0}
+code.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--tint);color:var(--ink);border-radius:4px;padding:1px 6px;letter-spacing:.02em}
+.fp-line{font-size:13px;color:var(--sub);margin:4px 0 0}
+.table--ledger td.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:nowrap}
+.vlist{display:grid;grid-template-columns:minmax(220px,auto) 1fr;gap:6px 14px;margin:10px 0;font-size:14px}.vlist dt{color:var(--sub)}.vlist dd{margin:0}
+@media print{.table--ledger{font-size:9.5px}.table--ledger td.formula{white-space:normal;font-size:9.5px}}
+.st{white-space:nowrap;display:inline-block}.table--ledger td.formula{white-space:normal;min-width:260px}
