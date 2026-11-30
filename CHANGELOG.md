@@ -2,6 +2,20 @@
 
 ## 0.4.0-dev — unreleased
 
+### Round 3 (2026-11-30): Scope 3 screening and activity-based categories
+- New step 3 "Scope 3": relevance screening for all 15 categories of the GHG Protocol Corporate Value Chain (Scope 3) Standard (descriptions summarised from Table 5.4; criteria from Table 6.1), with relevant / not relevant / not screened and a reason per category. No numeric defaults.
+- Activity-based calculation (`data/scope3.json`, `src/core/scope3.ts`) with factors traced to the source row or table:
+  - UK DESNZ 2026 flat file v1.2 (OGL v3.0), 56 rows by ID: freight per tonne-km (categories 4, 9), business travel and commuting per passenger-km or vehicle-km, hotel nights (category 6, optional), waste by treatment (category 5), primary materials (category 1, average-data). Aviation factors without the radiative-forcing uplift.
+  - US EPA GHG Emission Factors Hub 2025 Tables 8–10 (public domain), 30 factors; CO2e derived from the gas-specific values with the Hub's AR5 GWPs (status `derived`); Table 9 waste factors are AR4-based as published.
+  - Fuel-based method (Technical Guidance formula 4.1) for categories 4, 6, 7, 9 using the active profile's Scope 1 mobile-combustion factors, so Korean users can use Korean official fuel factors.
+  - Korea: no Korean official distance, waste or material Scope 3 factor was confirmed from a primary source; UK factors can be chosen explicitly and are labelled "[UK proxy]" with status `proxy`.
+- Spend-based estimate as a separate, optional path with the user's own factor (kgCO2e per currency unit), its source and price year; no spend factors are bundled.
+- Scope 3 in the summary panel, report (screening table and formulas), calculation ledger and CSV (with category), Excel (`Scope 3` sheet), supplier CSV, reproducibility code and verification package (unchanged codes when no Scope 3 is entered), CLI (`scope3` input).
+- Questionnaires: CDP SME 20.7, KSSB 29⑴㈎③ and 29⑴㈔①, B38–B40, VSME paragraphs 50–53, generic template G16–G19 are filled when Scope 3 was calculated and stay "not calculated" otherwise.
+- SBTi pre-check: the Scope 3 item shows screening progress, calculated vs. relevant-but-missing categories, and the 40% share that FAQ v6.2 Q43 (NT C27) lists as a recalculation trigger. It stays "to check" because the commitment to measure and reduce Scope 3 is declared at submission (FAQ Q2, Q46: no near-term Scope 3 target is required for SMEs).
+- Long-term view: optional net-zero pathway across Scope 1, 2 and calculated Scope 3 (FAQ v6.2 Q25: at least 90% by 2050); near-term target stays Scope 1·2. Measures can be marked "Scope 3" and then count only in that view.
+- The step order changed (Scope 3 is step 3); saved work files are moved to the same screen on load.
+
 ### Round 2 (2026-11-30): accuracy hardening
 - **Default near-term target changed to SBTi SME Target Validation Checklist v4.1 Table 1** (minimum ambition 4.2% × (target year − base year); base years 2015–2026, target years 2030–2037, all 96 cells checked against the PDF). Owner decision, delegated to the assistant (KYNES Institute, round 2 instructions). Effect on the example company: target 2030 changes from −42% (1,183 tCO2e) to −21% (about 1,611 tCO2e). The Corporate Manual v2.1 table stays as a selectable legacy option, labelled as retired.
 - Target year selection (2030–2037) for the v4.1 option; base years from 2015

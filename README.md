@@ -18,6 +18,7 @@ Large companies now ask their suppliers for emissions data and science-based tar
 ## What it does
 
 - **Scope 1·2 emissions** from bills (kWh, m³/therms, litres/gallons, kg of refrigerant)
+- **Scope 3 screening and activity-based categories**: relevance and reason for all 15 GHG Protocol categories; freight (tonne-km), business travel and commuting, hotel nights, waste and selected materials from UK DESNZ 2026 and US EPA Hub 2025 factors; optional spend-based lines with your own factor
 - **SBTi SME targets**: by default the minimum near-term ambition from the SME Target Validation Checklist v4.1, Table 1 (4.2% × years; base years 2015–2026, target years 2030–2037, e.g. 21% for 2025→2030), the legacy Corporate Manual v2.1 options for comparison, and the 2050 net-zero pathway (≥90%)
 - **Measures and payback**: plan measures by year; a helper converts energy savings and your tariffs into tCO2e and money saved
 - **Cumulative cash flow** with an optional subsidy rate
@@ -82,11 +83,11 @@ const path = buildMilestonePathway(2024, em.total, [{ year: 2030, emissions: nea
 
 ## Limitations
 
-Scope 1·2 only; no Scope 3. Market-based Scope 2 counts only instruments that the user enters and confirms against the Scope 2 Quality Criteria; the tool cannot check certificates itself. UK liquid fuels have no sourced calorific value in the bundled data, so their energy (MWh) stays "not calculated". Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change: Corporate Net-Zero Standard V2.0 was published on 11 June 2026 and takes effect on 1 February 2027, and version 1 remains open for target setting until the end of 2027; the rule file records its source and version.
+Targets and pathways cover Scope 1·2. Scope 3 covers screening of all 15 categories and calculation of those categories for which sourced factors are bundled (freight, travel, commuting, waste, a short list of materials) or for which you enter your own spend factor; the Scope 3 total is the sum of calculated categories, not an estimate of total Scope 3. Korean users can use UK DESNZ factors only as labelled proxies. Market-based Scope 2 counts only instruments that the user enters and confirms against the Scope 2 Quality Criteria; the tool cannot check certificates itself. UK liquid fuels have no sourced calorific value in the bundled data, so their energy (MWh) stays "not calculated". Measures count in full from their start year. Results are indicative and do not replace third-party verification or SBTi validation. SBTi rules change: Corporate Net-Zero Standard V2.0 was published on 11 June 2026 and takes effect on 1 February 2027, and version 1 remains open for target setting until the end of 2027; the rule file records its source and version.
 
 ## Roadmap
 
-Net-zero pathway analysis (marginal abatement cost curves, scenarios), Scope 3 screening, more countries, and a nature/biodiversity module (site sensitivity, TNFD LEAP). The engine and data will stay open source. See [ROADMAP.md](ROADMAP.md).
+Net-zero pathway analysis (marginal abatement cost curves, scenarios), more Scope 3 categories, more countries, and a nature/biodiversity module (site sensitivity, TNFD LEAP). The engine and data will stay open source. See [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 

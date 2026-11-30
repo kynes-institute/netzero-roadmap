@@ -11,3 +11,13 @@ and the Btu conversion from NIST SP 811 (U.S. federal government works, public d
 
 UK factors in data/factors.uk.json: contains public sector information licensed under the
 Open Government Licence v3.0 (DESNZ GHG Conversion Factors 2026).
+
+Scope 3 data in data/scope3.json:
+- UK factors: contains public sector information licensed under the Open Government Licence
+  v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ, flat file v1.2,
+  and the 2026 methodology paper).
+- US factors: U.S. EPA Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors
+  Hub) 2025, Tables 8-10 (U.S. federal government work, public domain).
+- Category descriptions are short summaries written for this project with reference to the
+  GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard (2011),
+  Tables 5.4 and 6.1; no text or tables of the GHG Protocol are reproduced.
