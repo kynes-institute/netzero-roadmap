@@ -16,7 +16,7 @@ async function fresh(page: Page, lang: 'ko' | 'en') {
 async function sampleReport(page: Page, lang: 'ko' | 'en' = 'ko') {
   await fresh(page, lang);
   await page.getByRole('button', { name: lang === 'ko' ? '예시 기업 보기' : 'See an example' }).click();
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
 }
 async function download(page: Page, act: string): Promise<{ d: Download; buf: Buffer }> {
   const [d] = await Promise.all([page.waitForEvent('download'), page.locator(`[data-act="${act}"]`).click()]);
@@ -60,7 +60,7 @@ test('report: calculation ledger with formula and source, and a 12-character rep
   // Changing an input changes the code.
   await page.locator('[data-go="2"]').click();
   const f = page.locator('[data-act-input="electricity"]'); await f.fill('3200001'); await f.press('Tab');
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
   await expect(page.locator('.report__cover code[data-fp]')).toHaveText(/^[0-9a-f]{12}$/);
   await expect(page.locator('.report__cover code[data-fp]')).not.toHaveText(first!);
 });
@@ -128,7 +128,7 @@ test('calculation basis CSV', async ({ page }) => {
 test('SBTi SME pre-check renders with clause references and reacts to inputs', async ({ page }) => {
   await fresh(page, 'ko');
   await page.getByRole('button', { name: '예시 기업 보기' }).click();
-  await page.locator('[data-go="4"]').click();
+  await page.locator('[data-go="5"]').click();
   const pc = page.locator('#sbti-precheck');
   await expect(pc).toBeVisible();
   await expect(pc.locator('[data-crit="elig-emissions"]')).toHaveAttribute('data-status', 'met');
@@ -144,7 +144,7 @@ test('SBTi SME pre-check renders with clause references and reacts to inputs', a
   await expect(page.locator('[data-crit="elig-size"]')).toHaveAttribute('data-status', 'check');
   await page.locator('[data-go="1"]').click();
   const rate = page.locator('[data-bind="company.eurRate"]'); await rate.fill('1500'); await rate.press('Tab');
-  await page.locator('[data-go="4"]').click();
+  await page.locator('[data-go="5"]').click();
   await expect(page.locator('[data-crit="elig-size"]')).toHaveAttribute('data-status', 'met');
   await expect(page.locator('#sbti-precheck')).toContainText('SBTi 검증을 대체하지 않습니다');
 });
@@ -154,7 +154,7 @@ test('privacy: exports, verification and pre-check make no request to any other 
   page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== ORIGIN && !u.protocol.startsWith('data') && !u.protocol.startsWith('blob')) external.push(r.url()); });
   await fresh(page, 'en');
   await page.getByRole('button', { name: 'See an example' }).click();
-  for (const step of [1, 4, 8]) await page.locator(`[data-go="${step}"]`).click();
+  for (const step of [1, 5, 9]) await page.locator(`[data-go="${step}"]`).click();
   await expect(page.locator('.report__cover code[data-fp]')).toHaveText(/^[0-9a-f]{12}$/);
   for (const act of ['xlsx', 'csv', 'ledger-csv']) await download(page, act);
   const { buf } = await download(page, 'vp-save');
@@ -165,12 +165,12 @@ test('privacy: exports, verification and pre-check make no request to any other 
   expect(external).toEqual([]);
 });
 
-for (const [name, step] of [['company', 1], ['target with pre-check', 4], ['report with verification result', 8]] as const) {
+for (const [name, step] of [['company', 1], ['target with pre-check', 5], ['report with verification result', 9]] as const) {
   test(`accessibility: no serious violations on ${name}`, async ({ page }) => {
     await fresh(page, 'ko');
     await page.getByRole('button', { name: '예시 기업 보기' }).click();
     await page.locator(`[data-go="${step}"]`).click();
-    if (step === 8) {
+    if (step === 9) {
       const { buf } = await download(page, 'vp-save');
       const file = join(tmpdir(), `vp-a11y-${Date.now()}.json`);
       writeFileSync(file, buf);

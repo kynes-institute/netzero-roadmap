@@ -42,7 +42,7 @@ function unzipText(buf: Buffer): string {
 
 test('target: default is SBTi Checklist v4.1 Table 1 (21% for 2025→2030); target year and legacy option are selectable', async ({ page }) => {
   await sample(page);
-  await page.locator('[data-go="4"]').click();
+  await page.locator('[data-go="5"]').click();
   await expect(page.locator('[data-bind="ruleId"]')).toHaveValue('sbti-sme-near-term-v4.1');
   await expect(page.locator('.kpi').nth(1)).toContainText('21%');
   await expect(page.locator('.kpi').nth(2)).toContainText('1,611');
@@ -58,7 +58,7 @@ test('target: default is SBTi Checklist v4.1 Table 1 (21% for 2025→2030); targ
 
 test('market-based Scope 2: a confirmed REC lowers market-based Scope 2 everywhere; location-based is unchanged', async ({ page }) => {
   await sample(page);
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
   const before = await page.locator('.report__cover code[data-fp]').textContent();
   await addRec(page);
   const panel = page.locator('#instrument-register');
@@ -67,12 +67,12 @@ test('market-based Scope 2: a confirmed REC lowers market-based Scope 2 everywhe
   await expect(panel.locator('[data-ins-status="applied"]')).toHaveCount(1);
   await expect(panel).toContainText('residual mix');
   await expect(page.locator('.side')).toContainText('1,000'); // summary row: market-based 999.68 → "1,000"
-  await page.locator('[data-go="3"]').click();
+  await page.locator('[data-go="4"]').click();
   await expect(page.locator('.kpi').nth(2)).toContainText('1,454');
   await expect(page.locator('.kpi').nth(2)).toContainText('시장 기반 1,000 t');
   await expect(page.locator('#energy-table')).toContainText('2,638.056');
   await expect(page.locator('#energy-table tbody tr').first()).toContainText('1,000.000');
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
   await expect(page.locator('#scope2-section')).toContainText('999.7');
   await expect(page.locator('#market-ledger')).toContainText('(3200 − 1000) MWh × 0.4544 tCO2e/MWh + 1000 MWh × 0 tCO2e/MWh = 999.68 tCO2e');
   await expect(page.locator('#energy-ledger')).toContainText('210 천Nm3 × 1000 Nm3/천Nm3 × 38.5 MJ/Nm3 (NCV) = 2245.833 MWh');
@@ -110,24 +110,24 @@ test('market-based Scope 2: an unconfirmed instrument is excluded and the reason
 
 test('quick links in the summary panel open the ledger, pre-check, questionnaires and verification sections', async ({ page }) => {
   await sample(page);
-  await page.locator('[data-go="3"]').click();
+  await page.locator('[data-go="4"]').click();
   for (const [name, id] of [['검증 패키지', 'verification'], ['원청 질의서 양식', 'questionnaires'], ['산정 근거표', 'ledger-section']] as const) {
-    await page.locator('[data-go="3"]').click();
+    await page.locator('[data-go="4"]').click();
     await page.locator('.jump').getByRole('button', { name }).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }
   await page.locator('[data-go="1"]').click();
   await page.locator('.jump').getByRole('button', { name: 'SBTi 사전점검' }).click();
   await expect(page.locator('#sbti-precheck')).toBeInViewport();
-  await page.locator('[data-go="8"]').click();
-  await expect(page.locator('.report-nav a')).toHaveCount(4);
+  await page.locator('[data-go="9"]').click();
+  await expect(page.locator('.report-nav a')).toHaveCount(5);
   await expect(page.locator('#questionnaires tbody tr')).toHaveCount(5);
 });
 
 test('print: the A4 report has no horizontal overflow and renders to PDF', async ({ page }) => {
   await sample(page);
   await addRec(page);
-  await page.locator('[data-go="8"]').click();
+  await page.locator('[data-go="9"]').click();
   await expect(page.locator('.report__cover code[data-fp]')).toHaveText(/^[0-9a-f]{12}$/);
   await page.emulateMedia({ media: 'print' });
   await page.setViewportSize({ width: 673, height: 1000 }); // A4 width 210 mm − 2 × 16 mm margins ≈ 673 CSS px
@@ -149,13 +149,13 @@ test('privacy: register, energy table and quick links make no request to any oth
   page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== ORIGIN && !u.protocol.startsWith('data') && !u.protocol.startsWith('blob')) external.push(r.url()); });
   await sample(page, 'en');
   await addRec(page);
-  await page.locator('[data-go="3"]').click();
+  await page.locator('[data-go="4"]').click();
   await page.locator('.jump').getByRole('button', { name: 'Verification package' }).click();
   await download(page, 'xlsx');
   expect(external).toEqual([]);
 });
 
-for (const [name, step] of [['energy with instrument register', 2], ['emissions with energy table', 3], ['report with Scope 2 section', 8]] as const) {
+for (const [name, step] of [['energy with instrument register', 2], ['emissions with energy table', 4], ['report with Scope 2 section', 9]] as const) {
   test(`accessibility: no serious violations on ${name}`, async ({ page }) => {
     await sample(page);
     await addRec(page);

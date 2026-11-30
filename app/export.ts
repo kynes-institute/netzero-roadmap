@@ -1,7 +1,7 @@
 import writeXlsxFile from 'write-excel-file';
 import type { Dict } from './i18n.ts';
 import { toCsv } from '../src/core/index.ts';
-import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet, MarketBasedResult, EnergyBreakdown } from '../src/core/index.ts';
+import type { LedgerRow, PrecheckItem, QuestionnaireDef, QuestionnaireRow, SbtiCriteriaSet, MarketBasedResult, EnergyBreakdown, Scope3Result, Scope3Line, Scope3Category } from '../src/core/index.ts';
 
 type Cell = { value: string | number; fontWeight?: 'bold'; wrap?: boolean } | null;
 export interface Sheet { name: string; rows: Cell[][] }
@@ -20,7 +20,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 /** Flat key-value CSV that maps onto typical customer questionnaire items. */
 export function downloadText(text: string, type: string, name: string) { save(new Blob([text], { type }), name); }
 
-export function downloadCsv(S: any, r: Calc, T: Dict, name: string, version: string, fp = '', scope2Market?: number) {
+export function downloadCsv(S: any, r: Calc, T: Dict, name: string, version: string, fp = '', scope2Market?: number, s3?: Scope3Result) {
   const c = T.csv;
   const rows: (string | number)[][] = [[c.item, c.value, c.unit, c.basis]];
   rows.push([c.company, S.company.name, '', ''], [c.baseYear, S.company.baseYear, '', '']);
@@ -28,6 +28,10 @@ export function downloadCsv(S: any, r: Calc, T: Dict, name: string, version: str
   if (scope2Market !== undefined) rows.push([c.s2m, r1(scope2Market), 'tCO2e', c.s2mb]);
   rows.push([c.total, r1(r.em.total), 'tCO2e', '']);
   for (const l of r.em.lines) rows.push([c.src(l.label), r1(l.tco2e), 'tCO2e', `${l.amount} ${l.unit}; ${l.source.title}`]);
+  if (s3 && s3.lines.length) {
+    rows.push([c.s3, r1(s3.total), 'tCO2e', c.s3b]);
+    for (const k of s3.categories.filter((x) => x.tco2e !== null)) rows.push([c.s3cat(k.category), r1(k.tco2e!), 'tCO2e', k.methods.join(', ')]);
+  }
   if (r.target) {
     rows.push([c.ruleBasis, S.ruleLabel ?? 'SBTi SME', '', r.target.confirmed ? '' : c.toConfirm]);
     rows.push([c.target, c.targetText(r.target.baseYear, r.target.targetYear, r.target.reductionPct), '', ''], [c.targetE, r1(r.target.targetEmissions), 'tCO2e', '']);
@@ -53,9 +57,11 @@ export async function downloadXlsx(S: any, r: Calc, T: Dict, name: string, extra
   save(blob, name);
 }
 
-interface LedgerInfo { meta: string; fp: string; total: number }
+interface LedgerInfo { meta: string; fp: string; total: number; s3?: Scope3Line[]; s3Total?: number }
 const ledgerHeader = (T: Dict) => { const th = T.lg.th; return [th.src, th.id, th.scope, th.qty, T.csv.unit, th.factor, th.profile, th.gwp, th.status, th.source, th.url, th.formula, th.t]; };
 const ledgerRow = (l: LedgerRow, T: Dict) => [l.label, l.factorId, `Scope ${l.scope}`, l.quantity, l.unit, `${l.factorValue} ${l.factorUnit}`, l.profile, l.gwp, T.status[l.factorStatus] ?? l.factorStatus, `${l.sourceTitle} (${l.sourceVersion})`, l.sourceUrl, l.formula, l.tco2e];
+/** Scope 3 line in the ledger layout: the scope column carries the category, the factor-set column the method. */
+const s3LedgerRow = (l: Scope3Line, T: Dict) => [l.label, l.factorId, `Scope 3 · ${T.s3.catLabel(l.category)}`, l.amount, l.unit, `${l.factorValue} ${l.factorUnit}`, l.method, l.gwp, T.status[l.status] ?? l.status, `${l.sourceTitle}${l.sourceVersion ? ` (${l.sourceVersion})` : ''}${l.ref ? `; ${l.ref}` : ''}`, l.sourceUrl, l.formula, l.tco2e];
 
 /** Calculation-basis sheet: one row per emission line plus the reproducibility code. */
 export function ledgerSheet(rows: LedgerRow[], T: Dict, info: LedgerInfo): Sheet {
@@ -64,11 +70,13 @@ export function ledgerSheet(rows: LedgerRow[], T: Dict, info: LedgerInfo): Sheet
     ledgerHeader(T).map(H),
     ...rows.map((l) => ledgerRow(l, T).map(V)),
     [H(T.csv.total), null, null, null, null, null, null, null, null, null, null, null, { value: info.total, fontWeight: 'bold' }],
+    ...(info.s3?.length ? [[], [H(T.s3.ledgerH)], ...info.s3.map((l) => s3LedgerRow(l, T).map(V)), [H(T.s3.total), null, null, null, null, null, null, null, null, null, null, null, { value: info.s3Total ?? 0, fontWeight: 'bold' as const }]] : []),
   ] };
 }
 
 export function ledgerCsv(rows: LedgerRow[], T: Dict, info: LedgerInfo): string {
-  return toCsv([[T.lg.title], [info.meta], [T.fp.label, info.fp, 'SHA-256'], [], ledgerHeader(T), ...rows.map((l) => ledgerRow(l, T)), [T.csv.total, '', '', '', '', '', '', '', '', '', '', '', info.total]]);
+  const s3 = info.s3?.length ? [[], [T.s3.ledgerH], ...info.s3.map((l) => s3LedgerRow(l, T)), [T.s3.total, '', '', '', '', '', '', '', '', '', '', '', info.s3Total ?? 0]] : [];
+  return toCsv([[T.lg.title], [info.meta], [T.fp.label, info.fp, 'SHA-256'], [], ledgerHeader(T), ...rows.map((l) => ledgerRow(l, T)), [T.csv.total, '', '', '', '', '', '', '', '', '', '', '', info.total], ...s3]);
 }
 
 /** One questionnaire mapping: source document reference on top, then field id, name, value, unit, status, reference. */
@@ -115,5 +123,20 @@ export function energySheet(e: EnergyBreakdown, T: Dict, sources: string[]): She
     row(t.elec, e.electricity), row(t.fuels, e.fuels), row(t.total, e.total), [],
     [H(t.ledgerH)], ...e.rows.filter((r) => r.formula).map((r) => [V(r.factorId), V(r.formula), V(r.mwh)]),
     [], ...sources.map((x) => [V(t.src), V(x)]),
+  ] };
+}
+
+/** Scope 3 sheet: screening table for all 15 categories (relevance, reason, calculated tCO2e, methods, checks), then the lines. */
+export function scope3Sheet(r: Scope3Result, cats: Scope3Category[], T: Dict, lang: 'ko' | 'en', notes: string[]): Sheet {
+  const t = T.s3.th;
+  const cat = (n: number) => cats.find((c) => c.n === n)!;
+  return { name: T.s3.sheet, rows: [
+    [H(T.s3.screenH)], ...notes.map((x) => [V(x)]), [],
+    [t.n, t.name, t.desc, t.rel, t.reason, t.t, t.method, t.flags].map(H),
+    ...r.categories.map((c) => [V(c.category), V(lang === 'en' ? cat(c.category).nameEn : cat(c.category).name), V(lang === 'en' ? cat(c.category).descriptionEn : cat(c.category).description), V(T.s3.rel[c.relevance]), V(c.reason), V(c.tco2e), V(c.methods.join(', ')), V(c.flags.map((f) => T.s3.flags[f]).join('; '))]),
+    [H(T.s3.total), null, null, null, null, { value: r.total, fontWeight: 'bold' }, null, null],
+    [], [H(T.s3.ledgerH)],
+    [T.s3.ath.cat, T.lg.th.src, T.lg.th.id, T.lg.th.qty, T.csv.unit, T.lg.th.factor, T.lg.th.gwp, T.lg.th.status, T.lg.th.source, T.lg.th.url, T.lg.th.formula, 'tCO2e'].map(H),
+    ...r.lines.map((l) => [V(l.category), V(l.label), V(l.factorId), V(l.amount), V(l.unit), V(`${l.factorValue} ${l.factorUnit}`), V(l.gwp), V(T.status[l.status] ?? l.status), V(`${l.sourceTitle}${l.sourceVersion ? ` (${l.sourceVersion})` : ''}${l.ref ? `; ${l.ref}` : ''}`), V(l.sourceUrl), V(l.formula), V(l.tco2e)]),
   ] };
 }

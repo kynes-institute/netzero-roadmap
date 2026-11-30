@@ -95,3 +95,10 @@ code.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;b
 .report .table td.src,.report .table .cell-help{overflow-wrap:anywhere;word-break:normal}.report .src{font-size:9.5px}.report .table--ledger td:nth-child(2){white-space:nowrap}
 .s2-summary .vlist{grid-template-columns:auto 1fr;font-size:11.5px}#instrument-table{font-size:9.5px}#instrument-table td:nth-child(4){overflow-wrap:anywhere;word-break:normal}}
 @media print{.report h3{break-after:avoid}.report .table-wrap:has(#energy-table),.report .table-wrap:has(#instrument-table),.report .table-wrap:has(#market-ledger),.report .table-wrap:has(#energy-ledger),.s2-summary .vlist{break-inside:avoid}}
+.s3{padding:18px 20px;margin-top:18px}.s3 h2{font-size:17px}.s3 .txt-input{width:180px}.s3 .txt-input.sm{width:70px}.table--s3 td.small{max-width:320px;line-height:1.45}
+.criteria{margin:0 0 12px}.criteria summary{cursor:pointer;font-size:13.5px;color:var(--blue)}.criteria ul{margin:6px 0 4px;padding-left:20px}
+#s3-summary strong{color:var(--ink)}
+@media print{#s3-screening{font-size:9.5px}#s3-screening td.small{max-width:none}.report .table-wrap:has(#s3-ledger){break-inside:avoid}#s3-ledger td:nth-child(2){white-space:nowrap}}
+#s3-activities select{max-width:300px}#s3-activities .num-input{width:110px}#s3-activities tr.s3-src td{border-top:0;padding-top:0}
+#s3-spend select{max-width:150px}#s3-spend .num-input{width:96px}#s3-spend .txt-input{width:150px}#s3-spend .txt-input.sm{width:56px}#s3-spend .num-input.sm{width:72px}
+.s3 .icon-btn{white-space:nowrap}#s3-spend select{max-width:130px}#s3-spend .txt-input{width:130px}#s3-spend .num-input{width:88px}#s3-spend td,#s3-spend th{padding-left:6px;padding-right:6px}
