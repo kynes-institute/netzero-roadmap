@@ -10,7 +10,14 @@
  * therefore header-name based and accepts two layouts:
  *  - wide: one row per ISIC activity, one column per ecosystem service or pressure, cells = ratings;
  *  - long: one row per activity × item, with an item column and a rating column.
- * The ISIC column is the first header matching /isic/ and /(unique|code|class|group)/ (or exactly "ISIC").
+ * The ISIC column is the first header matching /isic/ and /(unique|code|class|group|level)/ (or exactly "ISIC")
+ * whose cells hold digits.
+ *
+ * The methodology (section 5.1) names one column of the knowledge-base download, "ISIC level used for
+ * analysis", and says ratings are given at ISIC group or class level. When a column holds level labels
+ * (Section/Division/Group/Class) rather than codes, each row's code is taken from the ISIC column of that
+ * level (e.g. a header containing "ISIC" and "Class"). Everything else about the layout is an assumption;
+ * diagnoseEncore explains why a file was not recognised.
  */
 
 export type EncoreRating = 'VH' | 'H' | 'M' | 'L' | 'VL' | 'N/A' | 'ND';
@@ -27,12 +34,14 @@ export function normaliseRating(v: unknown): EncoreRating | null {
   return map[s] ?? null;
 }
 
-/** RFC 4180 CSV parser (quoted fields, doubled quotes, CRLF). Delimiter detected from the first line (comma, semicolon or tab). */
+/**
+ * RFC 4180 CSV parser (quoted fields, doubled quotes, CRLF). The delimiter (comma, semicolon or tab) is the one
+ * that splits some line among the first ten into the most fields, so a title line above the header does not decide it.
+ */
 export function parseCsv(text: string): string[][] {
   const t = text.replace(/^﻿/, '');
-  const nl = t.search(/\r?\n/);
-  const first = nl < 0 ? t : t.slice(0, nl);
-  const counts = [',', ';', '\t'].map((d) => [d, first.split(d).length] as const).sort((a, b) => b[1] - a[1]);
+  const head = t.split(/\r?\n/, 10);
+  const counts = [',', ';', '\t'].map((d) => [d, Math.max(...head.map((l) => l.split(d).length))] as const).sort((a, b) => b[1] - a[1]);
   const delim = counts[0][1] > 1 ? counts[0][0] : ',';
   const rows: string[][] = []; let row: string[] = []; let f = ''; let q = false;
   for (let i = 0; i < t.length; i++) {
@@ -122,6 +131,8 @@ export interface EncoreRecord { isic: string; isicDigits: string; activity?: str
 export interface EncoreTable {
   kind: 'dependency' | 'pressure' | 'unknown'; layout: 'wide' | 'long';
   isicColumn: string; activityColumn?: string; itemColumns: string[];
+  /** Column holding the ISIC level of each row ("ISIC level used for analysis"), when present. */
+  levelColumn?: string;
   records: EncoreRecord[]; skippedRows: number;
 }
 
@@ -137,44 +148,87 @@ export function isicDigits(cell: string): string {
   return groups.join('');
 }
 
+const LEVELS = ['section', 'division', 'group', 'class'] as const;
+type Level = (typeof LEVELS)[number];
+const levelOf = (v: string): Level | null => { const s = v.trim().toLowerCase(); return (LEVELS as readonly string[]).includes(s) ? (s as Level) : null; };
+const mostly = (vals: string[], f: (v: string) => boolean) => { const ne = vals.map((v) => v.trim()).filter(Boolean); return ne.length > 0 && ne.filter(f).length / ne.length >= 0.8; };
+
+/** ISIC code column, level column and per-level code columns of a header row. */
+function isicColumns(header: string[], body: string[][]) {
+  const cells = (i: number) => body.map((r) => r[i] ?? '');
+  const cand = header.map((h, i) => ({ h, i })).filter(({ h }) => isIsicHeader(h));
+  const levelIdx = header.findIndex((h, i) => /isic/i.test(h) && /level/i.test(h) && mostly(cells(i), (v) => levelOf(v) !== null));
+  const codeCols = cand.filter(({ i }) => i !== levelIdx && mostly(cells(i), (v) => /\d/.test(v)));
+  const byLevel = new Map<Level, number>();
+  for (const lv of LEVELS) { const c = codeCols.find(({ h }) => new RegExp(`\\b${lv}\\b`, 'i').test(h)); if (c) byLevel.set(lv, c.i); }
+  const isicIdx = codeCols[0]?.i ?? -1;
+  return { isicIdx, levelIdx, byLevel };
+}
+
+export type EncoreProblem = 'empty' | 'no-isic' | 'no-ratings' | 'no-records';
+export type EncoreDiagnosis = { ok: true; table: EncoreTable } | { ok: false; problem: EncoreProblem; headers: string[]; isicColumn?: string };
+
+/** Interprets a sheet or explains why it is not recognised (for the user-facing message). */
+export function diagnoseEncore(rows: string[][], hint?: 'dependency' | 'pressure'): EncoreDiagnosis {
+  if (!rows.length) return { ok: false, problem: 'empty', headers: [] };
+  const hi = rows.slice(0, 10).findIndex((r) => r.some(isIsicHeader));
+  const headers = (hi >= 0 ? rows[hi] : rows[0]).map((h) => h.trim()).filter(Boolean);
+  if (hi < 0) return { ok: false, problem: 'no-isic', headers };
+  const { isicIdx } = isicColumns(rows[hi].map((h) => h.trim()), rows.slice(hi + 1));
+  if (isicIdx < 0) return { ok: false, problem: 'no-isic', headers };
+  const t = interpretEncore(rows, hint);
+  if (!t) return { ok: false, problem: 'no-ratings', headers, isicColumn: rows[hi][isicIdx].trim() };
+  if (!t.records.length) return { ok: false, problem: 'no-records', headers, isicColumn: t.isicColumn };
+  return { ok: true, table: t };
+}
+
 /** Finds the header row (first row with an ISIC column within the first 10 rows) and interprets the table. */
 export function interpretEncore(rows: string[][], hint?: 'dependency' | 'pressure'): EncoreTable | null {
   const hi = rows.slice(0, 10).findIndex((r) => r.some(isIsicHeader));
   if (hi < 0) return null;
   const header = rows[hi].map((h) => h.trim());
   const body = rows.slice(hi + 1);
-  const isicIdx = header.findIndex(isIsicHeader);
+  const { isicIdx, levelIdx, byLevel } = isicColumns(header, body);
+  if (isicIdx < 0) return null;
+  /** Code of a row: the column of the row's level when a level column is present, else the ISIC column. */
+  const codeOf = (r: string[]) => {
+    const lv = levelIdx >= 0 ? levelOf(r[levelIdx] ?? '') : null;
+    const i = lv && byLevel.has(lv) ? byLevel.get(lv)! : isicIdx;
+    return (r[i] ?? '').trim();
+  };
+  const levelColumn = levelIdx >= 0 ? header[levelIdx] : undefined;
   const itemIdx = header.findIndex((h) => ITEM_HEADERS.test(h));
   const ratingIdx = header.findIndex((h) => RATING_HEADERS.test(h));
-  const nameIdx = header.findIndex((h, i) => i !== isicIdx && NAME_HEADERS.test(h) && !RATING_HEADERS.test(h) && !ITEM_HEADERS.test(h));
+  const nameIdx = header.findIndex((h, i) => i !== isicIdx && i !== levelIdx && !isIsicHeader(h) && NAME_HEADERS.test(h) && !RATING_HEADERS.test(h) && !ITEM_HEADERS.test(h));
   const text = header.join(' ').toLowerCase();
-  let kind: EncoreTable['kind'] = hint ?? (/pressure|impact/.test(text) ? 'pressure' : /dependenc|ecosystem service|pollination|water supply/.test(text) ? 'dependency' : 'unknown');
+  // "pressure" first; then dependency cues before a bare "impact" (an ENCORE service is named "Mediation of sensory impacts").
+  let kind: EncoreTable['kind'] = hint ?? (/\bpressures?\b|impact driver/.test(text) ? 'pressure' : /dependenc|ecosystem service|pollination|water supply/.test(text) ? 'dependency' : /impact/.test(text) ? 'pressure' : 'unknown');
   const records: EncoreRecord[] = []; let skipped = 0;
   if (itemIdx >= 0 && ratingIdx >= 0) {
     for (const r of body) {
-      const code = (r[isicIdx] ?? '').trim(); const rating = normaliseRating(r[ratingIdx]); const item = (r[itemIdx] ?? '').trim();
+      const code = codeOf(r); const rating = normaliseRating(r[ratingIdx]); const item = (r[itemIdx] ?? '').trim();
       if (!code || !rating || !item) { skipped++; continue; }
       records.push({ isic: code, isicDigits: isicDigits(code), activity: nameIdx >= 0 ? r[nameIdx]?.trim() || undefined : undefined, item, rating });
     }
     if (kind === 'unknown') kind = /pressure|impact/i.test(header[itemIdx]) ? 'pressure' : 'dependency';
-    return { kind, layout: 'long', isicColumn: header[isicIdx], activityColumn: nameIdx >= 0 ? header[nameIdx] : undefined, itemColumns: [header[itemIdx]], records, skippedRows: skipped };
+    return { kind, layout: 'long', isicColumn: header[isicIdx], levelColumn, activityColumn: nameIdx >= 0 ? header[nameIdx] : undefined, itemColumns: [header[itemIdx]], records, skippedRows: skipped };
   }
   // Wide layout: item columns are those where most non-empty cells are ratings.
   const itemCols = header.map((h, i) => ({ h, i })).filter(({ i }) => {
-    if (i === isicIdx) return false;
+    if (i === isicIdx || i === levelIdx) return false;
     const vals = body.map((r) => (r[i] ?? '').trim()).filter(Boolean);
     return vals.length > 0 && vals.filter((v) => normaliseRating(v)).length / vals.length >= 0.8;
   });
   if (!itemCols.length) return null;
   for (const r of body) {
-    const code = (r[isicIdx] ?? '').trim();
+    const code = codeOf(r);
     if (!code) { skipped++; continue; }
     for (const { h, i } of itemCols) {
       const rating = normaliseRating(r[i]);
       if (rating) records.push({ isic: code, isicDigits: isicDigits(code), activity: nameIdx >= 0 ? r[nameIdx]?.trim() || undefined : undefined, item: h, rating });
     }
   }
-  return { kind, layout: 'wide', isicColumn: header[isicIdx], activityColumn: nameIdx >= 0 ? header[nameIdx] : undefined, itemColumns: itemCols.map((c) => c.h), records, skippedRows: skipped };
+  return { kind, layout: 'wide', isicColumn: header[isicIdx], levelColumn, activityColumn: nameIdx >= 0 ? header[nameIdx] : undefined, itemColumns: itemCols.map((c) => c.h), records, skippedRows: skipped };
 }
 
 /**

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   pointInRing, pointInRings, distanceToRingsKm, haversineKm, ringAreaKm2, areaKm2, simplifyRing, quantiseRing, bboxOf, bboxDistanceKm,
   proximityOf, screenProtected, nearestProtected, findAdm1, inCountry, waterStress, isWaterScarce, locateSite, PROXIMITY_BANDS_KM,
-  normaliseAdmName, buildCrosswalk, parseCsv, readXlsx, unzipEntries, interpretEncore, filterByIsic, normaliseRating, isicDigits,
+  normaliseAdmName, buildCrosswalk, parseCsv, readXlsx, unzipEntries, interpretEncore, diagnoseEncore, filterByIsic, normaliseRating, isicDigits,
   parseIsicCode, isicLookup, guidanceFor,
 } from '../src/core/index.ts';
 import type { NatureCountryGeo, AqueductData, ProtectedDataset, IsicData, SectorGuidance } from '../src/core/index.ts';
@@ -286,6 +286,50 @@ test('encore: XLSX reading (stored and deflated entries) feeds the same interpre
   assert.throws(() => unzipEntries(new Uint8Array(40)), /not a zip/);
 });
 
+// ---------- synthetic ENCORE-style fixture (test/fixtures/encore-synthetic; not ENCORE data) ----------
+const fixture = (f: string) => readFileSync(new URL(`./fixtures/encore-synthetic/${f}`, import.meta.url), 'utf8');
+const SERVICES = (read('../data/nature/checklist-encore-services.json').groups as any[]).flatMap((g) => g.services.map((x: any) => x.nameEn));
+
+test('encore fixture: wide dependency layout with "ISIC level used for analysis" resolves group and class rows', async () => {
+  const rows = parseCsv(fixture('dependencies-wide.csv'));
+  assert.match(rows[0][0], /^SYNTHETIC TEST FIXTURE/);
+  for (const sheet of [rows, (await readXlsx(await makeXlsx(rows, true)))[0].rows]) {
+    const t = interpretEncore(sheet)!;
+    assert.equal(t.layout, 'wide'); assert.equal(t.kind, 'dependency');
+    assert.equal(t.levelColumn, 'ISIC level used for analysis');
+    assert.equal(t.activityColumn, 'Description');
+    assert.deepEqual(t.itemColumns, SERVICES, 'the 25 ecosystem services, and no ISIC or level column');
+    // Four activities × 25 services; NA and ND are kept as ratings.
+    assert.equal(t.records.length, 100);
+    assert.deepEqual([...new Set(t.records.map((r) => r.isicDigits))], ['2011', '202', '0111', '3600'], 'class code for class rows, group code for the group row');
+    assert.equal(filterByIsic(t.records, '2011').length, 25);
+    assert.equal(filterByIsic(t.records, '2023').length, 25, 'class 2023 falls under group 202');
+    assert.deepEqual(filterByIsic(t.records, '2011').slice(0, 7).map((r) => r.rating), ['VH', 'H', 'M', 'L', 'VL', 'N/A', 'ND']);
+  }
+});
+
+test('encore fixture: long pressure layout reads item and rating columns; rows without a rating are skipped', () => {
+  const t = interpretEncore(parseCsv(fixture('pressures-long.csv')), 'pressure')!;
+  assert.equal(t.layout, 'long'); assert.equal(t.kind, 'pressure');
+  assert.equal(t.levelColumn, 'ISIC level used for analysis');
+  assert.deepEqual(t.itemColumns, ['Pressure']);
+  assert.equal(t.records.length, 12); assert.equal(t.skippedRows, 1);
+  assert.deepEqual(filterByIsic(t.records, '202').map((r) => `${r.item}:${r.rating}`), ['Synthetic pressure item 1:H', 'Synthetic pressure item 2:L', 'Synthetic pressure item 3:N/A']);
+  assert.equal(interpretEncore(parseCsv(fixture('pressures-long.csv')))!.kind, 'pressure', 'kind from the item header without a hint');
+});
+
+test('encore: unrecognised files are diagnosed (empty, no ISIC column, no rating columns, no valid ratings)', () => {
+  assert.deepEqual(diagnoseEncore([]), { ok: false, problem: 'empty', headers: [] });
+  const noIsic = diagnoseEncore(parseCsv('Activity,Water supply\nFarming,H\n'));
+  assert.equal(noIsic.ok, false); assert.equal(!noIsic.ok && noIsic.problem, 'no-isic'); assert.deepEqual(!noIsic.ok && noIsic.headers, ['Activity', 'Water supply']);
+  assert.equal((diagnoseEncore(parseCsv('ISIC code,Water supply\nn/a,H\n')) as any).problem, 'no-isic', 'ISIC header without codes');
+  const noRatings = diagnoseEncore(parseCsv('ISIC code,Comment\n2011,text\n'));
+  assert.equal((noRatings as any).problem, 'no-ratings'); assert.equal((noRatings as any).isicColumn, 'ISIC code');
+  assert.equal((diagnoseEncore(parseCsv('ISIC code,Pressure,Rating\n2011,Water use,\n')) as any).problem, 'no-records');
+  const ok = diagnoseEncore(parseCsv(fixture('dependencies-wide.csv')));
+  assert.equal(ok.ok, true);
+});
+
 // ---------- ISIC, guidance, data files ----------
 test('isic: 21 sections and 88 divisions with Korean titles; lookups and sector guidance', () => {
   assert.equal(ISIC.sections.length, 21); assert.equal(ISIC.divisions.length, 88);
@@ -300,7 +344,7 @@ test('isic: 21 sections and 88 divisions with Korean titles; lookups and sector 
 
 test('data: every bundled nature dataset lists source URL, version, licence, attribution and access date; licences are redistributable', () => {
   const m = read('../data/nature/manifest.json');
-  const allowed = /^(CC BY 4\.0|CC BY-SA 4\.0|Public Domain|이용허락범위 제한 없음|Eurostat re-use policy)/;
+  const allowed = /^(CC BY 4\.0|CC BY-SA 4\.0|Public [Dd]omain|Open Government Licence v3\.0|이용허락범위 제한 없음|Eurostat re-use policy)/;
   for (const d of m.datasets) {
     assert.match(d.url, /^https:\/\//, d.id); assert.ok(d.version && d.attribution && d.accessed, d.id);
     assert.match(d.licence, allowed, `${d.id}: ${d.licence}`);

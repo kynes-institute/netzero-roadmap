@@ -1,0 +1,15 @@
+SYNTHETIC TEST FIXTURE - not ENCORE data; ratings are invented (see README.md)
+ISIC level used for analysis,ISIC Group,ISIC Class,Description,Pressure,Rating
+Class,201,2011,Synthetic activity: class 2011,Synthetic pressure item 1,VH
+Class,201,2011,Synthetic activity: class 2011,Synthetic pressure item 2,M
+Class,201,2011,Synthetic activity: class 2011,Synthetic pressure item 3,VL
+Group,202,,Synthetic activity: group 202,Synthetic pressure item 1,H
+Group,202,,Synthetic activity: group 202,Synthetic pressure item 2,L
+Group,202,,Synthetic activity: group 202,Synthetic pressure item 3,NA
+Class,011,0111,Synthetic activity: class 0111,Synthetic pressure item 1,M
+Class,011,0111,Synthetic activity: class 0111,Synthetic pressure item 2,VL
+Class,011,0111,Synthetic activity: class 0111,Synthetic pressure item 3,ND
+Class,360,3600,Synthetic activity: class 3600,Synthetic pressure item 1,L
+Class,360,3600,Synthetic activity: class 3600,Synthetic pressure item 2,NA
+Class,360,3600,Synthetic activity: class 3600,Synthetic pressure item 3,VH
+Class,201,2011,Synthetic activity: class 2011,Synthetic pressure item 4,
