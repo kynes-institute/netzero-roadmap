@@ -51,7 +51,26 @@ export function compactRings(rings: Ring[], toleranceM: number, digits: number, 
   return { rings: out, dropped, vertices };
 }
 
-export const bbox = (rings: Ring[]) => bboxOf(rings).map((v) => Math.round(v * 1e5) / 1e5) as [number, number, number, number];
+/**
+ * Like compactRings, but a ring that collapses below 3 vertices at `toleranceM` is retried at a quarter of the
+ * tolerance and then unsimplified, so small sites are kept rather than dropped. Only rings that are
+ * degenerate in the source (fewer than 3 distinct vertices after rounding) are dropped.
+ */
+export function compactKeep(rings: Ring[], toleranceM: number, digits: number): { rings: Ring[]; dropped: number; vertices: number; refined: number } {
+  const out: Ring[] = []; let dropped = 0, vertices = 0, refined = 0;
+  for (const r of rings) {
+    let s: Ring = [];
+    for (const [i, t] of [toleranceM, toleranceM / 4, 0].entries()) {
+      s = quantiseRing(simplifyRing(r, t), digits);
+      if (s.length >= 6 && ringAreaKm2(s) !== 0) { if (i) refined++; break; }
+    }
+    if (s.length < 6 || ringAreaKm2(s) === 0) { dropped++; continue; }
+    out.push(s); vertices += s.length / 2;
+  }
+  return { rings: out, dropped, vertices, refined };
+}
+
+export const bbox =(rings: Ring[]) => bboxOf(rings).map((v) => Math.round(v * 1e5) / 1e5) as [number, number, number, number];
 
 /** True when the module is the script node was started with (paths compared after realpath and NFC). */
 export function isMain(metaUrl: string): boolean {

@@ -7,7 +7,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { createInterface } from 'node:readline';
 import { calc, COUNTRY_FILES, type CalcInput } from './netzero-roadmap.ts';
-import { buildScope3Factors, precheckSbtiSme, minimumAmbitionPct, locateSite, inCountry, PROXIMITY_BANDS_KM } from '../src/core/index.ts';
+import { buildScope3Factors, precheckSbtiSme, minimumAmbitionPct, locateSite, inCountry, PROXIMITY_BANDS_KM, decodeProtectedDataset } from '../src/core/index.ts';
 import type { EmissionFactor, SbtiCriteriaSet, Scope3Data, NatureCountryGeo, AqueductData, ProtectedDataset } from '../src/core/index.ts';
 
 const root = new URL('../', import.meta.url);
@@ -37,7 +37,7 @@ function geoFor(cc: string): NatureCountryGeo | null {
   if (geoCache.has(cc)) return geoCache.get(cc)!;
   const m = readJson('data/nature/manifest.json').countries[cc];
   if (!m) return null;
-  const g = { ...readJson(`data/nature/${m.geo}`), protected: (m.protected as string[]).map((f) => readJson(`data/nature/${f}`) as ProtectedDataset) } as NatureCountryGeo;
+  const g = { ...readJson(`data/nature/${m.geo}`), protected: (m.protected as string[]).map((f) => decodeProtectedDataset(readJson(`data/nature/${f}`))) } as NatureCountryGeo;
   geoCache.set(cc, g);
   return g;
 }
@@ -178,7 +178,7 @@ const sbtiPrecheck: Tool = {
 const natureLocate: Tool = {
   name: 'nature_locate',
   title: 'Screen a site location (TNFD LEAP Locate)',
-  description: 'From coordinates (WGS 84) and/or a province code: country and province match, protected-area proximity (inside / within 1 km / within 5 km / beyond; Korean national parks only) and WRI Aqueduct 4.0 baseline water stress with the TNFD C3.0 water-scarce flag. Bundled data only; WDPA, KBA and IBAT are not bundled.',
+  description: 'From coordinates (WGS 84) and/or a province code: country and province match, protected-area proximity (inside / within 1 km / within 5 km / beyond; Korean national parks, Natural England designated sites (England only), USGS PAD-US GAP 1–2 areas of 1,000 acres or more, Japanese natural park areas from MLIT A10 2015 excluding Okayama) and WRI Aqueduct 4.0 baseline water stress with the TNFD C3.0 water-scarce flag. Bundled data only; WDPA, KBA and IBAT are not bundled.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -207,7 +207,7 @@ const natureLocate: Tool = {
     return {
       country: cc,
       basis: r.basis, inCountry: r.inCountry, province: r.adm1, provinceMismatch: r.adm1Mismatch,
-      protectedAreas: geo?.protected.length ? r.protectedScreened.map((s) => ({ dataset: s.datasetId, hits: s.hits.map((h) => ({ name: h.nameEn ?? h.name, designation: h.designationEn ?? h.designation, proximity: h.proximity, distanceKm: Math.round(h.distanceKm * 100) / 100 })), nearestBeyond5km: s.nearest ? { name: s.nearest.name, distanceKm: Math.round(s.nearest.distanceKm * 10) / 10 } : null })) : 'not screened for this country (no redistributable protected-area dataset bundled)',
+      protectedAreas: geo?.protected.length ? r.protectedScreened.map((s) => ({ dataset: s.datasetId, coverage: s.coverage, ...(s.gap ? { notCovered: s.gap.name } : {}), hits: s.hits.map((h) => ({ name: h.nameEn ?? h.name, designation: h.designationEn ?? h.designation, proximity: h.proximity, distanceKm: Math.round(h.distanceKm * 100) / 100 })), nearestBeyond5km: s.nearest ? { name: s.nearest.name, distanceKm: Math.round(s.nearest.distanceKm * 10) / 10 } : null })) : 'not screened for this country (no redistributable protected-area dataset bundled)',
       proximityBandsKm: PROXIMITY_BANDS_KM,
       waterStress: { level: r.water.level, area: r.water.row?.name ?? null, score: r.water.row?.score ?? null, category: r.water.cat ?? null, label: cat?.label ?? r.water.row?.label ?? null, waterScarceC30: r.water.waterScarce, rule: aq.waterScarceRule.textEn },
       datasets: (manifest.datasets as any[]).filter((d) => files.has(d.file) || d.id === 'aqueduct-bws').map((d) => ({ id: d.id, title: d.title, version: d.version, licence: d.licence, url: d.url })),

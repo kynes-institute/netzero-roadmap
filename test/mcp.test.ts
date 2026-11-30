@@ -67,7 +67,9 @@ test('mcp: list_countries reports packs, licences, status counts and nature cove
   const prof = kr.factorPack.profiles.find((p: any) => p.id === 'kr-ets4-sar');
   assert.equal(Object.values(prof.status as Record<string, number>).reduce((a, b) => a + b, 0), prof.factors);
   assert.deepEqual(kr.nature.protectedAreaScreening, ['protected/kr-knps.json']);
-  assert.match(out.countries.find((c: any) => c.id === 'UK').nature.protectedAreaScreening, /not screened/);
+  assert.deepEqual(out.countries.find((c: any) => c.id === 'UK').nature.protectedAreaScreening, ['protected/gb-ne.json']);
+  assert.deepEqual(out.countries.find((c: any) => c.id === 'US').nature.protectedAreaScreening, ['protected/us-padus.json']);
+  assert.match(out.countries.find((c: any) => c.id === 'CN').nature.protectedAreaScreening, /not screened/);
   assert.deepEqual(r.structuredContent, out);
 });
 
@@ -137,7 +139,17 @@ test('mcp: nature_locate screens protected areas and water stress from bundled d
   assert.equal(byProvince.waterStress.level, 'province');
   const london = json(await call('nature_locate', { lat: 51.5, lon: -0.12 }));
   assert.equal(london.country, 'UK');
-  assert.match(london.protectedAreas, /not screened/);
+  assert.equal(london.protectedAreas[0].dataset, 'gb-ne');
+  assert.equal(london.protectedAreas[0].coverage, 'full');
+  const edinburgh = json(await call('nature_locate', { lat: 55.9533, lon: -3.1883 }));
+  assert.equal(edinburgh.protectedAreas[0].coverage, 'gap');
+  assert.equal(edinburgh.protectedAreas[0].notCovered, 'Scotland');
+  const yellowstone = json(await call('nature_locate', { lat: 44.4605, lon: -110.8281 }));
+  assert.equal(yellowstone.country, 'US');
+  assert.ok(yellowstone.protectedAreas[0].hits.some((h: any) => h.name === 'Yellowstone National Park' && h.proximity === 'inside'));
+  const shanghai = json(await call('nature_locate', { lat: 31.23, lon: 121.47 }));
+  assert.equal(shanghai.country, 'CN');
+  assert.match(shanghai.protectedAreas, /not screened/);
   const sea = json(await call('nature_locate', { lat: 0, lon: 0 }));
   assert.equal(sea.country, null);
   const none = await call('nature_locate', {});
