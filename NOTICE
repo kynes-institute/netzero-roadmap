@@ -61,6 +61,12 @@ Nature (TNFD LEAP Locate) data in data/nature (see data/nature/manifest.json for
   Korean titles translated by KYNES Institute.
 - TNFD LEAP v2.0 (October 2026) Table 7 impact-driver category names; TNFD sector guidance links.
   Taskforce on Nature-related Financial Disclosures, CC BY 4.0.
+- data/nature/tnfd-framework.json and data/nature/tnfd-core-metrics.json: risk and opportunity category
+  definitions, the 14 recommended disclosures, Annex 1 core global metric text, and LEAP v2.0 section and
+  page references, quoted from TNFD, Recommendations of the Taskforce on Nature-related Financial
+  Disclosures (October 2026) and LEAP approach v2.0 (October 2026), CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Korean translation and adaptation by KYNES Institute
+  (not an official translation). design/sample-nature.json is a fictional example.
 - data/nature/checklist-encore-services.json is licensed CC BY-SA 4.0 (ShareAlike), separately from the
   rest of this repository: ENCORE Partners (Global Canopy, UNEP FI, and UNEP-WCMC) (2024). ENCORE:
   Exploring Natural Capital Opportunities, Risks and Exposure. https://encorenature.org. Changes:

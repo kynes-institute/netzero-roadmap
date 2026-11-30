@@ -193,3 +193,6 @@ Aqueduct 광역 행(GADM 3.6 이름)과 geoBoundaries ADM1(ISO 3166-2 코드)은
 
 ### 13.7 자료 빌드와 크기 제한
 `npm run nature:build`(= `node scripts/nature/build-all.ts --src <연구 폴더>`)가 원자료에서 `data/nature`를 다시 만들고, `npm run nature:size`가 국가별 지연 로딩 파일이 gzip 3 MiB, 전체가 12 MiB를 넘으면 실패합니다(현재 한국 80 KiB, 미국 289 KiB, 전체 548 KiB). geoBoundaries 파일이 없으면 `--fetch`로 내려받습니다.
+
+### 13.8 평가·진단·준비와 자연 보고서
+우선 의존·영향, 위험·기회 등록부, TNFD 핵심 글로벌 지표(부속서 1), 권고 공시 14개 대응, 자연 보고서와 검증 패키지의 자연 입력은 [nature-methodology.ko.md](nature-methodology.ko.md)(영문 [nature-methodology.md](nature-methodology.md))에 정리했습니다.
